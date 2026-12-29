@@ -271,7 +271,7 @@ titleCaseStyle = "none"                   # none 最省事：不会把标题里�
 
   # ---- 页脚 ----
   [params.footer]
-    text = "主题 PaperMod · 色板 warm-paper · 纯本地构建无外部 CDN"
+    text = "主题 PaperMod · 色板 warm-paper · 本地构建"
 
   # ---- 站点图标与配色元信息 ----
   [params.assets]

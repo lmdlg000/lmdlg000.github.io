@@ -14,7 +14,7 @@
   <button type="button" data-size-set="small" title="缩小正文字号" aria-label="缩小正文字号" aria-pressed="false">A-</button>
   <button type="button" data-size-set="normal" title="恢复默认字号" aria-label="恢复默认字号" aria-pressed="true">A</button>
   <button type="button" data-size-set="large" title="放大正文字号" aria-label="放大正文字号" aria-pressed="false">A+</button>
-  <button type="button" data-font-toggle title="切换正文霞鹜文楷 GB / 宋体" aria-label="切换正文霞鹜文楷 GB 或宋体" aria-pressed="false">楷体</button>
+  <button type="button" data-font-toggle title="切换正文无衬线 / 衬线" aria-label="切换正文无衬线或衬线" aria-pressed="false">sans</button>
 </div>
 {{- end }}
 
@@ -59,8 +59,8 @@
       var fontBtn = tools.querySelector("[data-font-toggle]");
       if (fontBtn) {
         fontBtn.setAttribute("aria-pressed", isSerif ? "true" : "false");
-        fontBtn.textContent = isSerif ? "宋体" : "楷体";
-        fontBtn.title = isSerif ? "当前：衬线宋体系（点击切回霞鹜文楷 GB）仅正文生效" : "当前：霞鹜文楷 GB（点击切换为宋体系）仅正文生效";
+        fontBtn.textContent = isSerif ? "serif" : "sans";
+        fontBtn.title = isSerif ? "当前：衬线宋体系，点击切回无衬线：霞鹜文楷 GB（字体资源未加载时为黑体）。仅正文生效" : "当前：霞鹜文楷 GB（字体资源未加载时为黑体），点击切换为宋体系。仅正文生效";
       }
     }
     tools.addEventListener("click", function (e) {

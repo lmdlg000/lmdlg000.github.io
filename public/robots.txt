@@ -1,3 +1,0 @@
-User-agent: *
-Disallow:
-Sitemap: https://lmdlg000.github.io/sitemap.xml

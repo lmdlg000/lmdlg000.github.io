@@ -1,0 +1,5 @@
+# Hugo 构建产物：由 GitHub Actions 或本地 hugo 构建生成，禁止提交
+/public/
+
+# 本地 Hugo 运行锁文件
+/.hugo_build.lock

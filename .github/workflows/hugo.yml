@@ -38,9 +38,13 @@ jobs:
         with:
           # 拉取完整提交历史（方便基于提交记录取时间；当前配置用 :fileModTime 非必需，但保留更通用）
           fetch-depth: 0
-          # 注意：当前 themes/PaperMod 是直接存放源码文件（不是 git submodule），默认即可拉取。
-          # 如果你以后改用 git submodule 安装主题，请取消下一行注释：
-          # submodules: recursive
+          # 关键：themes/PaperMod 是 git submodule（gitlink），必须递归拉取。
+          # 之前为 false 时云端没有主题文件，Hugo 只告警并产出空壳，导致上传的其实是旧的 public/ 残留。
+          submodules: recursive
+
+      - name: Verify theme is present
+        run: |
+          test -f themes/PaperMod/theme.toml || { echo "::error::PaperMod theme missing - submodule was not checked out"; exit 1; }
 
       - name: Setup GitHub Pages (get base_url)
         id: pages
@@ -63,8 +67,18 @@ jobs:
           hugo \
             --gc \
             --minify \
+            --cleanDestinationDir \
             --baseURL "${{ steps.pages.outputs.base_url }}/" \
             --destination ./public
+
+      # 防止再次出现「构建成功但线上是旧产物 / localhost 链接」的情况
+      - name: Verify build output
+        run: |
+          test -f public/index.html || { echo "::error::public/index.html was not generated"; exit 1; }
+          if grep -rEl 'href="?http://localhost:1313' public --include='*.html' --include='*.xml' | grep -q .; then
+            echo "::error::Generated HTML still contains localhost:1313 links"
+            exit 1
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

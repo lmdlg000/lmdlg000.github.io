@@ -1,0 +1,15 @@
+{{- /*
+  覆盖 PaperMod 的 social_icons.html（保持结构一致，做两处小改进）：
+  1. href 改用 .url | absURL：http(s)/mailto: 链接原样输出，站内 "/index.xml" 会自动拼上 baseURL 的子路径
+     （避免部署到 GitHub Pages 项目站 /仓库名/ 时 RSS 图标跳错地址）。
+  2. 外链（含 http/https 与 mailto: 之外链接）在新标签打开；mailto: 邮件链接留在当前窗口行为更自然。
+*/ -}}
+<div class="social-icons" {{ with .align }}align="{{ . }}"{{- end }}>
+    {{- range site.Params.socialIcons }}
+        {{- $u := .url | absURL -}}
+    <a href="{{ $u }}"{{ if hasPrefix $u "http" }} target="_blank"{{ end }} rel="noopener noreferrer me"
+        title="{{ (.title | default .name) | title }}">
+        {{ partial "svg.html" . }}
+    </a>
+    {{- end }}
+</div>

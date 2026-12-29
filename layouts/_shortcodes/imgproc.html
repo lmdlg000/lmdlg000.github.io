@@ -1,0 +1,30 @@
+{{- /*
+  自定义 Shortcode：imgproc —— 演示 Hugo 图片处理管线（缩放 + 转 WebP）
+  仅对「页面包（Page Bundle）内的可处理图片」或全局 assets 图片生效。
+  用法：{{< imgproc src="diagram.png" width="640" format="webp" alt="示意图" caption="由 Hugo 实时缩放并转码" >}}
+*/ -}}
+{{- $src := .Get "src" | default (.Get 0) -}}
+{{- $w := int (.Get "width" | default 640) -}}
+{{- $fmt := .Get "format" | default "webp" | lower -}}
+{{- $alt := .Get "alt" | default "处理后的图片" -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- $origW := $w -}}
+{{- $img := .Page.Resources.GetMatch $src -}}
+{{- if not $img }}{{ $img = resources.Get $src }}{{ end -}}
+{{- if $img -}}
+  {{- $origW = $img.Width -}}
+  {{- $spec := printf "%dx %s" $w $fmt -}}
+  {{- $processed := $img.Resize $spec -}}
+  <figure class="entry-cover" style="margin: 1.4rem 0;">
+    <img src="{{ $processed.RelPermalink }}" width="{{ $processed.Width }}" height="{{ $processed.Height }}"
+         loading="lazy" decoding="async" alt="{{ $alt }}" style="max-width:100%;height:auto;border-radius:8px;" />
+    {{- if $caption }}
+      <figcaption style="text-align:center;font-size:0.85rem;color:var(--secondary);margin-top:8px;">
+        {{ $caption | markdownify }} <code>原图宽 {{ $origW }}px → 输出 {{ $processed.Width }}×{{ $processed.Height }} {{ upper $fmt }}</code>
+      </figcaption>
+    {{- end }}
+  </figure>
+{{- else -}}
+  {{- warnf "imgproc 找不到图片资源：%s（页面包内图片请确认与 index.md 同目录，全局图片放在 assets/ 下）" $src -}}
+  <p class="mermaid-diagram-fallback">⚠️ 未找到图片资源 <code>{{ $src }}</code>，请检查路径。</p>
+{{- end -}}

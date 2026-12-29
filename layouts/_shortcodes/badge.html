@@ -1,0 +1,9 @@
+{{- /*
+  自定义 Shortcode：badge 行内徽章
+  用法：{{< badge "Hugo v0.173" "orange" >}} 或 {{< badge text="新特性" color="green" >}}
+*/ -}}
+{{- /* 注意：不要在纯参数型短代码中引用 .Inner！否则 Hugo 解析器会要求它必须带闭合标签或写成 /> 自闭合 */ -}}
+{{- $text := .Get "text" | default (.Get 0) | default "标签" -}}
+{{- $color := .Get "color" | default (.Get "type") | default (.Get 1) | default "orange" | lower -}}
+{{- if not (in (slice "orange" "blue" "green" "pink" "purple" "gray") $color) }}{{ $color = "orange" }}{{ end -}}
+<span class="badge badge-{{ $color }}">{{ $text | plainify }}</span>

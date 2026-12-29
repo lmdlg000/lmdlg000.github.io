@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>TOML on lmdlg000.site(); // Construction Site</title>
+    <link>http://localhost:1313/tags/toml/</link>
+    <description>Recent content in TOML on lmdlg000.site(); // Construction Site</description>
+    <generator>Hugo</generator>
+    <language>zh-Hans-CN</language>
+    <copyright>Copyright © 2024-now lmdlg000</copyright>
+    <lastBuildDate>Mon, 28 Dec 2026 21:59:45 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/toml/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>TOML 前置参数写法演示（同站混用 YAML 与 TOML）</title>
+      <link>http://localhost:1313/posts/toml-front-matter-demo/</link>
+      <pubDate>Sat, 26 Dec 2026 16:30:00 +0800</pubDate>
+      <guid>http://localhost:1313/posts/toml-front-matter-demo/</guid>
+      <description>演示用 TOML 三加号 &#43;&#43;&#43; 写 Front Matter 的文章，以及 hideMeta = true 隐藏顶部元信息的效果。</description>
+    </item>
+  </channel>
+</rss>

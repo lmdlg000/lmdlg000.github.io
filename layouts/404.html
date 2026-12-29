@@ -1,0 +1,19 @@
+{{- define "main" }}
+<div class="error404-card">
+  <div class="error404-code">404</div>
+  <h1 style="margin-top:0;">这张纸还是空白的</h1>
+  <p style="color:var(--secondary);">你访问的页面不存在、已被移动，或者当前是草稿（未加 <code>-D</code> 参数启动预览）。</p>
+  <div class="error404-actions">
+    <a class="button" href="{{ "" | absLangURL }}">返回首页</a>
+    <a class="button" href="{{ "/posts/" | absLangURL }}">浏览全部文章</a>
+    <a class="button" href="{{ "/search/" | absLangURL }}">站内全文搜索</a>
+  </div>
+  <hr style="margin:28px 0 18px;border:0;border-top:1px dashed var(--border);">
+  <p style="font-size:0.9rem;color:var(--secondary);margin-bottom:8px;">或者直接读这三篇核心指南：</p>
+  <ul style="text-align:left;display:inline-block;margin:0;line-height:2;">
+    <li><a href="{{ "/posts/feature-tests/" | absLangURL }}">功能特性可用性测试报告</a></li>
+    <li><a href="{{ "/posts/configuration-guide/" | absLangURL }}">配置方法详解（hugo.toml / Front Matter / 菜单）</a></li>
+    <li><a href="{{ "/posts/personalization-deep-dive/" | absLangURL }}">高度个性化设置指南</a></li>
+  </ul>
+</div>
+{{- end }}

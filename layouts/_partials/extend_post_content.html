@@ -1,0 +1,75 @@
+{{- /*
+  项目级 extend_post_content.html（覆盖 PaperMod 空钩子）
+  调用位置：single.html 中正文 </div> 之后、文章底部标签/上一篇下一篇 <footer> 之前。
+  single.html 用普通 partial 调用（非 partialCached），因此可以安全使用页面级上下文。
+*/ -}}
+
+{{- /* 1. 文章信息增强条：分类、系列、中文字数与阅读时长估算 */ -}}
+{{- if site.Params.personal.enableCustomSummaryMeta }}
+{{- $hanOnly := replaceRE "[^\\p{Han}]" "" .Plain -}}
+{{- $hanCount := len (split $hanOnly "") -}}
+{{- /* 按 400 汉字/分钟估算（向上取整，至少 1 分钟） */ -}}
+{{- $minutes := int (math.Max 1 (div (add $hanCount 399) 400)) -}}
+<div class="post-info-strip">
+  <div class="post-info-row">
+    {{- with .GetTerms "categories" -}}
+      <span class="post-info-label">分类</span>
+      {{- range . }}<a class="custom-tag-pill" href="{{ .RelPermalink }}">📁 {{ .LinkTitle }}</a>{{ end }}
+    {{- end }}
+  </div>
+  {{- with .GetTerms "series" }}
+  <div class="post-info-row">
+    <span class="post-info-label">系列</span>
+    {{- range . }}<a class="custom-tag-pill" href="{{ .RelPermalink }}">📚 {{ .LinkTitle }}</a>{{ end }}
+  </div>
+  {{- end }}
+  <div class="post-info-row post-cjk-stats">
+    📝 正文汉字约 <strong>{{ $hanCount }}</strong> 字 · 按 400 字/分钟估算阅读约 <strong>{{ $minutes }}</strong> 分钟
+    <span title="Hugo 内置 WordCount 在 hasCJKLanguage=true 时会统计 CJK 字与非 CJK 单词，内置 ReadingTime 默认按 212 词/分钟计算">（对比 Hugo 内置口径：WordCount={{ .WordCount }}，ReadingTime={{ .ReadingTime }} min）</span>
+  </div>
+</div>
+{{- end }}
+
+{{- /* 2. 同系列文章导航盒（基于自定义 series taxonomy） */ -}}
+{{- if site.Params.personal.enableSeriesBox }}
+{{- with .GetTerms "series" }}
+  {{- range . }}
+    {{- $termPage := . -}}
+    {{- with $termPage.RegularPages }}
+    <nav class="series-box" aria-label="系列文章导航">
+      <h3>📚 所属系列：{{ $termPage.LinkTitle }}（共 {{ len . }} 篇）</h3>
+      <ol class="series-list">
+        {{- range .ByDate }}
+          {{- if eq .Permalink $.Permalink }}
+          <li class="active">{{ .Title }} <span class="badge badge-orange">当前篇</span></li>
+          {{- else }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{- end }}
+        {{- end }}
+      </ol>
+    </nav>
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- end }}
+
+{{- /* 3. 相关文章推荐（调用 Hugo 页集合方法 site.RegularPages.Related） */ -}}
+{{- if site.Params.personal.enableRelatedPosts }}
+{{- $related := where (site.RegularPages.Related . | default (slice)) "Permalink" "!=" .Permalink | first 3 -}}
+{{- with $related }}
+<section class="related-section" aria-label="相关文章推荐">
+  <h3>🔗 相关阅读（基于标签 / 分类 / 系列相似度计算）</h3>
+  <div class="related-grid">
+    {{- range . }}
+    <a class="related-card" href="{{ .RelPermalink }}">
+      <div>
+        <div class="related-card-title">{{ .Title }}</div>
+        <div class="related-card-summary">{{ .Description | default (.Summary | plainify) | truncate 48 }}</div>
+      </div>
+      <div class="related-card-meta">{{ .Date.Format "2006-01-02" }} · {{ .WordCount }} 词/字</div>
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+{{- end }}

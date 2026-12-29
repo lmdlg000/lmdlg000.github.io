@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh" dir="auto" data-theme="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>自定义 Shortcode 交互与嵌套测试合集 | lmdlg000.site(); // Construction Site</title>
+<meta name="description" content="集中测试 callout、badge、collapse、timeline、kbd 五种自定义/增强短代码的各种参数形式、颜色变体与多层嵌套表现。">
+<meta name="author" content="lmdlg000">
+<link rel="canonical" href="http://localhost:1313/posts/shortcode-playground/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.7cf635768e837310c742279d723c57cce76f56fcd0d0769fdb6f68901d52a385.css" integrity="sha256-fPY1do6DcxDHQiedcjxXzOdvVvzQ0Haf229okB1So4U=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/images/favicon.svg">
+<link rel="apple-touch-icon" href="http://localhost:1313/images/apple-touch-icon.png">
+<meta name="theme-color" content="#f7f2e8">
+<link rel="alternate" hreflang="zh" href="http://localhost:1313/posts/shortcode-playground/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script>
+<style id="user-config-css-vars">:root { --custom-card-shadow: 0 8px 24px -12px rgba(122, 92, 58, 0.22); --header-height: 64px; --home-info-margin-bottom: 36px; --home-info-margin-top: 28px; --home-info-padding-x: 32px; --home-info-padding-y: 28px; --home-info-radius: 18px; --main-width: 780px; --nav-width: 1080px; --profile-card-margin-bottom: 36px; --profile-card-margin-top: 28px; --profile-card-max-width: 680px; --profile-card-padding-x: 48px; --profile-card-padding-y: 40px; --profile-card-radius: 24px; --radius: 14px; }</style><script>
+  try {
+    var rootEl = document.documentElement;
+    var savedFont = localStorage.getItem("reading-font");
+    var savedSize = localStorage.getItem("reading-size");
+    if (savedFont) rootEl.setAttribute("data-reading-font", savedFont);
+    if (savedSize) rootEl.setAttribute("data-reading-size", savedSize);
+  } catch (e) {}
+</script>
+
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="lmdlg000.site(); (Alt + H)">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="24" height="24" fill="none"><rect x="3" y="3" width="26" height="26" rx="8" fill="#d97c3c"/><path d="M10 11h12M10 16h8M10 21h10" stroke="#fff8ee" stroke-width="2.6" stroke-linecap="round"/></svg>lmdlg000.site();</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="http://localhost:1313/" title="首页">
+                    <span>首页</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts/" title="文章">
+                    <span>文章</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/series/" title="系列">
+                    <span>系列</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/tags/" title="标签">
+                    <span>标签</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/archives/" title="归档">
+                    <span>归档</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/search/" title="搜索">
+                    <span>搜索</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/about/" title="关于">
+                    <span>关于</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">主页</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/posts/">文章列表</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
+    <h1 class="post-title entry-hint-parent">
+      自定义 Shortcode 交互与嵌套测试合集
+    </h1>
+    <div class="post-description">
+      集中测试 callout、badge、collapse、timeline、kbd 五种自定义/增强短代码的各种参数形式、颜色变体与多层嵌套表现。
+    </div>
+    <div class="post-meta">
+
+<span title='2026-12-24T15:00:00+08:00'>2026年12月24日</span>&nbsp;·&nbsp;<span>lmdlg000</span>
+
+</div>
+  </header>
+<figure class="entry-cover">
+        <a href="/cover-personal.png" target="_blank" rel="noopener noreferrer">
+            <img loading="eager" fetchpriority="high" decoding="async" src="/cover-personal.png" width="1200" height="630" alt="短代码测试封面（本地几何插图）">
+        </a>
+        <figcaption>本页用到的所有短代码模板都在项目 layouts/_shortcodes/ 目录下，可直接打开修改</figcaption>
+</figure>
+<details class="toc"  open>
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">目录</span>
+    </summary>
+
+    <div class="inner"><ul>
+            <li>
+                <a href="#1-badge-%e5%be%bd%e7%ab%a06-%e7%a7%8d%e9%a2%9c%e8%89%b2%e4%b8%8e%e4%b8%a4%e7%a7%8d%e4%bc%a0%e5%8f%82%e6%96%b9%e5%bc%8f" aria-label="1. badge 徽章：6 种颜色与两种传参方式">1. badge 徽章：6 种颜色与两种传参方式</a></li>
+            <li>
+                <a href="#2-callout-%e6%8f%90%e7%a4%ba%e6%a1%86%e4%ba%94%e7%a7%8d%e9%a2%84%e8%ae%be%e4%b8%8e%e5%b5%8c%e5%a5%97%e8%83%bd%e5%8a%9b" aria-label="2. callout 提示框：五种预设与嵌套能力">2. callout 提示框：五种预设与嵌套能力</a></li>
+            <li>
+                <a href="#3-collapse-%e6%8a%98%e5%8f%a0%e9%9d%a2%e6%9d%bf%e5%a4%9a%e7%a7%8d%e5%8f%82%e6%95%b0%e5%85%bc%e5%ae%b9%e4%b8%8e%e6%b7%b1%e5%b1%82%e5%b5%8c%e5%a5%97" aria-label="3. collapse 折叠面板：多种参数兼容与深层嵌套">3. collapse 折叠面板：多种参数兼容与深层嵌套</a></li>
+            <li>
+                <a href="#4-kbd-%e6%8c%89%e9%94%ae%e7%9f%ad%e4%bb%a3%e7%a0%81%e4%b8%8e-papermod-%e5%86%85%e7%bd%ae%e5%bf%ab%e6%8d%b7%e9%94%ae" aria-label="4. kbd 按键短代码与 PaperMod 内置快捷键">4. kbd 按键短代码与 PaperMod 内置快捷键</a></li>
+            <li>
+                <a href="#5-timeline-%e6%97%b6%e9%97%b4%e7%ba%bf%e4%b8%80%e7%af%87%e6%96%87%e8%af%bb%e5%8f%96%e5%a4%9a%e4%b8%aa%e4%b8%8d%e5%90%8c%e6%95%b0%e6%8d%ae%e6%ba%90" aria-label="5. timeline 时间线：一篇文读取多个不同数据源">5. timeline 时间线：一篇文读取多个不同数据源</a>
+            </li>
+        </ul>
+    </div>
+</details>
+
+  <div class="post-content md-content"><p>这页专门测试<strong>自定义组件的各种写法与边界组合</strong>，方便你以后直接复制这里已经跑通的调用方式去写文章。</p>
+<h2 id="1-badge-徽章6-种颜色与两种传参方式">1. badge 徽章：6 种颜色与两种传参方式<a hidden class="anchor" aria-hidden="true" href="#1-badge-徽章6-种颜色与两种传参方式">#</a></h2>
+<p>位置参数写法（第 1 个是文字，第 2 个是颜色名）：
+<span class="badge badge-orange">默认暖橙</span>
+ <span class="badge badge-blue">信息蓝</span>
+ <span class="badge badge-green">成功绿</span>
+ <span class="badge badge-pink">柔和粉</span>
+ <span class="badge badge-purple">柔紫</span>
+ <span class="badge badge-gray">中性灰</span>
+</p>
+<p>命名参数写法（<code>text</code> 指定文字，<code>color</code> 指定颜色，顺序可以任意调换）：
+<span class="badge badge-green">命名参数也支持</span>
+ <span class="badge badge-orange">颜色传错时兜底为橙色</span>
+</p>
+<p>在正文中行内使用示例：当前构建环境是 <span class="badge badge-orange">Hugo v0.173.2</span>
+，主题 <span class="badge badge-blue">PaperMod</span>
+，搜索功能 <span class="badge badge-green">无需后端</span>
+。</p>
+<h2 id="2-callout-提示框五种预设与嵌套能力">2. callout 提示框：五种预设与嵌套能力<a hidden class="anchor" aria-hidden="true" href="#2-callout-提示框五种预设与嵌套能力">#</a></h2>
+<div class="callout callout-info" role="note">
+  <div class="callout-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r="0.6" fill="currentColor"/></svg>
+    <span>info —— 蓝色提示</span>
+  </div>
+  <div class="callout-body">
+    <p>适合写补充说明、背景知识或延伸阅读链接。</p>
+
+  </div>
+</div>
+
+<div class="callout callout-tip" role="note">
+  <div class="callout-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.6 1 1.5 1 2.5h6c0-1 .2-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg>
+    <span>tip —— 绿色小贴士</span>
+  </div>
+  <div class="callout-body">
+    <p>适合写让操作更顺手的技巧，比如按 <kbd class="kbd">Alt</kbd><span class="kbd-plus">+</span><kbd class="kbd">T</kbd> 切换主题，按 <kbd class="kbd">Alt</kbd><span class="kbd-plus">+</span><kbd class="kbd">G</kbd> 返回页面顶部。</p>
+
+  </div>
+</div>
+
+<div class="callout callout-warning" role="note">
+  <div class="callout-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.8 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="0.5"/></svg>
+    <span>warning —— 琥珀色注意</span>
+  </div>
+  <div class="callout-body">
+    <p>适合写「改了可能会踩坑」的地方，比如 <code>unsafe = true</code> 的安全性边界、<code>[permalinks]</code> 变更后旧链接失效。</p>
+
+  </div>
+</div>
+
+<div class="callout callout-danger" role="note">
+  <div class="callout-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.5"/></svg>
+    <span>danger —— 红色危险警告</span>
+  </div>
+  <div class="callout-body">
+    <p>适合写会丢数据或导致安全问题的操作，例如把 <code>public/</code> 目录下的文件当作源文件去手改（下次 <code>hugo</code> 构建会被覆盖！永远改 <code>content/</code> 里的 Markdown 源文件）。</p>
+
+  </div>
+</div>
+
+<div class="callout callout-note" role="note">
+  <div class="callout-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="14 3 14 9 20 9"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
+    <span>note —— 灰色备注</span>
+  </div>
+  <div class="callout-body">
+    <p>适合放旁注、补充出处或不太重要的细节说明。</p>
+
+  </div>
+</div>
+
+<p><strong>标题里也可以用 Markdown 与徽章</strong>（比如下面这个标题里的徽章是在参数里渲染出来的）：</p>
+<div class="callout callout-tip" role="note">
+  <div class="callout-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.6 1 1.5 1 2.5h6c0-1 .2-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg>
+    <span>新版本已就绪 —— 支持列表与引用块</span>
+  </div>
+  <div class="callout-body">
+    <p>除了段落，提示框正文里也可以放完整的列表和引用：</p>
+<ul>
+<li>第一条要点：改配置在 <code>hugo.toml</code>。</li>
+<li>第二条要点：单篇覆盖在文章 Front Matter。</li>
+</ul>
+<blockquote>
+<p>提示框内的引用块：检查左侧橙色边框与提示框边框叠加时的视觉间距。</p>
+</blockquote>
+
+  </div>
+</div>
+
+<h2 id="3-collapse-折叠面板多种参数兼容与深层嵌套">3. collapse 折叠面板：多种参数兼容与深层嵌套<a hidden class="anchor" aria-hidden="true" href="#3-collapse-折叠面板多种参数兼容与深层嵌套">#</a></h2>
+<p>本站覆盖了主题自带的 <code>collapse.html</code>，因此它现在<strong>同时兼容四种写法</strong>：</p>
+<details class="custom-collapse">
+  <summary>写法 1：位置参数直接给标题</summary>
+  <div class="custom-collapse-body">
+    <p>在模板里对应 <code>{{ .Get 0 }}</code>。这是写起来最短的形式。</p>
+
+  </div>
+</details>
+
+<details class="custom-collapse">
+  <summary>写法 2：主题原版 summary 参数（向后兼容）</summary>
+  <div class="custom-collapse-body">
+    <p>PaperMod 原版 <code>collapse.html</code> 读的是 <code>summary</code> 参数，如果你以前的文章写了 <code>summary=&quot;...&quot;</code>，覆盖后依然正常显示。</p>
+
+  </div>
+</details>
+
+<details class="custom-collapse" open>
+  <summary>写法 3：title 参数 + open=true 默认展开</summary>
+  <div class="custom-collapse-body">
+    <p>这一格因为设了 <code>open=true</code>（或 <code>openByDefault=true</code>），页面一打开就是展开状态，不需要点击。</p>
+
+  </div>
+</details>
+
+<details class="custom-collapse">
+  <summary>写法 4：超大号综合嵌套测试（里面套提示框、徽章、二级折叠与代码块）</summary>
+  <div class="custom-collapse-body">
+    <p>外层折叠里先放一个提示框：</p>
+<div class="callout callout-info" role="note">
+  <div class="callout-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r="0.6" fill="currentColor"/></svg>
+    <span>我在折叠面板里面</span>
+  </div>
+  <div class="callout-body">
+    <p>验证嵌套调用时 <code>$.Page.RenderString</code> 能正确处理内部 Markdown 和内层短代码而不转义 HTML。</p>
+  </div>
+</div>
+<p>再放一个内层折叠面板（HTML 原生 <code>&lt;details&gt;</code> 标签天然支持嵌套）：</p>
+<details class="custom-collapse">
+  <summary>内层折叠：再点我展开第二层</summary>
+  <div class="custom-collapse-body">
+    <p>第二层内容里还有一枚徽章：<span class="badge badge-purple">Layer 2</span>
+与组合键 <kbd class="kbd">Ctrl</kbd><span class="kbd-plus">+</span><kbd class="kbd">Alt</kbd><span class="kbd-plus">+</span><kbd class="kbd">Del</kbd></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># 第二层折叠中的 Python 代码块高亮测试</span>
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">hello</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="sa">f</span><span class="s2">&#34;你好，</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">！&#34;</span>
+</span></span></code></pre></div>
+  </div>
+</details>
+<p>外层折叠结尾的正常段落：即使内部有嵌套折叠块，外层这块段落也应当自然接在下面，间距正常、不出现 <code>&lt;p&gt;</code> 标签残留文本。</p>
+
+  </div>
+</details>
+
+<blockquote>
+<p>如果你页面上看到任何字面字符串 <code>&lt;p&gt;</code>、<code>&lt;/div&gt;</code> 或 <code>data-shortcode</code> 之类的占位符残留，说明短代码闭合写法写错了（例如无内嵌内容的短代码多加了 <code>{{&lt; /xxx &gt;}}</code>）。本页刻意包含了长嵌套组合，就是为了帮你验证模板健壮性。</p>
+</blockquote>
+<h2 id="4-kbd-按键短代码与-papermod-内置快捷键">4. kbd 按键短代码与 PaperMod 内置快捷键<a hidden class="anchor" aria-hidden="true" href="#4-kbd-按键短代码与-papermod-内置快捷键">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">操作目标</th>
+					<th style="text-align: left">快捷键（HTML <code>&lt;kbd&gt;</code> 元素样式来自 kbd 短代码）</th>
+					<th style="text-align: left">来源</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left">回到首页</td>
+					<td style="text-align: left"><kbd class="kbd">Alt</kbd><span class="kbd-plus">+</span><kbd class="kbd">H</kbd></td>
+					<td style="text-align: left">PaperMod <code>header.html</code> logo 的 <code>accesskey=&quot;h&quot;</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left">切换浅色/深色主题</td>
+					<td style="text-align: left"><kbd class="kbd">Alt</kbd><span class="kbd-plus">+</span><kbd class="kbd">T</kbd></td>
+					<td style="text-align: left">PaperMod <code>header.html</code> <code>#theme-toggle</code> 的 <code>accesskey=&quot;t&quot;</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left">聚焦搜索框</td>
+					<td style="text-align: left"><kbd class="kbd">Alt</kbd><span class="kbd-plus">+</span><kbd class="kbd">/</kbd></td>
+					<td style="text-align: left">PaperMod <code>header.html</code> 对 <code>layout</code> 为 <code>search</code> 的菜单项加 <code>accesskey=&quot;/&quot;</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left">返回页面顶部</td>
+					<td style="text-align: left"><kbd class="kbd">Alt</kbd><span class="kbd-plus">+</span><kbd class="kbd">G</kbd></td>
+					<td style="text-align: left">PaperMod <code>footer.html</code> <code>#top-link</code> 的 <code>accesskey=&quot;g&quot;</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left">自定义组合键示例</td>
+					<td style="text-align: left"><kbd class="kbd">Ctrl</kbd><span class="kbd-plus">+</span><kbd class="kbd">Shift</kbd><span class="kbd-plus">+</span><kbd class="kbd">P</kbd></td>
+					<td style="text-align: left">本项目 <code>layouts/_shortcodes/kbd.html</code> 用 <code>strings.TrimSpace</code> 去空格渲染</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p>浏览器说明：<code>accesskey</code> 在不同操作系统/浏览器上的组合键可能是 <code>Alt + 字母</code>（Windows Chrome/Firefox）或 <code>Ctrl + Alt + 字母</code>（部分 Linux/Windows 浏览器），属于浏览器标准行为。</p>
+</blockquote>
+<h2 id="5-timeline-时间线一篇文读取多个不同数据源">5. timeline 时间线：一篇文读取多个不同数据源<a hidden class="anchor" aria-hidden="true" href="#5-timeline-时间线一篇文读取多个不同数据源">#</a></h2>
+<p><strong>数据源 A</strong>：<code>data/timelines/roadmap.yaml</code>（不传 <code>data</code> 参数时默认读它）</p>
+
+<div class="timeline-block">
+  <div class="timeline-title">暖纸研所 Hugo Demo 演进路线（示例数据）</div>
+  <ol class="timeline-list">
+    <li class="timeline-item timeline-item-success">
+      <div class="timeline-meta">
+        <time>2026 Q4 · 阶段 1</time><span class="badge badge-green">已完成</span>
+
+      </div>
+      <div class="timeline-item-title">初始化与主题接入</div>
+      <p class="timeline-desc">使用 hugo new site 生成目录，源码方式接入 PaperMod，不依赖 Go Modules。</p>
+    </li>
+    <li class="timeline-item timeline-item-primary">
+      <div class="timeline-meta">
+        <time>2026 Q4 · 阶段 2</time><span class="badge badge-orange">进行中</span>
+
+      </div>
+      <div class="timeline-item-title">warm-paper 色板与 CSS 变量注入</div>
+      <p class="timeline-desc">通过 assets/css/extended/ 扩展样式，并支持在 hugo.toml 的 params.personal.cssVars 动态调参。</p>
+    </li>
+    <li class="timeline-item timeline-item-primary">
+      <div class="timeline-meta">
+        <time>2026 Q4 · 阶段 3</time><span class="badge badge-orange">进行中</span>
+
+      </div>
+      <div class="timeline-item-title">功能测试矩阵与内容建设</div>
+      <p class="timeline-desc">补齐 Markdown 语法、KaTeX 构建期公式、本地 Mermaid 图表与自定义 Shortcode 测试用例。</p>
+    </li>
+    <li class="timeline-item timeline-item-muted">
+      <div class="timeline-meta">
+        <time>待定</time><span class="badge badge-gray">待规划</span>
+
+      </div>
+      <div class="timeline-item-title">接入真实业务内容并部署</div>
+      <p class="timeline-desc">替换占位文案，配置正式 baseURL，按目标平台要求上传 public/ 静态文件。</p>
+    </li>
+  </ol>
+</div>
+
+<p><strong>数据源 B</strong>：<code>data/timelines/learning.yaml</code>（通过 <code>data=&quot;learning&quot;</code> 指定文件名）</p>
+
+<div class="timeline-block">
+  <div class="timeline-title">新手 30 分钟上手 Hugo（示例学习路线）</div>
+  <ol class="timeline-list">
+    <li class="timeline-item timeline-item-primary">
+      <div class="timeline-meta">
+        <time>0 - 5 分钟</time><span class="badge badge-orange">进行中</span>
+
+      </div>
+      <div class="timeline-item-title">跑起来本地预览</div>
+      <p class="timeline-desc">在项目根目录执行 <code>hugo server -D</code>，浏览器打开终端提示的地址（默认 http://localhost:1313）。</p>
+    </li>
+    <li class="timeline-item timeline-item-primary">
+      <div class="timeline-meta">
+        <time>5 - 15 分钟</time><span class="badge badge-gray">待规划</span>
+
+      </div>
+      <div class="timeline-item-title">新建第一篇自己的文章</div>
+      <p class="timeline-desc">执行 <code>hugo new content posts/hello.md</code> 生成草稿，把 <code>draft</code> 改成 <code>false</code> 并替换正文。</p>
+    </li>
+    <li class="timeline-item timeline-item-primary">
+      <div class="timeline-meta">
+        <time>15 - 30 分钟</time><span class="badge badge-green">已完成</span>
+
+      </div>
+      <div class="timeline-item-title">换标题、配色和首页模式</div>
+      <p class="timeline-desc">修改 <code>hugo.toml</code> 中的 <code>title</code>、<code>[params.personal.cssVars]</code> 与 <code>[params.profileMode] enabled</code>。</p>
+    </li>
+  </ol>
+</div>
+
+<p>验收点：</p>
+<ul>
+<li>两条时间线的标题、条目数与文字内容完全不同，证明数据确实是按文件名从 <code>data/timelines/</code> 动态读取的，而不是写死在模板里。</li>
+<li>每条状态标签（已完成 / 进行中 / 待规划）的颜色不同（分别对应绿、橙、灰徽章）。</li>
+<li>如果你把 <code>data</code> 参数改成一个不存在的名字（比如 <code>data=&quot;not-exist&quot;</code>），构建终端会出现 <code>WARN</code> 提示，页面上也会显示一个友好的占位框告诉你缺少哪个 YAML 文件，<strong>不会导致整站构建失败</strong>。</li>
+</ul>
+
+  </div><div class="post-info-strip">
+  <div class="post-info-row"><span class="post-info-label">分类</span><a class="custom-tag-pill" href="/categories/%E4%B8%AA%E6%80%A7%E5%8C%96%E9%AD%94%E6%94%B9/">📁 个性化魔改</a>
+  </div>
+  <div class="post-info-row post-cjk-stats">
+    📝 正文汉字约 <strong>1384</strong> 字 · 按 400 字/分钟估算阅读约 <strong>4</strong> 分钟
+    <span title="Hugo 内置 WordCount 在 hasCJKLanguage=true 时会统计 CJK 字与非 CJK 单词，内置 ReadingTime 默认按 212 词/分钟计算">（对比 Hugo 内置口径：WordCount=2067，ReadingTime=5 min）</span>
+  </div>
+</div>
+<section class="related-section" aria-label="相关文章推荐">
+  <h3>🔗 相关阅读（基于标签 / 分类 / 系列相似度计算）</h3>
+  <div class="related-grid">
+    <a class="related-card" href="/posts/personalization-deep-dive/">
+      <div>
+        <div class="related-card-title">高度个性化设置指南：主题换肤、钩子、模板覆盖与 Shortcode 开发</div>
+        <div class="related-card-summary">深入演示不修改 themes/ 源码前提下，如何用 CSS 变量、参数驱动内联样式、extend …</div>
+      </div>
+      <div class="related-card-meta">2026-12-22 · 8278 词/字</div>
+    </a>
+  </div>
+</section>
+
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/shortcode/">Shortcode</a></li>
+      <li><a href="http://localhost:1313/tags/%E5%B5%8C%E5%A5%97%E6%B5%8B%E8%AF%95/">嵌套测试</a></li>
+      <li><a href="http://localhost:1313/tags/%E9%AD%94%E6%94%B9%E7%BB%84%E4%BB%B6/">魔改组件</a></li>
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>Copyright © 2024-now lmdlg000</span> · 
+        主题 PaperMod · 色板 warm-paper · 纯本地构建无外部 CDN · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+<div id="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<div id="reading-tools" role="group" aria-label="阅读偏好工具">
+  <button type="button" data-size-set="small" title="缩小正文字号" aria-label="缩小正文字号" aria-pressed="false">A-</button>
+  <button type="button" data-size-set="normal" title="恢复默认字号" aria-label="恢复默认字号" aria-pressed="true">A</button>
+  <button type="button" data-size-set="large" title="放大正文字号" aria-label="放大正文字号" aria-pressed="false">A+</button>
+  <button type="button" data-font-toggle title="切换正文霞鹜文楷 GB / 宋体" aria-label="切换正文霞鹜文楷 GB 或宋体" aria-pressed="false">楷体</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+   
+  var barWrap = document.getElementById("reading-progress");
+  var bar = document.getElementById("reading-progress-bar");
+  if (barWrap && bar) {
+    var barTicking = false;
+    function updateBar() {
+      var doc = document.documentElement;
+      var maxScroll = doc.scrollHeight - window.innerHeight;
+      var top = window.pageYOffset || doc.scrollTop || 0;
+      var ratio = maxScroll > 0 ? Math.min(1, Math.max(0, top / maxScroll)) : 0;
+      bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      barWrap.style.opacity = maxScroll > 40 ? "1" : "0";
+      barTicking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!barTicking) {
+        barTicking = true;
+        window.requestAnimationFrame(updateBar);
+      }
+    }, { passive: true });
+    window.addEventListener("resize", updateBar);
+    updateBar();
+  }
+
+   
+  var tools = document.getElementById("reading-tools");
+  if (tools) {
+    function syncButtons() {
+      var size = document.documentElement.getAttribute("data-reading-size") || "normal";
+      var sizeBtns = tools.querySelectorAll("[data-size-set]");
+      sizeBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-size-set") === size ? "true" : "false");
+      });
+      var isSerif = document.documentElement.getAttribute("data-reading-font") === "serif";
+      var fontBtn = tools.querySelector("[data-font-toggle]");
+      if (fontBtn) {
+        fontBtn.setAttribute("aria-pressed", isSerif ? "true" : "false");
+        fontBtn.textContent = isSerif ? "宋体" : "楷体";
+        fontBtn.title = isSerif ? "当前：衬线宋体系（点击切回霞鹜文楷 GB）仅正文生效" : "当前：霞鹜文楷 GB（点击切换为宋体系）仅正文生效";
+      }
+    }
+    tools.addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      try {
+        if (btn.hasAttribute("data-size-set")) {
+          var s = btn.getAttribute("data-size-set");
+          if (s === "normal") {
+            document.documentElement.removeAttribute("data-reading-size");
+            localStorage.removeItem("reading-size");
+          } else {
+            document.documentElement.setAttribute("data-reading-size", s);
+            localStorage.setItem("reading-size", s);
+          }
+        } else if (btn.hasAttribute("data-font-toggle")) {
+          var cur = document.documentElement.getAttribute("data-reading-font");
+          if (cur === "serif") {
+            document.documentElement.removeAttribute("data-reading-font");
+            localStorage.removeItem("reading-font");
+          } else {
+            document.documentElement.setAttribute("data-reading-font", "serif");
+            localStorage.setItem("reading-font", "serif");
+          }
+        }
+      } catch (err) {   }
+      syncButtons();
+    });
+    syncButtons();
+  }
+
+   
+  var diagrams = Array.prototype.slice.call(document.querySelectorAll(".mermaid"));
+  if (diagrams.length > 0) {
+    var sources = new Map();
+    diagrams.forEach(function (el) { sources.set(el, el.textContent); });
+
+    function isDark() {
+      return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    function palette() {
+      if (isDark()) {
+        return {
+          primaryColor: "#2e2822",
+          primaryTextColor: "#f3ece0",
+          primaryBorderColor: "#e59452",
+          lineColor: "#b3a593",
+          secondaryColor: "#3a3229",
+          tertiaryColor: "#26221e",
+          clusterBkg: "#26221e",
+          clusterBorder: "#3b342b",
+          edgeLabelBackground: "#26221e",
+          nodeTextColor: "#f3ece0"
+        };
+      }
+      return {
+        primaryColor: "#fbf8f1",
+        primaryTextColor: "#2f2a25",
+        primaryBorderColor: "#d97c3c",
+        lineColor: "#8a7f70",
+        secondaryColor: "#f3e6d4",
+        tertiaryColor: "#f7f2e8",
+        clusterBkg: "#fbf8f1",
+        clusterBorder: "#ded4c4",
+        edgeLabelBackground: "#f7f2e8",
+        nodeTextColor: "#2f2a25"
+      };
+    }
+
+    var rendering = false;
+    var needsRerender = false;
+    function renderAll() {
+      if (typeof window.mermaid === "undefined") return;
+      if (rendering) { needsRerender = true; return; }
+      rendering = true;
+
+      window.mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "strict",
+        suppressErrors: true,
+        theme: "base",
+        themeVariables: palette(),
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+      });
+
+      
+      diagrams.forEach(function (el) {
+        el.removeAttribute("data-processed");
+        el.textContent = sources.get(el);
+      });
+
+      try {
+        var result = window.mermaid.run({ nodes: diagrams });
+        Promise.resolve(result).catch(function (err) {
+          console.warn("Mermaid 图表语法提示（不影响其它内容）：", err);
+        }).finally(function () {
+          rendering = false;
+          if (needsRerender) { needsRerender = false; renderAll(); }
+        });
+      } catch (e) {
+        rendering = false;
+        console.warn("Mermaid 渲染异常：", e);
+      }
+    }
+
+    var scriptEl = document.createElement("script");
+    scriptEl.src = "\/js\/vendor\/mermaid.min.js";
+    scriptEl.async = true;
+    scriptEl.onload = renderAll;
+    scriptEl.onerror = function () {
+      diagrams.forEach(function (el) {
+        el.insertAdjacentHTML("afterbegin", '<p class="mermaid-diagram-fallback">本地 Mermaid 脚本加载失败，请检查 static/js/vendor/mermaid.min.js 是否存在。</p>');
+      });
+    };
+    document.body.appendChild(scriptEl);
+
+    var themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      
+      themeBtn.addEventListener("click", function () {
+        setTimeout(renderAll, 0);
+      });
+    }
+  }
+})();
+</script>
+
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

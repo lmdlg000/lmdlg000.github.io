@@ -1,0 +1,363 @@
+# ============================================================================
+# Hugo v0.173 + PaperMod 演示配置
+# 文件格式：TOML（语法严格，键名区分大小写；字符串推荐双引号，含反斜杠可用单引号字面量）
+#
+# ⚠️ TOML 最重要的规则：
+#   所有「根级键」（没有 [section] 归属的键）必须写在第一个 [section] 之前！
+#   如果把 summaryLength 写到 [markup] 后面，它会被解析成 markup.summaryLength 而静默失效。
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+# 1. 根级基础设置
+# ---------------------------------------------------------------------------
+baseURL = "https://lmdlg000.github.io/"   # 正式部署时的站点根地址；本地 hugo server 会自动覆盖为 http://localhost:1313/
+title = "lmdlg000.site(); // Construction Site"                # 站点名称（同时出现在浏览器标题、RSS 与页脚）
+theme = "PaperMod"                        # 使用 themes/PaperMod 目录下的主题（纯本地文件，不走 Hugo Modules，无需 Go）
+locale = "zh-Hans-CN"                     # v0.158.0 起替代 languageCode；带 script 子标签的写法更标准（zh-Hans-CN / zh-Hant-TW）
+defaultContentLanguage = "zh"             # 默认内容语言键：同时决定 PaperMod 读取 i18n/zh.yaml（简体中文包）
+copyright = "Copyright © 2024-now lmdlg000"  # 页脚版权，支持 Markdown 链接
+enableRobotsTXT = true                    # 生成 robots.txt（具体内容由 PaperMod 的 layouts/robots.txt 模板控制）
+summaryLength = 50                        # 未写 <!--more--> 时自动摘要的词数上限
+hasCJKLanguage = true                     # 告诉 Hugo 本站含 CJK（中日韩）字符，影响词数与摘要估算
+pluralizelisttitles = false               # 关闭列表页标题英文复数化（避免给中文标题加 s）
+capitalizelisttitles = false              # 关闭列表页标题首字母强制大写
+titleCaseStyle = "none"                   # none 最省事：不会把标题里的 hugo / API 改成 Hugo / Api
+
+# ---------------------------------------------------------------------------
+# 2. 语言与多语言（当前只启用一种内容语言；保留结构方便以后加 en）
+#    <html lang> 默认输出语言键 zh（合法的 BCP 47 标签）；日期输出由 locale 控制。
+# ---------------------------------------------------------------------------
+[languages]
+  [languages.zh]
+    locale = "zh-Hans-CN"
+    label = "简体中文"
+    weight = 1
+
+# ---------------------------------------------------------------------------
+# 3. 固定链接（permalinks）——默认即为 /posts/文章名/，这里演示显式写法
+#    单个页面的 URL 还可在 Front Matter 用 slug / url / aliases 覆盖（见配置教程文章）
+# ---------------------------------------------------------------------------
+[permalinks]
+  [permalinks.page]
+    posts = "/posts/:slug/"
+
+# ---------------------------------------------------------------------------
+# 4. 分页与 RSS / Sitemap / 相关文章
+#    注意：旧教程里的顶层 paginate = 10 在新版中已迁移到 [pagination] pagerSize
+# ---------------------------------------------------------------------------
+[pagination]
+  pagerSize = 5                           # 故意设为 5：本站发布 7+ 篇后即可在 /posts/ 看到「上一页 / 下一页」分页
+
+[services.rss]
+  limit = 20                              # RSS 订阅源最多包含的文章数（-1 为不限）
+
+[sitemap]
+  filename = "sitemap.xml"
+
+# 相关文章：由 extend_post_content.html 调用 site.RegularPages.Related . 渲染
+# 注意（v0.173.0 新规）：索引 Front Matter 参数（含 tags/categories/series 等分类法字段）必须加 params. 前缀！
+# 权重是相对权重（如 3、2），threshold 是 0–100 的相关性分数；includeNewer=true 允许关联到日期更新的文章。
+[related]
+  includeNewer = true
+  threshold = 50
+  toLower = true
+  [[related.indices]]
+    name = "params.tags"
+    weight = 3
+  [[related.indices]]
+    name = "params.categories"
+    weight = 2
+  [[related.indices]]
+    name = "params.series"
+    weight = 2
+
+# ---------------------------------------------------------------------------
+# 5. Taxonomies（分类法）——默认 tags / categories，额外增加 series（系列专栏）
+#    等号左边是「单数标识」（模板 .GetTerms 用），右边是「URL 路径段」
+# ---------------------------------------------------------------------------
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  series = "series"
+
+# ---------------------------------------------------------------------------
+# 6. 输出格式（outputs）——PaperMod 搜索功能依赖首页输出 JSON（生成 /index.json）
+# ---------------------------------------------------------------------------
+[outputs]
+  home = ["html", "rss", "json"]          # 相比默认 ["html", "rss"] 多出 json，供站内全文搜索读取
+  page = ["html"]
+  section = ["html", "rss"]
+  taxonomy = ["html", "rss"]
+  term = ["html", "rss"]
+
+# ---------------------------------------------------------------------------
+# 7. Markdown 与代码高亮（markup）
+# ---------------------------------------------------------------------------
+[markup]
+  defaultMarkdownHandler = "goldmark"     # 内置 CommonMark/Goldmark 引擎
+
+  [markup.goldmark]
+    [markup.goldmark.parser]
+      autoHeadingID = true                # 自动给标题生成 id 锚点（TOC 与标题链接的基础）
+      autoIDType = "github"               # 标题 id 采用 GitHub 风格（英文小写连字符，中文保留）
+      [markup.goldmark.parser.attribute]
+        title = true                      # 允许 ![alt](img "title") 等属性
+        block = true                      # 允许块级属性语法，如标题后写 {#custom-id .my-class}
+
+    [markup.goldmark.renderer]
+      # unsafe = false 是 Hugo 默认安全策略：正文里的原生 HTML 标签会被转义成文本。
+      # 本 Demo 设为 true 用于测试 <kbd>、<sub> 等行内 HTML；若站点允许陌生人投稿务必改回 false！
+      unsafe = true
+
+    [markup.goldmark.extensions]
+      table = true                        # GFM 表格
+      strikethrough = true                # ~~删除线~~
+      tasklist = true                     # - [ ] / - [x] 任务清单
+      definitionlist = true               # 定义列表（Term \n : Definition）
+      linkify = true                      # 自动把裸链接 https://... 变成超链接
+      [markup.goldmark.extensions.footnote]
+        enable = true                     # 脚注 [^1]
+        backlinkHTML = "&#x21a9;&#xfe0e;"
+      [markup.goldmark.extensions.typographer]
+        enable = true                     # 智能标点（如 -- 转长破折号、直引号转弯引号）
+      [markup.goldmark.extensions.cjk]
+        eastAsianLineBreaksStyle = "simple"  # 中文换行不额外产生空格，适合中英文混排段落
+      # 公式原样透传：保留 \( ... \) 与 $$ ... $$ 定界符，交给 layouts/_markup/render-passthrough.html 编译
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          inline = [['\(', '\)']]
+          block = [['$$', '$$'], ['\[', '\]']]
+          # 为什么不默认开 ['$', '$']？因为写技术文章常出现 $HOME、$PATH、$5 等美元符号，
+          # 开启后两个 $ 之间的内容会被误判为公式！改用 \( ... \) 对技术博客最安全（也可在此追加 ['$', '$']）。
+
+  # Chroma 代码高亮：PaperMod 要求 noClasses = false，才能用 CSS 类同时适配浅色/深色主题
+  [markup.highlight]
+    noClasses = false
+    codeFences = true                     # ```go 围栏代码块启用语法高亮
+    guessSyntax = true                    # 围栏没写语言时自动猜测语言
+    lineNos = false                       # 全局默认不显示行号；单块可用 {linenos=true} 或代码块属性开启（见测试文）
+    lineNumbersInTable = true
+    tabWidth = 4
+
+  [markup.tableOfContents]
+    startLevel = 2                        # TOC 从 h2 开始收录（文章标题 h1 不进 TOC）
+    endLevel = 4                          # 收录到 h4
+    ordered = false                       # 目录用圆点列表而非 1. 编号
+
+# ---------------------------------------------------------------------------
+# 8. 图片处理（imaging）——只对 Page Bundle / assets 内的本地 PNG/JPG 生效
+# ---------------------------------------------------------------------------
+[imaging]
+  resampleFilter = "CatmullRom"            # 缩放采样算法，兼顾速度与清晰度
+  # 注意：顶层 imaging.quality 自 Hugo v0.163.0 起已弃用，必须按图片格式分别设置：
+  [imaging.jpeg]
+    quality = 82
+  [imaging.webp]
+    quality = 82
+  [imaging.avif]
+    quality = 60
+
+# ---------------------------------------------------------------------------
+# 9. Front Matter 字段映射（默认已支持 date/lastmod/publishDate/expiryDate）
+#    演示开启 git 提交时间需要项目是 git 仓库；本目录非 git 仓库，故只用显式字段，避免警告。
+# ---------------------------------------------------------------------------
+[frontmatter]
+  lastmod = [":fileModTime", "lastmod", "modified", "date"]
+
+# ---------------------------------------------------------------------------
+# 10. 隐私与外部服务——默认不接入任何第三方统计或追踪
+# ---------------------------------------------------------------------------
+[privacy]
+  [privacy.googleAnalytics]
+    disable = true
+  [privacy.twitter]
+    disable = true
+
+# ---------------------------------------------------------------------------
+# 11. PaperMod 主题参数与我们的自定义参数
+# ---------------------------------------------------------------------------
+[params]
+  # ---- 基础信息 ----
+  env = "development"                     # 开发阶段设为 development 可避免提前输出 index,follow；正式发布前可改 production
+  description = "Hugo Site Test"
+  keywords = ["Hugo", "PaperMod", "Markdown", "Config", "Overhaul"]
+  author = "lmdlg000"
+
+  # ---- 顶部 Logo 与主题切换 ----
+  [params.label]
+    text = "lmdlg000.site();"                      # 左上角站点短名称
+    iconSVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="24" height="24" fill="none"><rect x="3" y="3" width="26" height="26" rx="8" fill="#d97c3c"/><path d="M10 11h12M10 16h8M10 21h10" stroke="#fff8ee" stroke-width="2.6" stroke-linecap="round"/></svg>'
+
+  defaultTheme = "auto"                   # light / dark / auto：默认跟随系统，用户点右上角月亮/太阳可切换并记忆
+  disableThemeToggle = false              # 显示深浅色切换按钮（快捷键 Alt + T）
+  disableScrollToTop = false              # PaperMod 自带返回顶部按钮（快捷键 Alt + G）
+
+  # ---- 文章列表与详情页的默认行为（在文章 Front Matter 中可用同名参数覆盖）----
+  ShowReadingTime = true                  # 显示阅读时间（内置 .ReadingTime；中文更准的算法见我们的魔改演示）
+  ShowWordCount = false                   # 默认不显示英文分词口径的字数（中文不准），改用 extend_post_content 的中文统计
+  ShowPostNavLinks = true                 # 文末显示上一篇 / 下一篇
+  ShowBreadCrumbs = true                  # 文章顶部显示面包屑（主页 / 栏目 / …）
+  ShowToc = false                         # 全局默认关闭 TOC，由文章 Front Matter 按需开启（演示文章级覆盖！）
+  TocOpen = false                         # TOC 是否默认展开（false 时作为可折叠块）
+  ShowCodeCopyButtons = true              # 代码块右上角显示「复制」按钮
+  ShowShareButtons = false                # 分享按钮会跳外部社交网站，默认关闭更清爽（想要可在 Front Matter 或此处开启）
+  ShowRssButtonInSectionTermList = true   # 栏目/标签页标题旁显示 RSS 订阅小图标
+  ShowPageNums = true                     # 分页按钮显示「2/4」页码
+  ShowAllPagesInArchive = true            # 归档页聚合全站文章（不受栏目限制）
+  disableSpecial1stPost = true            # 首页第一篇文章不做特殊大卡片样式，所有卡片统一风格
+
+  # ---- 封面图全局设置（单篇可用 cover.hiddenInList / cover.hiddenInSingle 覆盖）----
+  [params.cover]
+    responsiveImages = true               # Page Bundle / assets 内的图片自动生成多宽度 srcset
+    linkFullImages = true                 # 文章页点击封面图在新标签打开原图
+
+  # ---- 社交图标（显示在 Profile 首页卡片等位置）----
+  [[params.socialIcons]]
+    name = "rss"
+    url = "/index.xml"
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/lmdlg000"
+  [[params.socialIcons]]
+    name = "bilibili"
+    url = "https://space.bilibli.com/3546615807739960"
+  [[params.socialIcons]]
+    name = "email"
+    url = "mailto:lmdlg835@outlook.com"
+
+  # ---- 首页 Profile 模式（开启后首页显示个人名片卡；设为 false 则首页显示文章流+homeInfoParams）----
+  [params.profileMode]
+    enabled = true                        # 默认用「文章流 + 顶部欢迎卡」；改成 true 可立刻体验 Profile 名片首页！
+    title = "lmdlg000.site();"
+    subtitle = "const bool isAlwaysLearning = true;"
+    imageUrl = "images/avatar.png"        # static/images/avatar.png（static 下文件用 absURL 引用）
+    imageWidth = 120
+    imageHeight = 120
+    imageTitle = "avatar"
+    [[params.profileMode.buttons]]
+      name = "🧑‍💻 代码评测台"
+      url = "https://lmdlg000.github.io/codejudge/"
+    [[params.profileMode.buttons]]
+      name = "📙 C/C++ 图解"
+      url = "https://codeviz.231621.xyz/"
+    [[params.profileMode.buttons]]
+      name = "🗝️ API Shell"
+      url = "https://lmdlg000.github.io/api-shell/"
+    [[params.profileMode.buttons]]
+      name = "📖 文章"
+      url = "/posts/"
+    [[params.profileMode.buttons]]
+      name = "🔍 搜索"
+      url = "/search/"
+
+  # ---- 文章流首页顶部的欢迎信息卡（profileMode.enabled = false 时生效）----
+  # 圆角、内外边距在下方 [params.personal.cssVars] 的 --home-info-* 变量中调整
+  [params.homeInfoParams]
+    Title = "👋 lmdlg000.site();"
+    Content = """
+这是一个**可离线构建、基于 Hugo v0.173.2 + PaperMod + warm-paper 色板**的可编辑 Demo。
+
+"""
+    AlignSocialIconsTo = "right"
+
+  # ---- 站内全文搜索（PaperMod 内置 fastsearch.js，零第三方依赖）----
+  [params.search]
+    fields = ["title", "tags", "summary", "description", "content"]  # 参与检索的字段；权重在脚本内自动设置
+    casesensitive = false                 # 英文忽略大小写
+    fuzzy = true                          # 英文允许少量拼写误差（中文主要靠子串精确匹配）
+    limit = 20                            # 单次最多展示 20 条结果
+    contentLength = 20000                 # 每篇正文最多索引前 20000 字符，兼顾索引体积
+
+  # ---- 页脚 ----
+  [params.footer]
+    text = "主题 PaperMod · 色板 warm-paper · 纯本地构建无外部 CDN"
+
+  # ---- 站点图标与配色元信息 ----
+  [params.assets]
+    favicon = "images/favicon.svg"
+    favicon16x16 = "images/favicon.svg"
+    favicon32x32 = "images/favicon.svg"
+    apple_touch_icon = "images/apple-touch-icon.png"
+    theme_color = "#f7f2e8"               # 移动端浏览器地址栏主题色
+
+  # =========================================================================
+  # 【自定义参数区】params.personal —— 不改动主题源码即可在 CSS / Partial 中读取
+  # 改这里的值后保存，hugo server 会自动热更新页面样式，详见《高度个性化设置指南》
+  # =========================================================================
+  [params.personal]
+    authorName = "lmdlg1621"       # 替换默认作者名，在文章信息卡与关于页使用
+    heroBadge = "lmdlg000's lab"          # 首页欢迎卡右上角的小胶囊标签（CSS 通过 data-badge 或自定义块读取）
+    enableProgressBar = true              # 顶部阅读进度条（extend_footer.html 注入）
+    enableReadingTools = true             # 右下角「字号 / 字体」阅读偏好小工具
+    enableRelatedPosts = true             # 文末相关文章推荐（extend_post_content.html 注入）
+    enableSeriesBox = true                # 同系列文章导航盒（基于自定义 series 分类）
+    enableCustomSummaryMeta = true        # 在文章底部显示「中文字符数 + 按 400 字/分钟估算的阅读时长」
+
+    # 配置驱动的 CSS 变量！键名就是 CSS 自定义属性名，改完即时生效，无需打开 CSS 文件
+    [params.personal.cssVars]
+      "--radius" = "14px"                 # PaperMod 全局圆角（卡片、按钮、TOC）
+      "--main-width" = "780px"            # 正文栏最大宽度（主题默认 720px，调宽更适合表格与代码）
+      "--nav-width" = "1080px"            # 顶部导航最大宽度
+      "--header-height" = "64px"
+      "--custom-card-shadow" = "0 8px 24px -12px rgba(122, 92, 58, 0.22)"
+      # ---- 首页信息卡（homeInfoParams 欢迎卡）专属边距与圆角 ----
+      "--home-info-radius" = "18px"       # 首页信息卡圆角（0 为直角；普通卡片跟随上面的 --radius）
+      "--home-info-padding-x" = "32px"    # 左右内边距（文字距离卡片左右边框的距离）
+      "--home-info-padding-y" = "28px"    # 上下内边距（标题/图标距离卡片上下边框的距离）
+      "--home-info-margin-top" = "28px"   # 上边距：卡片与顶部导航栏之间的间距
+      "--home-info-margin-bottom" = "36px" # 下边距：卡片与下方第一篇文章卡片之间的间距
+      # 提示：卡片背景色改 assets/css/extended/20-components.css 里的 --home-info-bg；
+      # 窄屏手机（<=768px）会自动使用更紧凑的 20px 内边距，规则见该 CSS 文件末尾的 @media。
+      # ---- Profile Mode 名片卡（profileMode.enabled = true 时显示的名片）专属边距与圆角 ----
+      "--profile-card-radius" = "24px"    # 名片卡圆角（0 为直角）
+      "--profile-card-padding-x" = "48px" # 名片卡左右内边距
+      "--profile-card-padding-y" = "40px" # 名片卡上下内边距
+      "--profile-card-margin-top" = "28px"     # 名片卡距顶部导航栏的外边距
+      "--profile-card-margin-bottom" = "36px"  # 名片卡距页脚的外边距
+      "--profile-card-max-width" = "680px"     # 名片卡最大宽度（在屏幕正中居中显示）
+      # 提示：窄屏手机（<=680px）会自动把内边距收紧为 26px/20px，按钮纵向全宽排列。
+
+  # ---- 自定义数学宏（传给 transform.ToMath，让 LaTeX 公式写起来更短）----
+  [params.mathMacros]
+    "\\R" = "\\mathbb{R}"
+    "\\bold" = "\\mathbf{#1}"
+
+# ---------------------------------------------------------------------------
+# 12. 顶部导航菜单（[menu] 对应模板里的 site.Menus.main；weight 越小越靠左）
+#     注意 PaperMod 会自动给以 / 结尾的站内链接补斜杠并处理高亮状态
+# ---------------------------------------------------------------------------
+[[menu.main]]
+  name = "首页"
+  url = "/"
+  weight = 1
+
+[[menu.main]]
+  name = "文章"
+  url = "/posts/"
+  weight = 2
+
+[[menu.main]]
+  name = "系列"
+  url = "/series/"
+  weight = 3
+
+[[menu.main]]
+  name = "标签"
+  url = "/tags/"
+  weight = 4
+
+[[menu.main]]
+  name = "归档"
+  url = "/archives/"
+  weight = 5
+
+[[menu.main]]
+  name = "搜索"
+  url = "/search/"
+  weight = 6
+
+[[menu.main]]
+  name = "关于"
+  url = "/about/"
+  weight = 7

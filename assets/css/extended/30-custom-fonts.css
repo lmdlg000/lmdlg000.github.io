@@ -1,0 +1,15 @@
+/* 1. 定义字体 */
+@font-face {
+  font-family: 'LXGW WenKai GB Lite';
+  src: url('/fonts/LXGWWenKaiGBLite-Regular.woff2') format('woff2'); /* 对应 static/fonts/ */
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "LXGW WenKai GB Lite", -apple-system, BlinkMacSystemFont, "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+
+/* 2. 应用字体——选择器要匹配你希望改变的元素 */
+html, body {
+  font-family: var(--font-sans);
+}

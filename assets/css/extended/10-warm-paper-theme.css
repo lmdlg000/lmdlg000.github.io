@@ -1,0 +1,243 @@
+/* ==========================================================================
+   warm-paper 暖纸橙主题色板（来自「网站制作」内置主题 warm-paper）
+   原理：PaperMod 自动把 assets/css/extended/*.css 拼接到主题样式之后，
+   因此这里重新定义 PaperMod 的 CSS 变量即可全局换肤，无需改 themes/ 源码。
+
+   对比度优化说明（可访问性）：
+   原色板 --orange (#d97c3c) 直接做文字链接放在米白底上对比度约 2.8:1（低于 WCAG AA 4.5:1），
+   所以我们保留 #d97c3c 作为装饰色/进度条/描边，同时派生更深的 --accent-ink (#b2571b) 用于文字链接。
+   ========================================================================== */
+
+:root {
+  /* 1. 原始 warm-paper 色板变量（供自定义组件直接取用） */
+  --cream: #f7f2e8;       /* 页面底 */
+  --paper: #fbf8f1;       /* 卡片/输入底（避免纯白） */
+  --panel: #292420;       /* 深面板（深色代码块/页脚深底灵感） */
+  --ink: #2f2a25;         /* 主文字 */
+  --muted: #8a7f70;       /* 次要装饰色 */
+  --orange: #d97c3c;      /* 品牌强调色（图形/描边/进度条） */
+  --line: #ded4c4;        /* 分隔线 */
+  --orange-strong: #b2571b;  /* 派生：高对比强调色，用于文字链接与主按钮 */
+  --muted-ink: #6f6559;      /* 派生：加深后的次要文字，保证小字在暖纸底上清晰可读 */
+
+  /* 2. 分类色板（把 warm-paper 的业态色板转作「分类/标签色板」） */
+  --cat-feature: #d97c3c;     /* 功能测试 -> 暖橙 */
+  --cat-config: #8fa9bc;      /* 配置方法 -> 雾蓝（原 tech） */
+  --cat-personal: #c79fb4;    /* 个性化魔改 -> 藕粉（原 beauty） */
+  --cat-markdown: #5d9463;    /* 语法与公式 -> 草木绿 */
+  --cat-shortcode: #9893be;   /* Shortcode -> 柔紫（原 fun） */
+  --cat-notes: #a3906d;       /* 随手记 -> 亚麻褐（原 home） */
+
+  /* 3. 映射到 PaperMod 原生 CSS 变量（浅色模式） */
+  --theme: var(--cream);          /* 页面背景 */
+  --entry: var(--paper);          /* 文章卡片背景 */
+  --primary: var(--ink);          /* 标题、强调主色 */
+  --secondary: var(--muted-ink);  /* 元信息、次要文字 */
+  --content: #3b342d;             /* 正文颜色（比纯黑柔和，对比度 > 10:1） */
+  --tertiary: #d5c9b6;            /* 滚动按钮底、分隔符 */
+  --border: #e5dccb;              /* 边框、表格线 */
+  --code-bg: #f0e8da;             /* 行内代码底 */
+  --code-inline-fg: #a34c16;      /* 行内代码文字色 */
+  --code-block-bg: #2c2622;       /* 代码块背景（暖咖黑，搭配高亮 token 清晰且不刺眼） */
+  --link-accent: var(--orange-strong);
+
+  /* 4. 字体族变量 */
+  --font-sans: "LXGW WenKai GB Lite", -apple-system, BlinkMacSystemFont, "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, "Courier New", monospace;
+
+  /* 阅读工具条控制的动态变量（默认值） */
+  --reading-font: var(--font-sans);
+  --reading-scale: 1;
+}
+
+/* 深色模式：同样保持「暖纸」色相，而不是默认的冷灰蓝 */
+:root[data-theme="dark"] {
+  --cream: #1c1916;             /* 深咖啡纸底 */
+  --paper: #26221e;             /* 深暖灰卡片底 */
+  --ink: #f3ece0;               /* 暖白标题 */
+  --muted: #b3a593;             /* 深色下提高亮度的次要文字 */
+  --orange: #e59452;            /* 深色下适当提亮品牌橙 */
+  --orange-strong: #f0a266;
+  --line: #3b342b;
+  --muted-ink: #b3a593;
+
+  --theme: #1c1916;
+  --entry: #26221e;
+  --primary: #f3ece0;
+  --secondary: #b3a593;
+  --content: #ded5c8;
+  --tertiary: #3f372d;
+  --border: #3b342b;
+  --code-bg: #302a24;
+  --code-inline-fg: #f3a973;
+  --code-block-bg: #221e1a;
+  --link-accent: #f0a266;
+
+  color-scheme: dark;
+}
+
+/* 无 JS 兜底：PaperMod 在 <noscript> 中有一段冷灰色深色变量（选择器是 :root），
+   我们用更高特异性的 :root[data-theme="auto"] 覆盖它，保证禁用 JS 时深色依然是暖色调。 */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --cream: #1c1916;
+    --paper: #26221e;
+    --ink: #f3ece0;
+    --muted: #b3a593;
+    --orange: #e59452;
+    --orange-strong: #f0a266;
+    --line: #3b342b;
+    --muted-ink: #b3a593;
+    --theme: #1c1916;
+    --entry: #26221e;
+    --primary: #f3ece0;
+    --secondary: #b3a593;
+    --content: #ded5c8;
+    --tertiary: #3f372d;
+    --border: #3b342b;
+    --code-bg: #302a24;
+    --code-inline-fg: #f3a973;
+    --code-block-bg: #221e1a;
+    --link-accent: #f0a266;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    /* 保持 .list 与 .toc 在自动深色模式下也使用暖纸底色 */
+  }
+}
+
+/* 阅读偏好设置：由右下角小工具写入 html[data-reading-font] / html[data-reading-size] */
+html[data-reading-font="serif"] { --reading-font: var(--font-serif); }
+html[data-reading-size="small"] { --reading-scale: 0.92; }
+html[data-reading-size="large"] { --reading-scale: 1.14; }
+
+/* 列表页背景统一使用暖纸底，覆盖主题默认的 .list { background: var(--code-bg) } */
+body.list,
+.list {
+  background: var(--theme);
+  color: var(--content);
+}
+
+.toc {
+  background: var(--entry);
+  border: 1px solid var(--border);
+}
+
+/* 全局基础排版微调 */
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(217, 124, 60, 0.22);
+  color: var(--primary);
+}
+
+/* 键盘可访问性：Tab 聚焦时显示清晰暖橙焦点环 */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* 正文链接与标题 */
+.md-content a:not(.anchor),
+.home-info a,
+.post-description a {
+  color: var(--link-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.md-content {
+  font-family: var(--reading-font);
+  font-size: calc(1rem * var(--reading-scale));
+  line-height: 1.85;
+}
+
+.md-content h2 {
+  margin-top: 2.2em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--border);
+}
+
+.md-content blockquote {
+  padding: 0.75rem 1.15rem;
+  border-inline-start: 0.28rem solid var(--orange);
+  border-radius: 0 10px 10px 0;
+  background: rgba(217, 124, 60, 0.07);
+  color: var(--content);
+}
+
+.md-content blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* 行内代码与代码块细节 */
+.post-content code:not(pre code) {
+  background: var(--code-bg);
+  color: var(--code-inline-fg);
+  border-radius: 5px;
+  padding: 0.14em 0.38em;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+
+.md-content .highlight {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 24px -18px rgba(40, 28, 16, 0.55);
+}
+
+.md-content pre {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.md-content pre code {
+  font-family: var(--font-mono);
+}
+
+/* 行号块代码左侧留出呼吸空间 */
+.md-content .highlight .lntd:last-child pre code,
+.md-content .highlight .lntd pre code {
+  padding-left: 14px;
+}
+
+.copy-code {
+  font-family: var(--font-sans) !important;
+  background: rgba(58, 48, 40, 0.92) !important;
+  color: #f7f2e8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 2px 9px !important;
+  font-size: 12px !important;
+  border-radius: 6px !important;
+  cursor: pointer;
+}
+
+.copy-code:hover {
+  background: #d97c3c !important;
+  color: #fff !important;
+}
+
+/* KaTeX 公式块：窄屏允许横向滚动，不撑破页面 */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4em 0.2em;
+  margin: 1em 0;
+}
+
+code.math-fallback {
+  display: inline-block;
+  background: rgba(194, 94, 86, 0.12);
+  color: #b4483f;
+  border: 1px dashed rgba(194, 94, 86, 0.5);
+}

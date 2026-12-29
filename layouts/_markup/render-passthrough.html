@@ -1,0 +1,29 @@
+{{- /*
+  Passthrough 渲染钩子（Hugo v0.173 官方推荐方式）：
+  把 Markdown 中被 Goldmark passthrough 保留的 \( ... \) / $$ ... $$ 原样文本，
+  交给 Hugo 内置的 KaTeX 引擎（transform.ToMath）在构建期直接编译为 HTML + MathML。
+  好处：
+    1. 浏览器端 0 公式 JS 执行，离线也能完美显示公式；
+    2. KaTeX CSS 只在含公式的页面按需加载（见 extend_head.html 的 .Store.Get "hasMath"）。
+*/ -}}
+{{- $opts := dict
+  "output" "htmlAndMathml"
+  "displayMode" (eq .Type "block")
+  "throwOnError" true
+  "strict" "ignore"
+-}}
+{{- /* 从 hugo.toml 的 [params.mathMacros] 注入自定义宏，如 \R、\bold{} */ -}}
+{{- with site.Params.mathMacros -}}
+  {{- $opts = merge $opts (dict "macros" .) -}}
+{{- end -}}
+
+{{- with try (transform.ToMath .Inner $opts) -}}
+  {{- with .Err -}}
+    {{- warnf "KaTeX 公式编译失败（已用原文兜底，不中断构建）：%s 位置：%s" . $.Position -}}
+    <code class="math-fallback" title="KaTeX 编译失败，已回退显示原始 LaTeX 源码">{{ .Inner }}</code>
+  {{- else -}}
+    {{- .Value -}}
+    {{- /* 通知 head/footer 当前页含有数学公式（Page.Store 跨模板共享状态） */ -}}
+    {{- $.Page.Store.Set "hasMath" true -}}
+  {{- end -}}
+{{- end -}}

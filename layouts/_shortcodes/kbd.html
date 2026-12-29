@@ -1,0 +1,10 @@
+{{- /*
+  自定义 Shortcode：kbd 键盘按键
+  用法：{{< kbd "Ctrl + K" >}}
+*/ -}}
+{{- $raw := .Get 0 | default "Ctrl + K" -}}
+{{- $keys := split $raw "+" -}}
+{{- range $i, $k := $keys -}}
+  {{- if gt $i 0 }}<span class="kbd-plus">+</span>{{ end -}}
+  <kbd class="kbd">{{ $k | strings.TrimSpace }}</kbd>
+{{- end -}}

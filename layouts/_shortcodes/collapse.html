@@ -1,0 +1,15 @@
+{{- /*
+  覆盖增强：折叠面板 Shortcode（项目 layouts/ 优先级高于 themes/PaperMod/layouts/）
+  兼容主题原版写法：{{< collapse summary="标题" openByDefault=true >}}
+  也支持更直观的新写法：{{< collapse "标题" open=true >}} 或 {{< collapse title="标题" >}}
+  注意：位置参数调用时 .Params 是切片，命名参数调用时是字典，因此不要对 .Params 用 isset 判字符串键，
+  统一用短代码方法 .Get "键名"（Hugo 内部自动兼容两种参数形态）。
+*/ -}}
+{{- $summary := .Get "summary" | default (.Get "title") | default (.Get 0) | default "点击展开详情" -}}
+{{- $open := or (.Get "open") (.Get "openByDefault") -}}
+<details class="custom-collapse"{{ if $open }} open{{ end }}>
+  <summary>{{ $summary | markdownify }}</summary>
+  <div class="custom-collapse-body">
+    {{ .Inner | $.Page.RenderString (dict "display" "block") }}
+  </div>
+</details>

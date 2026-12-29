@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh" dir="auto" data-theme="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>功能特性可用性测试：逐项验收 Hugo 与 PaperMod | lmdlg000.site(); // Construction Site</title>
+<meta name="description" content="系统测试 Goldmark 排版、代码高亮、脚注、TOC、内部链接、公式、图表、Shortcode、分类标签与构建开关是否可用，并给出明确结论与已知边界。">
+<meta name="author" content="lmdlg000">
+<link rel="canonical" href="http://localhost:1313/posts/feature-tests/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.7cf635768e837310c742279d723c57cce76f56fcd0d0769fdb6f68901d52a385.css" integrity="sha256-fPY1do6DcxDHQiedcjxXzOdvVvzQ0Haf229okB1So4U=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/images/favicon.svg">
+<link rel="apple-touch-icon" href="http://localhost:1313/images/apple-touch-icon.png">
+<meta name="theme-color" content="#f7f2e8">
+<link rel="alternate" hreflang="zh" href="http://localhost:1313/posts/feature-tests/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script>
+<link rel="stylesheet" href="/css/vendor/katex.min.css">
+<style id="user-config-css-vars">:root { --custom-card-shadow: 0 8px 24px -12px rgba(122, 92, 58, 0.22); --header-height: 64px; --home-info-margin-bottom: 36px; --home-info-margin-top: 28px; --home-info-padding-x: 32px; --home-info-padding-y: 28px; --home-info-radius: 18px; --main-width: 780px; --nav-width: 1080px; --profile-card-margin-bottom: 36px; --profile-card-margin-top: 28px; --profile-card-max-width: 680px; --profile-card-padding-x: 48px; --profile-card-padding-y: 40px; --profile-card-radius: 24px; --radius: 14px; }</style><script>
+  try {
+    var rootEl = document.documentElement;
+    var savedFont = localStorage.getItem("reading-font");
+    var savedSize = localStorage.getItem("reading-size");
+    if (savedFont) rootEl.setAttribute("data-reading-font", savedFont);
+    if (savedSize) rootEl.setAttribute("data-reading-size", savedSize);
+  } catch (e) {}
+</script>
+
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="lmdlg000.site(); (Alt + H)">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="24" height="24" fill="none"><rect x="3" y="3" width="26" height="26" rx="8" fill="#d97c3c"/><path d="M10 11h12M10 16h8M10 21h10" stroke="#fff8ee" stroke-width="2.6" stroke-linecap="round"/></svg>lmdlg000.site();</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="http://localhost:1313/" title="首页">
+                    <span>首页</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts/" title="文章">
+                    <span>文章</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/series/" title="系列">
+                    <span>系列</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/tags/" title="标签">
+                    <span>标签</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/archives/" title="归档">
+                    <span>归档</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/search/" title="搜索">
+                    <span>搜索</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/about/" title="关于">
+                    <span>关于</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">主页</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/posts/">文章列表</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
+    <h1 class="post-title entry-hint-parent">
+      功能特性可用性测试：逐项验收 Hugo 与 PaperMod
+    </h1>
+    <div class="post-description">
+      系统测试 Goldmark 排版、代码高亮、脚注、TOC、内部链接、公式、图表、Shortcode、分类标签与构建开关是否可用，并给出明确结论与已知边界。
+    </div>
+    <div class="post-meta">
+
+<span title='2026-12-20T09:00:00+08:00'>2026年12月20日</span>&nbsp;·&nbsp;<span>lmdlg000</span>
+
+</div>
+  </header>
+<figure class="entry-cover">
+        <a href="/cover-feature.png" target="_blank" rel="noopener noreferrer">
+            <img loading="eager" fetchpriority="high" decoding="async" src="/cover-feature.png" width="1200" height="630" alt="功能特性测试几何封面（本地生成的示例插图）">
+        </a>
+        <figcaption>封面来自项目 assets/ 根目录，正式构建时自动生成多尺寸 srcset（本项目已将 src/srcset 改为相对路径以便本地预览）</figcaption>
+</figure>
+<details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">目录</span>
+    </summary>
+
+    <div class="inner"><ul>
+            <li>
+                <a href="#1-%e9%aa%8c%e6%94%b6%e7%bb%93%e8%ae%ba%e9%80%9f%e8%a7%88" aria-label="1. 验收结论速览">1. 验收结论速览</a></li>
+            <li>
+                <a href="#2-%e6%96%87%e6%9c%ac%e6%a0%b7%e5%bc%8f%e6%99%ba%e8%83%bd%e6%a0%87%e7%82%b9%e4%b8%8e%e8%a1%8c%e5%86%85%e5%85%83%e7%b4%a0" aria-label="2. 文本样式、智能标点与行内元素">2. 文本样式、智能标点与行内元素</a><ul>
+                    
+            <li>
+                <a href="#21-%e6%99%ba%e8%83%bd%e6%a0%87%e7%82%b9typographer" aria-label="2.1 智能标点（typographer）">2.1 智能标点（typographer）</a></li>
+            <li>
+                <a href="#22-%e9%93%be%e6%8e%a5%e6%b5%8b%e8%af%95%e7%ab%99%e5%86%85%e9%94%9a%e7%82%b9%e8%a3%b8%e9%93%be%e6%8e%a5relref" aria-label="2.2 链接测试（站内、锚点、裸链接、relref）">2.2 链接测试（站内、锚点、裸链接、relref）</a></li></ul>
+            </li>
+            <li>
+                <a href="#3-%e5%88%97%e8%a1%a8%e4%bb%bb%e5%8a%a1%e6%b8%85%e5%8d%95%e8%a1%a8%e6%a0%bc%e4%b8%8e%e5%ae%9a%e4%b9%89%e5%88%97%e8%a1%a8" aria-label="3. 列表、任务清单、表格与定义列表">3. 列表、任务清单、表格与定义列表</a><ul>
+                    
+            <li>
+                <a href="#31-%e5%b5%8c%e5%a5%97%e5%88%97%e8%a1%a8%e4%b8%8e%e4%bb%bb%e5%8a%a1%e6%b8%85%e5%8d%95" aria-label="3.1 嵌套列表与任务清单">3.1 嵌套列表与任务清单</a></li>
+            <li>
+                <a href="#32-%e8%a1%a8%e6%a0%bc%e4%b8%8e%e5%af%b9%e9%bd%90%e6%96%b9%e5%bc%8f" aria-label="3.2 表格与对齐方式">3.2 表格与对齐方式</a></li>
+            <li>
+                <a href="#33-%e5%ae%9a%e4%b9%89%e5%88%97%e8%a1%a8definition-list" aria-label="3.3 定义列表（Definition List）">3.3 定义列表（Definition List）</a></li></ul>
+            </li>
+            <li>
+                <a href="#4-%e5%bc%95%e7%94%a8%e5%9d%97%e4%b8%8e%e8%84%9a%e6%b3%a8" aria-label="4. 引用块与脚注">4. 引用块与脚注</a></li>
+            <li>
+                <a href="#5-%e4%bb%a3%e7%a0%81%e9%ab%98%e4%ba%ae%e8%a1%8c%e5%8f%b7%e9%ab%98%e4%ba%ae%e8%a1%8c%e4%b8%8e%e5%a4%8d%e5%88%b6%e6%8c%89%e9%92%ae" aria-label="5. 代码高亮、行号、高亮行与复制按钮">5. 代码高亮、行号、高亮行与复制按钮</a><ul>
+                    
+            <li>
+                <a href="#51-python-%e4%bb%a3%e7%a0%81%e9%bb%98%e8%ae%a4%e6%97%a0%e8%a1%8c%e5%8f%b7" aria-label="5.1 Python 代码（默认无行号）">5.1 Python 代码（默认无行号）</a></li>
+            <li>
+                <a href="#52-%e5%8d%95%e8%a1%8c%e5%bc%80%e5%90%af%e8%a1%8c%e5%8f%b7--%e6%8c%87%e5%ae%9a%e8%a1%8c%e9%ab%98%e4%ba%ae" aria-label="5.2 单行开启行号 &#43; 指定行高亮">5.2 单行开启行号 + 指定行高亮</a></li>
+            <li>
+                <a href="#53-toml-%e9%85%8d%e7%bd%ae%e7%89%87%e6%ae%b5%e4%b8%8e%e6%97%a0%e8%af%ad%e8%a8%80%e5%9b%b4%e6%a0%8f%e8%87%aa%e5%8a%a8%e8%af%86%e5%88%ab" aria-label="5.3 TOML 配置片段与无语言围栏自动识别">5.3 TOML 配置片段与无语言围栏自动识别</a></li></ul>
+            </li>
+            <li>
+                <a href="#6-%e7%9f%ad%e4%bb%a3%e7%a0%81%e6%b8%b2%e6%9f%93%e6%b5%8b%e8%af%95%e8%87%aa%e5%ae%9a%e4%b9%89--%e4%b8%bb%e9%a2%98%e5%86%85%e7%bd%ae" aria-label="6. 短代码渲染测试（自定义 &#43; 主题内置）">6. 短代码渲染测试（自定义 + 主题内置）</a><ul>
+                    
+            <li>
+                <a href="#61-%e8%87%aa%e5%ae%9a%e4%b9%89%e6%8f%90%e7%a4%ba%e6%a1%86-callout" aria-label="6.1 自定义提示框 callout">6.1 自定义提示框 callout</a></li>
+            <li>
+                <a href="#62-%e6%8a%98%e5%8f%a0%e9%9d%a2%e6%9d%bf%e4%b8%8e%e5%be%bd%e7%ab%a0%e6%8c%89%e9%94%ae%e6%97%b6%e9%97%b4%e7%ba%bf" aria-label="6.2 折叠面板与徽章、按键、时间线">6.2 折叠面板与徽章、按键、时间线</a></li>
+            <li>
+                <a href="#63-papermod-%e4%b8%bb%e9%a2%98%e8%87%aa%e5%b8%a6-figure-%e7%9f%ad%e4%bb%a3%e7%a0%81" aria-label="6.3 PaperMod 主题自带 figure 短代码">6.3 PaperMod 主题自带 figure 短代码</a></li></ul>
+            </li>
+            <li>
+                <a href="#my-custom-anchor" aria-label="7. 标题锚点与自定义块属性">7. 标题锚点与自定义块属性</a></li>
+            <li>
+                <a href="#8-%e5%85%ac%e5%bc%8f%e4%b8%8e%e5%9b%be%e8%a1%a8%e6%8a%bd%e6%a3%80" aria-label="8. 公式与图表抽检">8. 公式与图表抽检</a></li>
+            <li>
+                <a href="#9-%e5%8e%9f%e7%94%9f-html-%e4%b8%8e%e4%b8%8d%e5%ae%89%e5%85%a8%e6%a0%87%e8%ae%b0%e6%b5%8b%e8%af%95" aria-label="9. 原生 HTML 与不安全标记测试">9. 原生 HTML 与不安全标记测试</a></li>
+            <li>
+                <a href="#10-%e8%8d%89%e7%a8%bf%e6%9c%aa%e6%9d%a5%e5%8f%91%e5%b8%83%e5%88%ab%e5%90%8d%e4%b8%8e%e6%9d%83%e9%87%8d%e6%b5%8b%e8%af%95" aria-label="10. 草稿、未来发布、别名与权重测试">10. 草稿、未来发布、别名与权重测试</a></li>
+            <li>
+                <a href="#11-%e5%b7%b2%e7%9f%a5%e8%be%b9%e7%95%8c%e4%b8%8e%e6%80%bb%e7%bb%93" aria-label="11. 已知边界与总结">11. 已知边界与总结</a>
+            </li>
+        </ul>
+    </div>
+</details>
+
+  <div class="post-content md-content"><p>本文所有测试用例都在当前站点配置下<strong>真实编译并渲染</strong>。你可以一边读正文，一边检查右侧/上方的目录、文末的系列导航盒与相关文章推荐。全站搜索暗号测试词：<strong>HUGO-TEST-OK</strong>（去「搜索」页输入它，能搜到本页即说明正文索引正常）。</p>
+<h2 id="1-验收结论速览">1. 验收结论速览<a hidden class="anchor" aria-hidden="true" href="#1-验收结论速览">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">测试模块</th>
+					<th style="text-align: left">配置/机制</th>
+					<th style="text-align: center">预期结果</th>
+					<th style="text-align: center">本文结论</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left">基础排版（粗斜体/列表/表格/引用）</td>
+					<td style="text-align: left">Goldmark 默认 + GFM 扩展</td>
+					<td style="text-align: center">正常渲染</td>
+					<td style="text-align: center">✅ 可用</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">任务列表与删除线</td>
+					<td style="text-align: left"><code>tasklist</code> / <code>strikethrough</code></td>
+					<td style="text-align: center">复选框禁用、划线正常</td>
+					<td style="text-align: center">✅ 可用（复选框不可点击是预期）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">脚注与定义列表</td>
+					<td style="text-align: left"><code>footnote</code> / <code>definitionlist</code></td>
+					<td style="text-align: center">跳转脚注、文末回链 ↩</td>
+					<td style="text-align: center">✅ 可用</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">标题锚点与自定义 ID</td>
+					<td style="text-align: left"><code>autoHeadingID</code> + <code>attribute.block</code></td>
+					<td style="text-align: center">生成锚点，TOC 收录 h2–h4</td>
+					<td style="text-align: center">✅ 可用</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">代码高亮 / 复制 / 行号</td>
+					<td style="text-align: left">Chroma <code>noClasses=false</code> + <code>ShowCodeCopyButtons</code></td>
+					<td style="text-align: center">高亮正常，悬停显示复制，触屏常显</td>
+					<td style="text-align: center">✅ 可用（已魔改触屏显示）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">原生 HTML 输出</td>
+					<td style="text-align: left"><code>markup.goldmark.renderer.unsafe</code></td>
+					<td style="text-align: center">当前 <code>true</code> 放行；<code>false</code> 转义</td>
+					<td style="text-align: center">✅ 可用（注意投稿安全）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">数学公式</td>
+					<td style="text-align: left"><code>passthrough</code> + <code>transform.ToMath</code></td>
+					<td style="text-align: center">构建期编译为 HTML/MathML，零公式 JS</td>
+					<td style="text-align: center">✅ 可用（离线）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">Mermaid 图表</td>
+					<td style="text-align: left">代码块渲染钩子 + 本地脚本</td>
+					<td style="text-align: center">有 <code>.mermaid</code> 才加载本地脚本绘制 SVG</td>
+					<td style="text-align: center">✅ 可用（构建后为纯静态页）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">自定义 Shortcode</td>
+					<td style="text-align: left"><code>layouts/_shortcodes/</code></td>
+					<td style="text-align: center">提示框、徽章、折叠、时间线、按键正常</td>
+					<td style="text-align: center">✅ 可用</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">分类 / 标签 / 系列</td>
+					<td style="text-align: left"><code>tags</code> / <code>categories</code> / <code>series</code></td>
+					<td style="text-align: center">生成聚合页，文末出现系列导航盒</td>
+					<td style="text-align: center">✅ 可用</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">相关文章</td>
+					<td style="text-align: left"><code>site.RegularPages.Related .</code></td>
+					<td style="text-align: center">文末按标签/分类/系列权重推荐</td>
+					<td style="text-align: center">✅ 可用</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">草稿 / 未来文章</td>
+					<td style="text-align: left"><code>draft</code> / <code>publishDate</code></td>
+					<td style="text-align: center">默认构建排除，<code>-D</code> / <code>-F</code> 才包含</td>
+					<td style="text-align: center">✅ 可用（见第 10 节）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">别名跳转页</td>
+					<td style="text-align: left"><code>aliases</code></td>
+					<td style="text-align: center">生成 <code>/feature-check.html</code> 跳转页</td>
+					<td style="text-align: center">✅ 可用（已在本页头部开启）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">站内全文搜索</td>
+					<td style="text-align: left"><code>[outputs] home</code> 加 <code>json</code></td>
+					<td style="text-align: center">生成 <code>/index.json</code>，纯前端检索</td>
+					<td style="text-align: center">✅ 可用（需经 HTTP 访问，非 file://）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">分页</td>
+					<td style="text-align: left"><code>[pagination] pagerSize = 5</code></td>
+					<td style="text-align: center">文章数超过 5 时底部出现「上一页/下一页」</td>
+					<td style="text-align: center">✅ 可用（看 <code>/posts/</code> 底部）</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="2-文本样式智能标点与行内元素">2. 文本样式、智能标点与行内元素<a hidden class="anchor" aria-hidden="true" href="#2-文本样式智能标点与行内元素">#</a></h2>
+<p>这是一段混排测试：包含<strong>加粗</strong>、<em>斜体</em>、<em><strong>加粗斜体</strong></em>、<del>删除线</del>、<code>行内代码 echo $HOME</code>、以及组合 <code>**加粗里的 </code>代码<code>**</code>。通过 <code>markup.goldmark.renderer.unsafe = true</code> 我们还放行了少量安全的行内 HTML：水分子 H<sub>2</sub>O、x 的平方 x<sup>2</sup>、以及 <kbd>Enter</kbd> 按键。</p>
+<p>用我们的 <code>kbd</code> 短代码写组合键更整齐：<kbd class="kbd">Ctrl</kbd><span class="kbd-plus">+</span><kbd class="kbd">K</kbd>、<kbd class="kbd">Alt</kbd><span class="kbd-plus">+</span><kbd class="kbd">T</kbd>（PaperMod 自带的主题切换快捷键），按 <kbd class="kbd">Alt</kbd><span class="kbd-plus">+</span><kbd class="kbd">/</kbd> 可快速聚焦搜索框。</p>
+<h3 id="21-智能标点typographer">2.1 智能标点（typographer）<a hidden class="anchor" aria-hidden="true" href="#21-智能标点typographer">#</a></h3>
+<p>我们开启了 <code>markup.goldmark.extensions.typographer.enable = true</code>，因此英文直引号会被自动转换为弯引号（&ldquo;hello&rdquo; → “hello”，&lsquo;world&rsquo; → ‘world’），两个连字符 <code>--</code> 会渲染成短破折号 –，三个 <code>---</code> 会渲染成长破折号 —。</p>
+<blockquote>
+<p>注意：如果你写代码说明或命令行参数时希望连字符保持原样，请把它放在行内反引号 <code>`--force`</code> 或代码块中，反引号内不受智能标点影响。</p>
+</blockquote>
+<h3 id="22-链接测试站内锚点裸链接relref">2.2 链接测试（站内、锚点、裸链接、relref）<a hidden class="anchor" aria-hidden="true" href="#22-链接测试站内锚点裸链接relref">#</a></h3>
+<ul>
+<li><strong>页内锚点跳转</strong>：点击 <a href="/posts/feature-tests/#my-custom-anchor">跳到第 7 节自定义锚点</a>（该锚点使用了 <code>{#my-custom-anchor}</code> 自定义标题 ID）。</li>
+<li><strong>relref 短代码站内链接</strong>：前往 <a href="/posts/configuration-guide/">配置方法详解</a> 或 <a href="/posts/personalization-deep-dive/">个性化魔改指南</a>。注意这两个链接在生成 HTML 时会被解析成真实的 <code>/posts/.../</code> 路径，页面移动位置也不易失效。</li>
+<li><strong>普通相对根路径 Markdown 链接</strong>：<a href="/posts/markdown-kitchen-sink/">Markdown 与图片实测</a>（最直接、不经过短代码占位符）。</li>
+<li><strong>裸链接自动识别（linkify）</strong>：https://gohugo.io/ —— 没有写 <code>&lt;&gt;</code> 或 <code>[]()</code> 也会被自动转成超链接。注意它是<strong>跳转外站的 <code>&lt;a&gt;</code> 链接</strong>，离线状态下网页本身照常显示，点击跳转时才需要联网。</li>
+</ul>
+<h2 id="3-列表任务清单表格与定义列表">3. 列表、任务清单、表格与定义列表<a hidden class="anchor" aria-hidden="true" href="#3-列表任务清单表格与定义列表">#</a></h2>
+<h3 id="31-嵌套列表与任务清单">3.1 嵌套列表与任务清单<a hidden class="anchor" aria-hidden="true" href="#31-嵌套列表与任务清单">#</a></h3>
+<ol>
+<li>第一项有序列表
+<ul>
+<li>嵌套无序列表 A</li>
+<li>嵌套无序列表 B</li>
+</ul>
+</li>
+<li>第二项有序列表</li>
+</ol>
+<p>任务清单（Goldmark 输出的是 <code>disabled</code> 属性的原生复选框）：</p>
+<ul>
+<li><input checked="" disabled="" type="checkbox"> 完成 Hugo 站点初始化与 PaperMod 安装</li>
+<li><input checked="" disabled="" type="checkbox"> 完成 warm-paper 浅/深色色板适配</li>
+<li><input disabled="" type="checkbox"> 由你替换为自己的真实站点名称与域名</li>
+<li><input disabled="" type="checkbox"> 由你审阅并替换示例文章内容</li>
+</ul>
+<blockquote>
+<p>验收提醒：网页上的复选框<strong>本来就是不可点击勾选的</strong>（渲染为 <code>&lt;input type=&quot;checkbox&quot; disabled&gt;</code>），这是 Hugo 静态生成的预期行为，不是 bug。如需交互勾选请自行添加 JavaScript。</p>
+</blockquote>
+<h3 id="32-表格与对齐方式">3.2 表格与对齐方式<a hidden class="anchor" aria-hidden="true" href="#32-表格与对齐方式">#</a></h3>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">对齐方式</th>
+					<th style="text-align: left">左对齐（<code>:---</code>）</th>
+					<th style="text-align: center">居中（<code>:---:</code>）</th>
+					<th style="text-align: right">右对齐（<code>---:</code>）</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left">配置键</td>
+					<td style="text-align: left"><code>pagerSize</code></td>
+					<td style="text-align: center"><code>noClasses</code></td>
+					<td style="text-align: right"><code>summaryLength</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left">当前值</td>
+					<td style="text-align: left">5（页）</td>
+					<td style="text-align: center">false</td>
+					<td style="text-align: right">50（词）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">特性</td>
+					<td style="text-align: left">支持 <code>行内代码</code></td>
+					<td style="text-align: center">支持 <strong>加粗</strong></td>
+					<td style="text-align: right">数字 1,280</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="33-定义列表definition-list">3.3 定义列表（Definition List）<a hidden class="anchor" aria-hidden="true" href="#33-定义列表definition-list">#</a></h3>
+<p>Hugo v0.173 的 Goldmark 默认开启了 <code>definitionlist</code>，语法是「术语换行后 <code>: 解释</code>」：</p>
+<dl>
+<dt>术语 Front Matter</dt>
+<dd>写在 Markdown 文件最顶部的元数据区块，用来声明标题、日期、标签或页面级参数。</dd>
+<dt>术语 Page Bundle</dt>
+<dd>以一个目录组织的页面，目录内包含 <code>index.md</code>（主文档）以及若干图片等资源文件。</dd>
+</dl>
+<h2 id="4-引用块与脚注">4. 引用块与脚注<a hidden class="anchor" aria-hidden="true" href="#4-引用块与脚注">#</a></h2>
+<blockquote>
+<p>单层引用：好的文档不仅告诉你「能用」，还告诉你「边界在哪里」。</p>
+<blockquote>
+<p>嵌套引用：测试多层引用时检查内边距、左侧色条与背景色是否协调（本项目把引用块改成了暖橙细条 + 淡橙底色）。</p>
+</blockquote>
+</blockquote>
+<p>脚注测试：Hugo 的 Goldmark 支持标准脚注语法<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>，也可以写包含多行内容的较长脚注<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>。鼠标滚到底部可以看到自动生成的脚注区和 <code>↩</code> 返回链接。</p>
+<h2 id="5-代码高亮行号高亮行与复制按钮">5. 代码高亮、行号、高亮行与复制按钮<a hidden class="anchor" aria-hidden="true" href="#5-代码高亮行号高亮行与复制按钮">#</a></h2>
+<p>全局配置中设置了 <code>noClasses = false</code>，由 PaperMod 的 <code>chroma-styles.css</code> 统一控制 token 配色，因此<strong>浅色和深色模式下代码块都清晰易读</strong>。</p>
+<h3 id="51-python-代码默认无行号">5.1 Python 代码（默认无行号）<a hidden class="anchor" aria-hidden="true" href="#51-python-代码默认无行号">#</a></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">count_notes</span><span class="p">(</span><span class="n">folder</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;统计目录下非草稿文章数量（示例代码）&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">&#34;*.md&#34;</span><span class="p">)</span> <span class="k">if</span> <span class="s2">&#34;draft: false&#34;</span> <span class="ow">in</span> <span class="n">p</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&#34;utf-8&#34;</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">count_notes</span><span class="p">(</span><span class="s2">&#34;content&#34;</span><span class="p">))</span>
+</span></span></code></pre></div><h3 id="52-单行开启行号--指定行高亮">5.2 单行开启行号 + 指定行高亮<a hidden class="anchor" aria-hidden="true" href="#52-单行开启行号--指定行高亮">#</a></h3>
+<p>代码块信息串里写 <code>{linenos=true,hl_lines=[2,3]}</code>（这是 Chroma 的围栏参数）：</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="hl"><span class="lnt">2
+</span></span><span class="hl"><span class="lnt">3
+</span></span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span><span class="lnt">8
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="s">&#34;fmt&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">msg</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s">&#34;HUGO-TEST-OK&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">fmt</span><span class="p">.</span><span class="nf">Println</span><span class="p">(</span><span class="nx">msg</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="53-toml-配置片段与无语言围栏自动识别">5.3 TOML 配置片段与无语言围栏自动识别<a hidden class="anchor" aria-hidden="true" href="#53-toml-配置片段与无语言围栏自动识别">#</a></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">markup</span><span class="p">.</span><span class="nx">highlight</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">noClasses</span> <span class="p">=</span> <span class="kc">false</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">lineNos</span> <span class="p">=</span> <span class="kc">false</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">tabWidth</span> <span class="p">=</span> <span class="mi">4</span>
+</span></span></code></pre></div><p>下面这个围栏<strong>故意没写语言名</strong>，用来测试 <code>guessSyntax = true</code> 是否能猜中 JSON：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">{
+</span></span><span class="line"><span class="cl">  &#34;name&#34;: &#34;暖纸研所&#34;,
+</span></span><span class="line"><span class="cl">  &#34;features&#34;: [&#34;toc&#34;, &#34;search&#34;, &#34;katex&#34;],
+</span></span><span class="line"><span class="cl">  &#34;version&#34;: 0.173
+</span></span><span class="line"><span class="cl">}
+</span></span></code></pre></div><h2 id="6-短代码渲染测试自定义--主题内置">6. 短代码渲染测试（自定义 + 主题内置）<a hidden class="anchor" aria-hidden="true" href="#6-短代码渲染测试自定义--主题内置">#</a></h2>
+<h3 id="61-自定义提示框-callout">6.1 自定义提示框 callout<a hidden class="anchor" aria-hidden="true" href="#61-自定义提示框-callout">#</a></h3>
+<div class="callout callout-info" role="note">
+  <div class="callout-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r="0.6" fill="currentColor"/></svg>
+    <span>Info · 默认提示类型</span>
+  </div>
+  <div class="callout-body">
+    <p>这是一个 <code>info</code> 提示框。内部完全支持 Markdown：<strong>加粗</strong>、<code>代码</code>、列表，还能嵌套徽章 <span class="badge badge-green">离线可用</span>
+。</p>
+
+  </div>
+</div>
+
+<div class="callout callout-tip" role="note">
+  <div class="callout-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.6 1 1.5 1 2.5h6c0-1 .2-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg>
+    <span>Tip · 小贴士</span>
+  </div>
+  <div class="callout-body">
+    <p>小技巧：按 <kbd class="kbd">Alt</kbd><span class="kbd-plus">+</span><kbd class="kbd">T</kbd> 切换深色模式后，本页背景、卡片、引用框和提示框都会自动切换为暖咖色系。</p>
+
+  </div>
+</div>
+
+<div class="callout callout-warning" role="note">
+  <div class="callout-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.8 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="0.5"/></svg>
+    <span>Warning · 使用位置参数写标题</span>
+  </div>
+  <div class="callout-body">
+    <p>这个提示框的 <code>type</code> 和 <code>title</code> 使用的是<strong>位置参数</strong>（<code>type</code> 在第 1 位，<code>title</code> 在第 2 位），对应模板里的 <code>.Get 0</code> 与 <code>.Get 1</code>。</p>
+
+  </div>
+</div>
+
+<div class="callout callout-danger" role="note">
+  <div class="callout-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.5"/></svg>
+    <span>Danger · 高风险提醒</span>
+  </div>
+  <div class="callout-body">
+    <p>本 Demo 没有接入任何后端或评论系统；如果你以后开启 <code>unsafe = true</code> 并允许他人投稿，务必自行过滤恶意 HTML。</p>
+
+  </div>
+</div>
+
+<div class="callout callout-note" role="note">
+  <div class="callout-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="14 3 14 9 20 9"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
+    <span>Note · 备注</span>
+  </div>
+  <div class="callout-body">
+    <p>折叠块（<code>collapse</code>）的更多组合测试请看 <a href="/posts/shortcode-playground/">Shortcode 测试合集</a>。</p>
+
+  </div>
+</div>
+
+<h3 id="62-折叠面板与徽章按键时间线">6.2 折叠面板与徽章、按键、时间线<a hidden class="anchor" aria-hidden="true" href="#62-折叠面板与徽章按键时间线">#</a></h3>
+<details class="custom-collapse">
+  <summary>点击展开：里面嵌套了徽章和代码块（测试 RenderString）</summary>
+  <div class="custom-collapse-body">
+    <p>这段内容在折叠面板内部，包含一枚徽章：<span class="badge badge-purple">嵌套成功</span></p>
+<ul>
+<li>列表项 1</li>
+<li>列表项 2</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">hugo server -D --navigateToChanged
+</span></span></code></pre></div>
+  </div>
+</details>
+
+<p>时间线短代码从 <code>data/timelines/roadmap.yaml</code> 读取数据：</p>
+
+<div class="timeline-block">
+  <div class="timeline-title">暖纸研所 Hugo Demo 演进路线（示例数据）</div>
+  <ol class="timeline-list">
+    <li class="timeline-item timeline-item-success">
+      <div class="timeline-meta">
+        <time>2026 Q4 · 阶段 1</time><span class="badge badge-green">已完成</span>
+
+      </div>
+      <div class="timeline-item-title">初始化与主题接入</div>
+      <p class="timeline-desc">使用 hugo new site 生成目录，源码方式接入 PaperMod，不依赖 Go Modules。</p>
+    </li>
+    <li class="timeline-item timeline-item-primary">
+      <div class="timeline-meta">
+        <time>2026 Q4 · 阶段 2</time><span class="badge badge-orange">进行中</span>
+
+      </div>
+      <div class="timeline-item-title">warm-paper 色板与 CSS 变量注入</div>
+      <p class="timeline-desc">通过 assets/css/extended/ 扩展样式，并支持在 hugo.toml 的 params.personal.cssVars 动态调参。</p>
+    </li>
+    <li class="timeline-item timeline-item-primary">
+      <div class="timeline-meta">
+        <time>2026 Q4 · 阶段 3</time><span class="badge badge-orange">进行中</span>
+
+      </div>
+      <div class="timeline-item-title">功能测试矩阵与内容建设</div>
+      <p class="timeline-desc">补齐 Markdown 语法、KaTeX 构建期公式、本地 Mermaid 图表与自定义 Shortcode 测试用例。</p>
+    </li>
+    <li class="timeline-item timeline-item-muted">
+      <div class="timeline-meta">
+        <time>待定</time><span class="badge badge-gray">待规划</span>
+
+      </div>
+      <div class="timeline-item-title">接入真实业务内容并部署</div>
+      <p class="timeline-desc">替换占位文案，配置正式 baseURL，按目标平台要求上传 public/ 静态文件。</p>
+    </li>
+  </ol>
+</div>
+
+<h3 id="63-papermod-主题自带-figure-短代码">6.3 PaperMod 主题自带 figure 短代码<a hidden class="anchor" aria-hidden="true" href="#63-papermod-主题自带-figure-短代码">#</a></h3>
+<p>下面这张图使用的是<strong>主题自带</strong>的 <code>figure</code> 短代码（不是我们自己写的），图片引用 <code>static/images/</code> 下的本地 SVG 徽标：</p>
+<figure class="align-center ">
+    <img loading="lazy" src="/images/avatar.svg#center"
+         alt="暖纸研所徽标" width="180"/> <figcaption>
+            示例徽标（本地 SVG）<p>使用主题内置 figure 短代码渲染，caption 支持 Markdown</p>
+        </figcaption>
+</figure>
+
+<blockquote>
+<p>源码小提示：PaperMod 的 <code>figure</code> 模板直接把 <code>src</code> 原样写进 <code>&lt;img src&gt;</code>，不会像原生 Markdown 图片那样自动查页面包资源，所以 <code>src</code> 建议写 <code>/images/...</code> 这样的明确 URL。</p>
+</blockquote>
+<h2 id="my-custom-anchor" class="custom-heading-test">7. 标题锚点与自定义块属性<a hidden class="anchor" aria-hidden="true" href="#my-custom-anchor">#</a></h2>
+<p>上面这一节标题在 Markdown 源码里写的是：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl"><span class="gu">## 7. 标题锚点与自定义块属性 {#my-custom-anchor .custom-heading-test}
+</span></span></span></code></pre></div><p>因为 <code>hugo.toml</code> 中设置了 <code>[markup.goldmark.parser.attribute] block = true</code>，这个标题在 HTML 中拥有了固定 id <code>my-custom-anchor</code> 和额外类名 <code>custom-heading-test</code>。它的 id 不会随你修改标题文字而变化，做跨文章永久锚点引用非常稳。你可以打开浏览器开发者工具查看本 <code>&lt;h2&gt;</code> 标签上的 <code>id</code> 属性确认。</p>
+<p>默认自动生成的标题 id 则遵循 GitHub 风格（<code>autoIDType = &quot;github&quot;</code>），中文标题会保留中文字符，例如第 8 节的 id 为 <code>8-公式与图表抽检</code>。</p>
+<h2 id="8-公式与图表抽检">8. 公式与图表抽检<a hidden class="anchor" aria-hidden="true" href="#8-公式与图表抽检">#</a></h2>
+<p>行内公式示例：质能方程 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E = mc^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord mathnormal">m</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>，以及勾股定理 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a^2 + b^2 = c^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>。注意我们<strong>没有</strong>开启 <code>$...$</code> 定界符，所以日常价格 <strong>$5 美元</strong> 和变量 <strong>$HOME</strong> 绝对不会被误判为公式。</p>
+<p>块级公式示例（由 Hugo 内置 KaTeX 在构建时编译，检查本页 <code>&lt;head&gt;</code> 中能看到按需引入的本地 <code>katex.min.css</code>）：</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mrow><mo>+</mo><mi mathvariant="normal">∞</mi></mrow></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msup><mtext> </mtext><mi>d</mi><mi>x</mi><mo>=</mo><msqrt><mi>π</mi></msqrt></mrow><annotation encoding="application/x-tex">
+\int_{-\infty}^{+\infty} e^{-x^2}\,dx = \sqrt{\pi}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.4915em;vertical-align:-0.9703em;"></span><span class="mop"><span class="mop op-symbol large-op" style="margin-right:0.4445em;position:relative;top:-0.0011em;">∫</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5212em;"><span style="top:-1.7881em;margin-left:-0.4445em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">∞</span></span></span></span><span style="top:-3.8129em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">+</span><span class="mord mtight">∞</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9703em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.0369em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-2.931em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1908em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8492em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal" style="margin-right:0.0359em;">π</span></span></span><span style="top:-2.8092em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1908em;"><span></span></span></span></span></span></span></span></span></span><p>下面是一个最小的 Mermaid 抽检流程图（源码写在普通的 <code>```mermaid</code> 围栏里，不需要手写任何短代码）：</p>
+<figure class="mermaid-figure">
+  <div class="mermaid">flowchart LR
+    A[&#34;Markdown 源码&#34;] --&gt; B{&#34;包含公式或图表?&#34;}
+    B -- 是 --&gt; C[&#34;Hugo 构建期钩子处理&#34;]
+    B -- 否 --&gt; D[&#34;直接渲染 HTML&#34;]
+    C --&gt; E[&#34;输出静态页面到 public/&#34;]
+    D --&gt; E</div>
+</figure>
+<p>公式与图表的完整测试矩阵（矩阵、多行公式、化学式、时序图、状态图等）请阅读 <a href="/posts/math-and-mermaid/">数学公式与流程图专项测试</a>。</p>
+<h2 id="9-原生-html-与不安全标记测试">9. 原生 HTML 与不安全标记测试<a hidden class="anchor" aria-hidden="true" href="#9-原生-html-与不安全标记测试">#</a></h2>
+<p>由于本站 <code>markup.goldmark.renderer.unsafe = true</code>，下面这个原生 HTML 胶囊会直接生效（离线无脚本）：</p>
+<p><span style="display:inline-block;padding:4px 12px;border-radius:999px;background:#e8f1e6;color:#2f6a35;border:1px solid #b7d4b4;font-size:13px;">原生 HTML 徽章：unsafe = true 生效中</span></p>
+<p>如果把 <code>unsafe</code> 改为 <code>false</code>，上面这行原生 HTML 会被 Goldmark 替换成 <code>&lt;!-- raw HTML omitted --&gt;</code> 并在构建日志里提示 <code>warning-goldmark-raw-html</code>。<strong>但由 <code>{{&lt; ... &gt;}}</code>（post-render 定界符）调用的短代码生成的 HTML 不受影响</strong>，依然可以正常显示！</p>
+<h2 id="10-草稿未来发布别名与权重测试">10. 草稿、未来发布、别名与权重测试<a hidden class="anchor" aria-hidden="true" href="#10-草稿未来发布别名与权重测试">#</a></h2>
+<p>这些功能不在页面正文里，而在<strong>构建阶段</strong>起作用，验收方法如下：</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">测试对象</th>
+					<th style="text-align: left">文件与配置</th>
+					<th style="text-align: left">默认 <code>hugo</code> / <code>hugo server</code></th>
+					<th style="text-align: left">加参数后的表现</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left">草稿文章</td>
+					<td style="text-align: left"><code>content/posts/draft-preview.md</code>（<code>draft: true</code>）</td>
+					<td style="text-align: left">不生成页面、不进列表、不进搜索索引</td>
+					<td style="text-align: left">加 <code>-D</code>（<code>--buildDrafts</code>）后正常生成</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">未来文章</td>
+					<td style="text-align: left"><code>content/posts/future-release-test.md</code>（<code>publishDate</code> 为 2027-06-01）</td>
+					<td style="text-align: left">不生成页面</td>
+					<td style="text-align: left">加 <code>-F</code>（<code>--buildFuture</code>）后正常生成</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">过期字段</td>
+					<td style="text-align: left">Front Matter 的 <code>expiryDate</code></td>
+					<td style="text-align: left">到期后自动不再发布</td>
+					<td style="text-align: left">加 <code>-E</code>（<code>--buildExpired</code>）可强制包含</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">别名跳转</td>
+					<td style="text-align: left">本篇 <code>aliases: [&quot;/feature-check.html&quot;]</code></td>
+					<td style="text-align: left">生成 <code>/feature-check.html</code>（内容为带 canonical 的跳转页）</td>
+					<td style="text-align: left">始终生效，可在 <code>public/feature-check.html</code> 查看源码</td>
+			</tr>
+	</tbody>
+</table>
+<p>关于 <code>weight</code> 的常见误解：Hugo 普通文章列表默认排序是<strong>日期倒序</strong>（<code>date</code>），Front Matter 里的 <code>weight</code> 只有在模板显式使用 <code>.ByWeight</code> 时才决定文章顺序；但<strong>导航菜单的 <code>weight</code></strong> 会立即决定菜单项从左到右的顺序（见 <code>[[menu.main]]</code>）。</p>
+<h2 id="11-已知边界与总结">11. 已知边界与总结<a hidden class="anchor" aria-hidden="true" href="#11-已知边界与总结">#</a></h2>
+<ol>
+<li><strong>中文阅读时长与字数口径</strong>：PaperMod 默认的 <code>.ReadingTime</code> / <code>.WordCount</code> 面向英文分词设计；开启 <code>hasCJKLanguage = true</code> 后 Hugo 对 CJK 字数的统计会改善，我们在文末信息条里额外提供了「正则提取汉字数 ÷ 400 字/分钟」的对照估算，两者数值不同是<strong>正常口径差异</strong>（详见个性化指南）。</li>
+<li><strong>列表摘要与公式的关系</strong>：PaperMod 卡片摘要使用 <code>.Summary | plainify</code>（剥掉 HTML 标签）。如果你在自动截断点前写了复杂公式，剥掉标签后可能残留重复的 MathML 文本。建议写摘要或把 <code>&lt;!--more--&gt;</code> 放在第一段纯文字之后（本篇即如此处理）。</li>
+<li><strong>离线访问方式</strong>：<code>public/</code> 下的页面引用资源使用 <code>/</code> 开头的绝对路径（如 <code>/assets/...</code>），所以<strong>请不要双击 <code>public/index.html</code> 以 <code>file://</code> 协议打开</strong>，而是在项目根目录运行 <code>hugo server</code> 或任意本地静态服务器访问 <code>http://localhost:1313</code>。</li>
+<li><strong>静态检查边界</strong>：本次交付已做构建、HTTP 资源与链接完整性、无外部 CDN 检查，但未代替你在真实浏览器里逐个点击验收。搜索交互、深浅色切换、Mermaid 图形排版效果建议你打开页面亲自点一点。</li>
+</ol>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>这是一个单行脚注，来自 Goldmark 的 <code>footnote</code> 扩展。&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>这是一个多行脚注示例。<br>
+第二行缩进四格即可归入同一条脚注，里面还能放 <code>代码</code> 和 <a href="/about/">链接</a>。&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+
+  </div><div class="post-info-strip">
+  <div class="post-info-row"><span class="post-info-label">分类</span><a class="custom-tag-pill" href="/categories/%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95/">📁 功能测试</a>
+  </div>
+  <div class="post-info-row">
+    <span class="post-info-label">系列</span><a class="custom-tag-pill" href="/series/hugo-%E5%AE%9E%E6%88%98%E5%AE%9E%E9%AA%8C%E5%AE%A4/">📚 Hugo 实战实验室</a>
+  </div>
+  <div class="post-info-row post-cjk-stats">
+    📝 正文汉字约 <strong>2850</strong> 字 · 按 400 字/分钟估算阅读约 <strong>8</strong> 分钟
+    <span title="Hugo 内置 WordCount 在 hasCJKLanguage=true 时会统计 CJK 字与非 CJK 单词，内置 ReadingTime 默认按 212 词/分钟计算">（对比 Hugo 内置口径：WordCount=4588，ReadingTime=10 min）</span>
+  </div>
+</div>
+    <nav class="series-box" aria-label="系列文章导航">
+      <h3>📚 所属系列：Hugo 实战实验室（共 3 篇）</h3>
+      <ol class="series-list">
+          <li class="active">功能特性可用性测试：逐项验收 Hugo 与 PaperMod <span class="badge badge-orange">当前篇</span></li>
+          <li><a href="/posts/configuration-guide/">配置方法详解：hugo.toml、Front Matter 与命令行（v0.173 版）</a></li>
+          <li><a href="/posts/personalization-deep-dive/">高度个性化设置指南：主题换肤、钩子、模板覆盖与 Shortcode 开发</a></li>
+      </ol>
+    </nav>
+<section class="related-section" aria-label="相关文章推荐">
+  <h3>🔗 相关阅读（基于标签 / 分类 / 系列相似度计算）</h3>
+  <div class="related-grid">
+    <a class="related-card" href="/posts/markdown-kitchen-sink/">
+      <div>
+        <div class="related-card-title">Markdown 语法与图片处理实测（页面包 Page Bundle 版）</div>
+        <div class="related-card-summary">演示 Hugo 叶面包（Page Bundle）如何组织文章与本地图片、自动生成响应式封面 …</div>
+      </div>
+      <div class="related-card-meta">2026-12-23 · 1902 词/字</div>
+    </a>
+    <a class="related-card" href="/posts/math-and-mermaid/">
+      <div>
+        <div class="related-card-title">数学公式与流程图渲染专项测试（KaTeX &#43; 本地 Mermaid）</div>
+        <div class="related-card-summary">专项验证 Hugo v0.173 构建期 transform.ToMath 公式编译（行内/块级 …</div>
+      </div>
+      <div class="related-card-meta">2026-12-25 · 3043 词/字</div>
+    </a>
+    <a class="related-card" href="/posts/personalization-deep-dive/">
+      <div>
+        <div class="related-card-title">高度个性化设置指南：主题换肤、钩子、模板覆盖与 Shortcode 开发</div>
+        <div class="related-card-summary">深入演示不修改 themes/ 源码前提下，如何用 CSS 变量、参数驱动内联样式、extend …</div>
+      </div>
+      <div class="related-card-meta">2026-12-22 · 8278 词/字</div>
+    </a>
+  </div>
+</section>
+
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95/">功能测试</a></li>
+      <li><a href="http://localhost:1313/tags/markdown/">Markdown</a></li>
+      <li><a href="http://localhost:1313/tags/%E9%AA%8C%E6%94%B6%E6%B8%85%E5%8D%95/">验收清单</a></li>
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>Copyright © 2024-now lmdlg000</span> · 
+        主题 PaperMod · 色板 warm-paper · 纯本地构建无外部 CDN · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+<div id="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<div id="reading-tools" role="group" aria-label="阅读偏好工具">
+  <button type="button" data-size-set="small" title="缩小正文字号" aria-label="缩小正文字号" aria-pressed="false">A-</button>
+  <button type="button" data-size-set="normal" title="恢复默认字号" aria-label="恢复默认字号" aria-pressed="true">A</button>
+  <button type="button" data-size-set="large" title="放大正文字号" aria-label="放大正文字号" aria-pressed="false">A+</button>
+  <button type="button" data-font-toggle title="切换正文霞鹜文楷 GB / 宋体" aria-label="切换正文霞鹜文楷 GB 或宋体" aria-pressed="false">楷体</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+   
+  var barWrap = document.getElementById("reading-progress");
+  var bar = document.getElementById("reading-progress-bar");
+  if (barWrap && bar) {
+    var barTicking = false;
+    function updateBar() {
+      var doc = document.documentElement;
+      var maxScroll = doc.scrollHeight - window.innerHeight;
+      var top = window.pageYOffset || doc.scrollTop || 0;
+      var ratio = maxScroll > 0 ? Math.min(1, Math.max(0, top / maxScroll)) : 0;
+      bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      barWrap.style.opacity = maxScroll > 40 ? "1" : "0";
+      barTicking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!barTicking) {
+        barTicking = true;
+        window.requestAnimationFrame(updateBar);
+      }
+    }, { passive: true });
+    window.addEventListener("resize", updateBar);
+    updateBar();
+  }
+
+   
+  var tools = document.getElementById("reading-tools");
+  if (tools) {
+    function syncButtons() {
+      var size = document.documentElement.getAttribute("data-reading-size") || "normal";
+      var sizeBtns = tools.querySelectorAll("[data-size-set]");
+      sizeBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-size-set") === size ? "true" : "false");
+      });
+      var isSerif = document.documentElement.getAttribute("data-reading-font") === "serif";
+      var fontBtn = tools.querySelector("[data-font-toggle]");
+      if (fontBtn) {
+        fontBtn.setAttribute("aria-pressed", isSerif ? "true" : "false");
+        fontBtn.textContent = isSerif ? "宋体" : "楷体";
+        fontBtn.title = isSerif ? "当前：衬线宋体系（点击切回霞鹜文楷 GB）仅正文生效" : "当前：霞鹜文楷 GB（点击切换为宋体系）仅正文生效";
+      }
+    }
+    tools.addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      try {
+        if (btn.hasAttribute("data-size-set")) {
+          var s = btn.getAttribute("data-size-set");
+          if (s === "normal") {
+            document.documentElement.removeAttribute("data-reading-size");
+            localStorage.removeItem("reading-size");
+          } else {
+            document.documentElement.setAttribute("data-reading-size", s);
+            localStorage.setItem("reading-size", s);
+          }
+        } else if (btn.hasAttribute("data-font-toggle")) {
+          var cur = document.documentElement.getAttribute("data-reading-font");
+          if (cur === "serif") {
+            document.documentElement.removeAttribute("data-reading-font");
+            localStorage.removeItem("reading-font");
+          } else {
+            document.documentElement.setAttribute("data-reading-font", "serif");
+            localStorage.setItem("reading-font", "serif");
+          }
+        }
+      } catch (err) {   }
+      syncButtons();
+    });
+    syncButtons();
+  }
+
+   
+  var diagrams = Array.prototype.slice.call(document.querySelectorAll(".mermaid"));
+  if (diagrams.length > 0) {
+    var sources = new Map();
+    diagrams.forEach(function (el) { sources.set(el, el.textContent); });
+
+    function isDark() {
+      return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    function palette() {
+      if (isDark()) {
+        return {
+          primaryColor: "#2e2822",
+          primaryTextColor: "#f3ece0",
+          primaryBorderColor: "#e59452",
+          lineColor: "#b3a593",
+          secondaryColor: "#3a3229",
+          tertiaryColor: "#26221e",
+          clusterBkg: "#26221e",
+          clusterBorder: "#3b342b",
+          edgeLabelBackground: "#26221e",
+          nodeTextColor: "#f3ece0"
+        };
+      }
+      return {
+        primaryColor: "#fbf8f1",
+        primaryTextColor: "#2f2a25",
+        primaryBorderColor: "#d97c3c",
+        lineColor: "#8a7f70",
+        secondaryColor: "#f3e6d4",
+        tertiaryColor: "#f7f2e8",
+        clusterBkg: "#fbf8f1",
+        clusterBorder: "#ded4c4",
+        edgeLabelBackground: "#f7f2e8",
+        nodeTextColor: "#2f2a25"
+      };
+    }
+
+    var rendering = false;
+    var needsRerender = false;
+    function renderAll() {
+      if (typeof window.mermaid === "undefined") return;
+      if (rendering) { needsRerender = true; return; }
+      rendering = true;
+
+      window.mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "strict",
+        suppressErrors: true,
+        theme: "base",
+        themeVariables: palette(),
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+      });
+
+      
+      diagrams.forEach(function (el) {
+        el.removeAttribute("data-processed");
+        el.textContent = sources.get(el);
+      });
+
+      try {
+        var result = window.mermaid.run({ nodes: diagrams });
+        Promise.resolve(result).catch(function (err) {
+          console.warn("Mermaid 图表语法提示（不影响其它内容）：", err);
+        }).finally(function () {
+          rendering = false;
+          if (needsRerender) { needsRerender = false; renderAll(); }
+        });
+      } catch (e) {
+        rendering = false;
+        console.warn("Mermaid 渲染异常：", e);
+      }
+    }
+
+    var scriptEl = document.createElement("script");
+    scriptEl.src = "\/js\/vendor\/mermaid.min.js";
+    scriptEl.async = true;
+    scriptEl.onload = renderAll;
+    scriptEl.onerror = function () {
+      diagrams.forEach(function (el) {
+        el.insertAdjacentHTML("afterbegin", '<p class="mermaid-diagram-fallback">本地 Mermaid 脚本加载失败，请检查 static/js/vendor/mermaid.min.js 是否存在。</p>');
+      });
+    };
+    document.body.appendChild(scriptEl);
+
+    var themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      
+      themeBtn.addEventListener("click", function () {
+        setTimeout(renderAll, 0);
+      });
+    }
+  }
+})();
+</script>
+
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

@@ -1,0 +1,4 @@
+{{- /* 内部辅助 partial：把时间线状态映射成对应颜色的徽章 */ -}}
+{{- $map := dict "已完成" "green" "进行中" "orange" "待规划" "gray" -}}
+{{- $color := index $map . | default "blue" -}}
+<span class="badge badge-{{ $color }}">{{ . }}</span>

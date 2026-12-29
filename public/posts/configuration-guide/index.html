@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="zh" dir="auto" data-theme="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>配置方法详解：hugo.toml、Front Matter 与命令行（v0.173 版） | lmdlg000.site(); // Construction Site</title>
+<meta name="description" content="逐项解释本站 hugo.toml、PaperMod 参数、菜单、Taxonomy、搜索、Markdown/数学配置与文章 Front Matter 的写法，并专门整理 Hugo v0.173 与旧版教程的差异。">
+<meta name="author" content="lmdlg000">
+<link rel="canonical" href="http://localhost:1313/posts/configuration-guide/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.7cf635768e837310c742279d723c57cce76f56fcd0d0769fdb6f68901d52a385.css" integrity="sha256-fPY1do6DcxDHQiedcjxXzOdvVvzQ0Haf229okB1So4U=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/images/favicon.svg">
+<link rel="apple-touch-icon" href="http://localhost:1313/images/apple-touch-icon.png">
+<meta name="theme-color" content="#f7f2e8">
+<link rel="alternate" hreflang="zh" href="http://localhost:1313/posts/configuration-guide/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script>
+<style id="user-config-css-vars">:root { --custom-card-shadow: 0 8px 24px -12px rgba(122, 92, 58, 0.22); --header-height: 64px; --home-info-margin-bottom: 36px; --home-info-margin-top: 28px; --home-info-padding-x: 32px; --home-info-padding-y: 28px; --home-info-radius: 18px; --main-width: 780px; --nav-width: 1080px; --profile-card-margin-bottom: 36px; --profile-card-margin-top: 28px; --profile-card-max-width: 680px; --profile-card-padding-x: 48px; --profile-card-padding-y: 40px; --profile-card-radius: 24px; --radius: 14px; }</style><script>
+  try {
+    var rootEl = document.documentElement;
+    var savedFont = localStorage.getItem("reading-font");
+    var savedSize = localStorage.getItem("reading-size");
+    if (savedFont) rootEl.setAttribute("data-reading-font", savedFont);
+    if (savedSize) rootEl.setAttribute("data-reading-size", savedSize);
+  } catch (e) {}
+</script>
+
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="lmdlg000.site(); (Alt + H)">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="24" height="24" fill="none"><rect x="3" y="3" width="26" height="26" rx="8" fill="#d97c3c"/><path d="M10 11h12M10 16h8M10 21h10" stroke="#fff8ee" stroke-width="2.6" stroke-linecap="round"/></svg>lmdlg000.site();</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="http://localhost:1313/" title="首页">
+                    <span>首页</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts/" title="文章">
+                    <span>文章</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/series/" title="系列">
+                    <span>系列</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/tags/" title="标签">
+                    <span>标签</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/archives/" title="归档">
+                    <span>归档</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/search/" title="搜索">
+                    <span>搜索</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/about/" title="关于">
+                    <span>关于</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">主页</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/posts/">文章列表</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
+    <h1 class="post-title entry-hint-parent">
+      配置方法详解：hugo.toml、Front Matter 与命令行（v0.173 版）
+    </h1>
+    <div class="post-description">
+      逐项解释本站 hugo.toml、PaperMod 参数、菜单、Taxonomy、搜索、Markdown/数学配置与文章 Front Matter 的写法，并专门整理 Hugo v0.173 与旧版教程的差异。
+    </div>
+    <div class="post-meta">
+
+<span title='2026-12-21T10:00:00+08:00'>2026年12月21日</span>&nbsp;·&nbsp;<span>lmdlg000</span>
+
+</div>
+  </header>
+<figure class="entry-cover">
+        <a href="/cover-config.png" target="_blank" rel="noopener noreferrer">
+            <img loading="eager" fetchpriority="high" decoding="async" src="/cover-config.png" width="1200" height="630" alt="配置方法详解封面（蓝调几何卡片插图）">
+        </a>
+        <figcaption>本篇 TocOpen = true，覆盖全局默认的 TocOpen = false，所以顶部目录默认展开</figcaption>
+</figure>
+<details class="toc"  open>
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">目录</span>
+    </summary>
+
+    <div class="inner"><ul>
+            <li>
+                <a href="#1-%e9%a1%b9%e7%9b%ae%e7%9b%ae%e5%bd%95%e7%bb%93%e6%9e%84%e4%b8%8e%e6%96%87%e4%bb%b6%e6%94%be%e5%93%aa" aria-label="1. 项目目录结构与文件放哪">1. 项目目录结构与文件放哪</a></li>
+            <li>
+                <a href="#2-hugo-v0173-%e4%b8%8e%e6%97%a7%e7%89%88%e6%95%99%e7%a8%8b%e5%85%b3%e9%94%ae%e5%b7%ae%e5%bc%82" aria-label="2. Hugo v0.173 与旧版教程关键差异">2. Hugo v0.173 与旧版教程关键差异</a></li>
+            <li>
+                <a href="#3-toml-%e6%96%87%e4%bb%b6%e6%a0%bc%e5%bc%8f%e6%a0%b8%e5%bf%83%e8%a7%84%e5%88%99" aria-label="3. TOML 文件格式核心规则">3. TOML 文件格式核心规则</a><ul>
+                    
+            <li>
+                <a href="#31-%e8%a1%a8%e4%bd%9c%e7%94%a8%e5%9f%9f%e9%99%b7%e9%98%b1%e6%9c%80%e5%b8%b8%e8%a7%81%e9%9d%99%e9%bb%98%e5%a4%b1%e6%95%88%e5%8e%9f%e5%9b%a0" aria-label="3.1 表作用域陷阱（最常见静默失效原因）">3.1 表作用域陷阱（最常见静默失效原因）</a></li>
+            <li>
+                <a href="#32-%e6%99%ae%e9%80%9a%e8%a1%a8%e4%b8%8e%e6%95%b0%e7%bb%84%e8%a1%a8" aria-label="3.2 普通表与数组表">3.2 普通表与数组表</a></li>
+            <li>
+                <a href="#33-%e6%b3%a8%e9%87%8a%e4%b8%8e%e5%bc%95%e5%8f%b7%e5%86%99%e5%8f%8d%e6%96%9c%e6%9d%a0%e5%ae%9a%e7%95%8c%e7%ac%a6%e6%97%b6%e6%9c%80%e5%ae%b9%e6%98%93%e5%a4%9a%e6%89%93%e6%96%9c%e6%9d%a0" aria-label="3.3 注释与引号（写反斜杠定界符时最容易多打斜杠）">3.3 注释与引号（写反斜杠定界符时最容易多打斜杠）</a></li></ul>
+            </li>
+            <li>
+                <a href="#4-%e6%a0%b9%e7%ba%a7%e9%85%8d%e7%bd%ae%e9%80%90%e9%a1%b9%e8%a7%a3%e9%87%8a" aria-label="4. 根级配置逐项解释">4. 根级配置逐项解释</a></li>
+            <li>
+                <a href="#5-%e8%8f%9c%e5%8d%95%e5%88%86%e7%b1%bb%e6%b3%95%e5%9b%ba%e5%ae%9a%e9%93%be%e6%8e%a5%e4%b8%8e%e8%be%93%e5%87%ba%e6%a0%bc%e5%bc%8f" aria-label="5. 菜单、分类法、固定链接与输出格式">5. 菜单、分类法、固定链接与输出格式</a><ul>
+                    
+            <li>
+                <a href="#51-%e5%af%bc%e8%88%aa%e8%8f%9c%e5%8d%95-menu" aria-label="5.1 导航菜单 [menu]">5.1 导航菜单 [menu]</a></li>
+            <li>
+                <a href="#52-taxonomies-%e5%88%86%e7%b1%bb%e6%b3%95" aria-label="5.2 Taxonomies 分类法">5.2 Taxonomies 分类法</a></li>
+            <li>
+                <a href="#53-%e5%9b%ba%e5%ae%9a%e9%93%be%e6%8e%a5%e4%b8%8e-url-%e6%8e%a7%e5%88%b6" aria-label="5.3 固定链接与 URL 控制">5.3 固定链接与 URL 控制</a></li>
+            <li>
+                <a href="#54-%e8%be%93%e5%87%ba%e6%a0%bc%e5%bc%8f-outputs-%e4%b8%8e%e7%ab%99%e5%86%85%e6%90%9c%e7%b4%a2" aria-label="5.4 输出格式 [outputs] 与站内搜索">5.4 输出格式 [outputs] 与站内搜索</a></li>
+            <li>
+                <a href="#55-%e7%9b%b8%e5%85%b3%e6%96%87%e7%ab%a0-related" aria-label="5.5 相关文章 [related]">5.5 相关文章 [related]</a></li></ul>
+            </li>
+            <li>
+                <a href="#6-papermod-%e4%b8%bb%e9%a2%98%e5%8f%82%e6%95%b0-params-%e8%af%a6%e8%a7%a3" aria-label="6. PaperMod 主题参数 [params] 详解">6. PaperMod 主题参数 [params] 详解</a><ul>
+                    
+            <li>
+                <a href="#61-%e5%bc%80%e5%85%b3%e4%b8%8e%e6%96%87%e7%ab%a0%e5%85%83%e4%bf%a1%e6%81%af" aria-label="6.1 开关与文章元信息">6.1 开关与文章元信息</a></li>
+            <li>
+                <a href="#62-%e9%a6%96%e9%a1%b5%e6%a8%a1%e5%bc%8f%e6%96%87%e7%ab%a0%e6%b5%81-vs-profile-%e5%90%8d%e7%89%87" aria-label="6.2 首页模式：文章流 vs Profile 名片">6.2 首页模式：文章流 vs Profile 名片</a></li>
+            <li>
+                <a href="#63-%e5%b0%81%e9%9d%a2%e5%9b%be-cover-%e5%8f%82%e6%95%b0%e4%b8%8e%e6%ba%90%e7%a0%81%e7%ba%a7%e7%bb%86%e8%8a%82" aria-label="6.3 封面图 cover 参数与源码级细节">6.3 封面图 cover 参数与源码级细节</a></li>
+            <li>
+                <a href="#64-%e6%90%9c%e7%b4%a2%e5%8f%82%e6%95%b0-paramssearch-%e4%b8%8e%e7%a4%be%e4%ba%a4%e5%9b%be%e6%a0%87" aria-label="6.4 搜索参数 [params.search] 与社交图标">6.4 搜索参数 [params.search] 与社交图标</a></li></ul>
+            </li>
+            <li>
+                <a href="#7-markdown%e4%bb%a3%e7%a0%81%e9%ab%98%e4%ba%aetoc-%e4%b8%8e%e6%95%b0%e5%ad%a6%e9%85%8d%e7%bd%ae" aria-label="7. Markdown、代码高亮、TOC 与数学配置">7. Markdown、代码高亮、TOC 与数学配置</a><ul>
+                    
+            <li>
+                <a href="#71-markup-%e6%a0%b8%e5%bf%83%e9%85%8d%e7%bd%ae" aria-label="7.1 [markup] 核心配置">7.1 [markup] 核心配置</a></li>
+            <li>
+                <a href="#72-%e4%b8%ba%e4%bb%80%e4%b9%88%e5%85%ac%e5%bc%8f%e7%94%a8--%e5%92%8c-%e8%80%8c%e9%bb%98%e8%ae%a4%e4%b8%8d%e7%94%a8-" aria-label="7.2 为什么公式用 \(...\) 和 $$...$$，而默认不用 $...$">7.2 为什么公式用 \(...\) 和 $$...$$，而默认不用 $...$</a></li></ul>
+            </li>
+            <li>
+                <a href="#8-shortcode-%e4%b8%a4%e7%a7%8d%e5%ae%9a%e7%95%8c%e7%ac%a6%e4%b8%8e%e5%b1%95%e7%a4%ba%e7%9f%ad%e4%bb%a3%e7%a0%81%e6%ba%90%e7%a0%81%e5%86%99%e6%b3%95v0173-%e5%bf%85%e7%9c%8b" aria-label="8. Shortcode 两种定界符与「展示短代码源码」写法（v0.173 必看）">8. Shortcode 两种定界符与「展示短代码源码」写法（v0.173 必看）</a><ul>
+                    
+            <li>
+                <a href="#81-%e4%b8%a4%e7%a7%8d%e5%ae%9a%e7%95%8c%e7%ac%a6%e7%9a%84%e7%9c%9f%e5%ae%9e%e8%a1%8c%e4%b8%bav01732-%e5%ae%9e%e6%b5%8b" aria-label="8.1 两种定界符的真实行为（v0.173.2 实测）">8.1 两种定界符的真实行为（v0.173.2 实测）</a></li>
+            <li>
+                <a href="#82-%e6%80%8e%e4%b9%88%e5%9c%a8%e6%96%87%e7%ab%a0%e9%87%8c%e5%8f%aa%e5%b1%95%e7%a4%ba%e4%bb%a3%e7%a0%81%e4%b8%8d%e6%89%a7%e8%a1%8c%e7%9f%ad%e4%bb%a3%e7%a0%81" aria-label="8.2 怎么在文章里「只展示代码、不执行短代码」">8.2 怎么在文章里「只展示代码、不执行短代码」</a></li></ul>
+            </li>
+            <li>
+                <a href="#9-%e6%96%87%e7%ab%a0-front-matter-%e5%ae%8c%e6%95%b4%e5%8f%82%e8%80%83" aria-label="9. 文章 Front Matter 完整参考">9. 文章 Front Matter 完整参考</a><ul>
+                    
+            <li>
+                <a href="#91-%e9%80%9a%e7%94%a8%e4%b8%8e%e5%85%83%e4%bf%a1%e6%81%af%e5%ad%97%e6%ae%b5" aria-label="9.1 通用与元信息字段">9.1 通用与元信息字段</a></li>
+            <li>
+                <a href="#92-%e5%a4%96%e8%a7%82%e5%88%86%e7%b1%bb%e4%b8%8e%e8%a1%8c%e4%b8%ba%e8%a6%86%e7%9b%96%e5%ad%97%e6%ae%b5" aria-label="9.2 外观、分类与行为覆盖字段">9.2 外观、分类与行为覆盖字段</a></li>
+            <li>
+                <a href="#93-%e5%8d%95%e6%96%87%e4%bb%b6-front-matter-%e5%8f%82%e6%95%b0%e5%b5%8c%e5%a5%97%e6%8f%90%e9%86%92" aria-label="9.3 单文件 Front Matter 参数嵌套提醒">9.3 单文件 Front Matter 参数嵌套提醒</a></li></ul>
+            </li>
+            <li>
+                <a href="#10-archetypes%e6%96%b0%e6%96%87%e7%ab%a0%e6%a8%a1%e6%9d%bf%e4%b8%8e-hugo-new-%e5%ae%9e%e6%b5%8b" aria-label="10. Archetypes（新文章模板）与 hugo new 实测">10. Archetypes（新文章模板）与 hugo new 实测</a></li>
+            <li>
+                <a href="#11-%e5%b8%b8%e7%94%a8-cli-%e5%91%bd%e4%bb%a4%e9%80%9f%e6%9f%a5" aria-label="11. 常用 CLI 命令速查">11. 常用 CLI 命令速查</a></li>
+            <li>
+                <a href="#12-%e5%a4%9a%e7%8e%af%e5%a2%83%e9%85%8d%e7%bd%ae%e6%8b%86%e5%88%86%e8%bf%9b%e9%98%b6%e5%8f%af%e9%80%89" aria-label="12. 多环境配置拆分（进阶可选）">12. 多环境配置拆分（进阶可选）</a></li>
+            <li>
+                <a href="#13-%e9%85%8d%e7%bd%ae%e6%94%b9%e4%ba%86%e4%b8%8d%e7%94%9f%e6%95%88%e6%8c%89%e8%bf%99%e5%bc%a0%e6%b8%85%e5%8d%95%e6%8e%92%e6%9f%a5" aria-label="13. 配置改了不生效？按这张清单排查">13. 配置改了不生效？按这张清单排查</a>
+            </li>
+        </ul>
+    </div>
+</details>
+
+  <div class="post-content md-content"><blockquote>
+<p>一句话记住配置优先级：<strong>Front Matter 页面参数 &gt; <code>[params]</code> 全局参数 &gt; 主题默认值</strong>。
+查看「所有配置合并后的最终结果」最简单的方法是运行 <code>hugo config</code>（或导出 JSON：<code>hugo config --format json</code>）。</p>
+</blockquote>
+<h2 id="1-项目目录结构与文件放哪">1. 项目目录结构与文件放哪<a hidden class="anchor" aria-hidden="true" href="#1-项目目录结构与文件放哪">#</a></h2>
+<p>本项目使用 Hugo v0.173 官方新版模板目录约定（PaperMod 最新版要求 Hugo &gt;= 0.158.0）：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">ins/                                # 本项目根目录（只管这一个 project）
+</span></span><span class="line"><span class="cl">├── hugo.toml                       # 主配置文件（单一文件，注释详尽，方便你直接改）
+</span></span><span class="line"><span class="cl">├── archetypes/                     # 新建文章时自动填充的模板
+</span></span><span class="line"><span class="cl">│   ├── default.md                  #   兜底模板
+</span></span><span class="line"><span class="cl">│   ├── posts.md                    #   content/posts/ 下新建文章时自动命中
+</span></span><span class="line"><span class="cl">│   └── notes.md                    #   加 --kind notes 时命中
+</span></span><span class="line"><span class="cl">├── assets/                         # 参与构建处理的资源（CSS 打包、全局图片处理）
+</span></span><span class="line"><span class="cl">│   ├── css/extended/               #   PaperMod 自动合并这里所有 *.css 到样式表末尾
+</span></span><span class="line"><span class="cl">│   │   ├── 10-warm-paper-theme.css #     暖纸色板与主题变量覆盖
+</span></span><span class="line"><span class="cl">│   │   └── 20-components.css       #     自定义组件与交互样式
+</span></span><span class="line"><span class="cl">│   └── cover-feature.png 等        #   全局封面图（直接放 assets/ 根目录，供 cover.html 生成响应式 srcset）
+</span></span><span class="line"><span class="cl">├── content/                        # 你的 Markdown 文章和页面
+</span></span><span class="line"><span class="cl">│   ├── _index.md                   #   首页元信息（不写文章正文，避免和欢迎卡重复）
+</span></span><span class="line"><span class="cl">│   ├── about.md                    #   /about/ 独立页面
+</span></span><span class="line"><span class="cl">│   ├── archives.md                 #   layout: &#34;archives&#34; 开启归档页
+</span></span><span class="line"><span class="cl">│   ├── search.md                   #   layout: &#34;search&#34; 开启搜索页
+</span></span><span class="line"><span class="cl">│   └── posts/                      #   文章栏目 /posts/
+</span></span><span class="line"><span class="cl">├── data/                           # 结构化数据（YAML/JSON），模板用 hugo.Data 读取
+</span></span><span class="line"><span class="cl">│   └── timelines/roadmap.yaml      #   timeline 短代码的数据源
+</span></span><span class="line"><span class="cl">├── layouts/                        # 项目级模板覆盖与扩展（优先级高于 themes/）
+</span></span><span class="line"><span class="cl">│   ├── 404.html                    #   自定义 404 页
+</span></span><span class="line"><span class="cl">│   ├── _markup/                    #   Markdown 渲染钩子（代码块钩子、passthrough 公式钩子）
+</span></span><span class="line"><span class="cl">│   ├── _partials/                  #   扩展钩子 partial（extend_head / footer / post_content）
+</span></span><span class="line"><span class="cl">│   └── _shortcodes/                #   自定义 Shortcode 模板
+</span></span><span class="line"><span class="cl">├── static/                         # 原样复制到 public/ 根目录的文件（不经过 Hugo 处理）
+</span></span><span class="line"><span class="cl">│   ├── css/vendor/katex.min.css    #   本地 KaTeX 样式（同目录 fonts/ 放 woff2 字体）
+</span></span><span class="line"><span class="cl">│   ├── images/                     #   徽标、favicon、头像
+</span></span><span class="line"><span class="cl">│   └── js/vendor/mermaid.min.js    #   本地 Mermaid 库（3.41MB，仅图表页按需加载）
+</span></span><span class="line"><span class="cl">└── themes/PaperMod/                # 主题源码（只读参考，不要直接改这里！）
+</span></span></code></pre></div><p><strong>新旧目录对照</strong>：网上旧教程常写 <code>layouts/partials/</code>、<code>layouts/shortcodes/</code>、<code>layouts/_default/_markup/</code>。Hugo v0.173 仍兼容其中部分旧路径，但官方新版推荐统一写 <code>layouts/_partials/</code>、<code>layouts/_shortcodes/</code>、<code>layouts/_markup/</code>（与本主题 <code>themes/PaperMod/layouts/</code> 完全一致），<strong>同名文件保持同一层级</strong>即可稳定覆盖。</p>
+<h2 id="2-hugo-v0173-与旧版教程关键差异">2. Hugo v0.173 与旧版教程关键差异<a hidden class="anchor" aria-hidden="true" href="#2-hugo-v0173-与旧版教程关键差异">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">事项</th>
+					<th style="text-align: left">旧教程常见写法</th>
+					<th style="text-align: left">当前 Hugo v0.173 推荐写法</th>
+					<th style="text-align: left">说明</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left">分页大小</td>
+					<td style="text-align: left">顶层 <code>paginate = 10</code></td>
+					<td style="text-align: left"><code>[pagination]</code> 下 <code>pagerSize = 10</code></td>
+					<td style="text-align: left">顶层 <code>paginate</code> 已迁移</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">语言/区域编码</td>
+					<td style="text-align: left"><code>languageCode = &quot;zh-CN&quot;</code></td>
+					<td style="text-align: left"><code>locale = &quot;zh-Hans-CN&quot;</code></td>
+					<td style="text-align: left"><code>languageCode</code> 自 v0.158.0 废弃；<code>zh-CN</code> 建议写成带 script 的 <code>zh-Hans-CN</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left">图片质量</td>
+					<td style="text-align: left"><code>imaging</code> 下 <code>quality = 82</code></td>
+					<td style="text-align: left"><code>imaging.jpeg.quality</code> / <code>imaging.webp.quality</code></td>
+					<td style="text-align: left">顶层 <code>imaging.quality</code> 自 v0.163.0 弃用（本 Demo 实测会出 WARN）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">模板目录</td>
+					<td style="text-align: left"><code>layouts/partials/</code> 等</td>
+					<td style="text-align: left"><code>layouts/_partials/</code>、<code>layouts/_shortcodes/</code></td>
+					<td style="text-align: left">新下划线前缀规范</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">数学公式渲染</td>
+					<td style="text-align: left">引入外部 CDN MathJax / KaTeX JS</td>
+					<td style="text-align: left"><code>passthrough</code> + <code>render-passthrough.html</code> 调 <code>transform.ToMath</code></td>
+					<td style="text-align: left">构建期用内置 KaTeX 编译，无需浏览器跑 JS，也无外部 CDN</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">短代码执行时机</td>
+					<td style="text-align: left">旧文说 <code>{{&lt; &gt;}}</code> 先执行、<code>{{% %}}</code> 后执行</td>
+					<td style="text-align: left"><strong><code>{{&lt; &gt;}}</code> 为 post-render（后执行）；<code>{{% %}}</code> 为 pre-render（先执行）</strong></td>
+					<td style="text-align: left">Hugo 新版短代码语义调整，详见第 8 节！</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">读取 <code>data/</code> 数据</td>
+					<td style="text-align: left"><code>site.Data</code> / <code>.Site.Data</code></td>
+					<td style="text-align: left"><strong><code>hugo.Data</code></strong>（全局函数命名空间）</td>
+					<td style="text-align: left"><code>.Site.Data</code> 自 v0.156.0 弃用并被移除，本 Demo 实测报错</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">短代码参数判断</td>
+					<td style="text-align: left">对 <code>.Params</code> 用 <code>isset .Params &quot;open&quot;</code></td>
+					<td style="text-align: left">用短代码方法 <code>.Get &quot;open&quot;</code></td>
+					<td style="text-align: left">位置参数调用时 <code>.Params</code> 是切片，<code>isset</code> 传字符串键会报错</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p>上面「<code>imaging.quality</code> 弃用」和「短代码执行时机」都是我们在搭建本 Demo 时用 Hugo v0.173.2 实跑出来的真实结果，不是照抄旧资料。</p>
+</blockquote>
+<h2 id="3-toml-文件格式核心规则">3. TOML 文件格式核心规则<a hidden class="anchor" aria-hidden="true" href="#3-toml-文件格式核心规则">#</a></h2>
+<p><code>hugo.toml</code> 使用 TOML 语法。记住三条就不会踩坑：</p>
+<h3 id="31-表作用域陷阱最常见静默失效原因">3.1 表作用域陷阱（最常见静默失效原因）<a hidden class="anchor" aria-hidden="true" href="#31-表作用域陷阱最常见静默失效原因">#</a></h3>
+<p>在 TOML 中，一旦遇到 <code>[section]</code> 标题，<strong>后面写的键都属于这张表，直到下一个 <code>[section]</code> 出现为止</strong>。例如下面这段是<strong>错误示范</strong>：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">markup</span><span class="p">.</span><span class="nx">goldmark</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">defaultMarkdownHandler</span> <span class="p">=</span> <span class="s2">&#34;goldmark&#34;</span>   <span class="c"># 这个键属于 goldmark 表</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c"># 危险！因为前面已经有 [markup.goldmark]，这一行会被塞进 markup.goldmark 里，而不是根级！</span>
+</span></span><span class="line"><span class="cl"><span class="nx">summaryLength</span> <span class="p">=</span> <span class="mi">50</span>
+</span></span></code></pre></div><p>正确做法：像本站 <code>hugo.toml</code> 那样，把所有根级键（<code>baseURL</code>、<code>title</code>、<code>locale</code>、<code>summaryLength</code>、<code>copyright</code> 等）<strong>集中写在第一个 <code>[section]</code> 之前</strong>。如果你怀疑某个键没生效，运行 <code>hugo config --format json</code> 看它实际落到了哪一层。</p>
+<h3 id="32-普通表与数组表">3.2 普通表与数组表<a hidden class="anchor" aria-hidden="true" href="#32-普通表与数组表">#</a></h3>
+<ul>
+<li><code>[params]</code>、<code>[markup]</code>：一张普通表，下面写 <code>key = value</code>。</li>
+<li><code>[[menu.main]]</code>、<code>[[params.socialIcons]]</code>：<strong>数组表</strong>，每写一次 <code>[[...]]</code> 就向列表里追加一个元素。所以顶部菜单每一项都要写一次 <code>[[menu.main]]</code>。</li>
+<li>多行文本用三引号 <code>&quot;&quot;&quot;...&quot;&quot;&quot;</code>，适合写 <code>homeInfoParams.Content</code> 这种带换行的 Markdown。</li>
+</ul>
+<h3 id="33-注释与引号写反斜杠定界符时最容易多打斜杠">3.3 注释与引号（写反斜杠定界符时最容易多打斜杠）<a hidden class="anchor" aria-hidden="true" href="#33-注释与引号写反斜杠定界符时最容易多打斜杠">#</a></h3>
+<ul>
+<li><code>#</code> 后面到行尾是注释。</li>
+<li>双引号字符串 <code>&quot;...&quot;</code> 支持反斜杠转义（如 <code>\\</code> 表示一个反斜杠），因此写 LaTeX 定界符 <code>\(</code> 必须写成 <code>&quot;\\(&quot;</code>。</li>
+<li><strong>单引号字面量字符串 <code>'...'</code> 不做任何转义</strong>：里面写几个反斜杠就是几个！写 <code>'\('</code> 就是一个反斜杠，写 <code>'\\('</code> 反而会变成两个反斜杠。因此推荐像本站这样用单引号写公式定界符：</li>
+</ul>
+<p>下面这段直接对应本项目的真实 <code>hugo.toml</code>：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">markup</span><span class="p">.</span><span class="nx">goldmark</span><span class="p">.</span><span class="nx">extensions</span><span class="p">.</span><span class="nx">passthrough</span><span class="p">.</span><span class="nx">delimiters</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">inline</span> <span class="p">=</span> <span class="p">[[</span><span class="s1">&#39;\(&#39;</span><span class="p">,</span> <span class="s1">&#39;\)&#39;</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">block</span> <span class="p">=</span> <span class="p">[[</span><span class="s1">&#39;$$&#39;</span><span class="p">,</span> <span class="s1">&#39;$$&#39;</span><span class="p">],</span> <span class="p">[</span><span class="s1">&#39;\[&#39;</span><span class="p">,</span> <span class="s1">&#39;\]&#39;</span><span class="p">]]</span>
+</span></span></code></pre></div><h2 id="4-根级配置逐项解释">4. 根级配置逐项解释<a hidden class="anchor" aria-hidden="true" href="#4-根级配置逐项解释">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">键名</th>
+					<th style="text-align: left">本站值</th>
+					<th style="text-align: left">作用与修改建议</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><code>baseURL</code></td>
+					<td style="text-align: left"><code>&quot;https://example.org/&quot;</code></td>
+					<td style="text-align: left">正式部署时的域名，<strong>末尾保留 <code>/</code></strong>。本地运行 <code>hugo server</code> 时会自动用 <code>http://localhost:1313/</code> 覆盖它，所以平时开发不用改。若部署在子目录如 <code>https://example.com/blog/</code>，直接填完整子路径 URL。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>title</code></td>
+					<td style="text-align: left"><code>&quot;暖纸研所&quot;</code></td>
+					<td style="text-align: left">站点名称。改它同时影响 <code>&lt;title&gt;</code>、左上角文字（除非设了 <code>params.label.text</code>）、页脚与 RSS 标题。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>theme</code></td>
+					<td style="text-align: left"><code>&quot;PaperMod&quot;</code></td>
+					<td style="text-align: left">对应 <code>themes/PaperMod</code> 目录名（大小写不敏感但建议完全一致）。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>locale</code></td>
+					<td style="text-align: left"><code>&quot;zh-Hans-CN&quot;</code></td>
+					<td style="text-align: left">区域格式，决定日期格式如 <code>2026年12月21日</code>。官方说明 <code>zh-CN</code> 这类不带 script 的标签建议写成 <code>zh-Hans-CN</code>。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>defaultContentLanguage</code></td>
+					<td style="text-align: left"><code>&quot;zh&quot;</code></td>
+					<td style="text-align: left">默认内容语言键。PaperMod 的界面翻译文件名是 <code>i18n/zh.yaml</code>，因此语言键用 <code>zh</code> 能自动命中简体中文包（<code>i18n</code> 里的「目录」「分钟」「上一页」等文字就是它提供的）。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>copyright</code></td>
+					<td style="text-align: left">自定义字符串</td>
+					<td style="text-align: left">页脚版权文字，支持 Markdown 链接语法。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>enableRobotsTXT</code></td>
+					<td style="text-align: left"><code>true</code></td>
+					<td style="text-align: left">生成 <code>public/robots.txt</code>；PaperMod 自带 <code>layouts/robots.txt</code> 模板。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>summaryLength</code></td>
+					<td style="text-align: left"><code>50</code></td>
+					<td style="text-align: left">未指定摘要且未写 <code>&lt;!--more--&gt;</code> 时自动摘要的长度。对中文不如手写 <code>summary</code> 或 <code>&lt;!--more--&gt;</code> 精准。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>hasCJKLanguage</code></td>
+					<td style="text-align: left"><code>true</code></td>
+					<td style="text-align: left">告知 Hugo 页面含 CJK 字符，改善词数统计与摘要切分。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>pluralizelisttitles</code> / <code>capitalizelisttitles</code></td>
+					<td style="text-align: left"><code>false</code></td>
+					<td style="text-align: left">关闭英文复数 <code>s</code> 与列表标题首字母强制大写（适合中文标题）。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>titleCaseStyle</code></td>
+					<td style="text-align: left"><code>&quot;none&quot;</code></td>
+					<td style="text-align: left">不做英文标题大小写转换，避免 <code>Hugo API</code> 被改成奇怪的大小写。</td>
+			</tr>
+	</tbody>
+</table>
+<p>关于 <code>&lt;html lang&gt;</code>：PaperMod 的 <code>baseof.html</code> 写的是 <code>{{ site.Language }}</code>（语言键 <code>zh</code>），所以输出 <code>lang=&quot;zh&quot;</code>。<code>zh</code> 本身是合法的 BCP 47 简体中文语言标签；如果你希望它显示 <code>zh-Hans-CN</code>，可在项目 <code>layouts/baseof.html</code> 覆盖主题文件并把 <code>site.Language</code> 改成 <code>.Language.Locale</code>（参见 <a href="/posts/personalization-deep-dive/">个性化指南</a> 的覆盖原则）。</p>
+<h2 id="5-菜单分类法固定链接与输出格式">5. 菜单、分类法、固定链接与输出格式<a hidden class="anchor" aria-hidden="true" href="#5-菜单分类法固定链接与输出格式">#</a></h2>
+<h3 id="51-导航菜单-menu">5.1 导航菜单 <code>[menu]</code><a hidden class="anchor" aria-hidden="true" href="#51-导航菜单-menu">#</a></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[[</span><span class="nx">menu</span><span class="p">.</span><span class="nx">main</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">name</span> <span class="p">=</span> <span class="s2">&#34;文章&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">url</span> <span class="p">=</span> <span class="s2">&#34;/posts/&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">weight</span> <span class="p">=</span> <span class="mi">2</span>
+</span></span></code></pre></div><ul>
+<li><code>[[menu.main]]</code> 对应模板里的 <code>site.Menus.main</code>。</li>
+<li><code>weight</code> 数字越小越靠左；<strong>它对菜单立即生效</strong>（与文章列表默认按日期排序不同）。</li>
+<li>带 <code>://</code> 的外链（如 <code>https://...</code>）会被 PaperMod 自动加上「在新窗口打开的小箭头」图标；站内链接建议以 <code>/</code> 开头并以 <code>/</code> 结尾（PaperMod 模板会自动补尾斜杠并处理当前页高亮 <code>.active</code>）。</li>
+<li><strong>边界提醒</strong>：PaperMod 的 <code>header.html</code> 只循环渲染一层 <code>&lt;li&gt;</code>，不支持配置 <code>parent</code> 生成多级下拉菜单。需要二级菜单时需自行扩展 <code>header.html</code>。</li>
+</ul>
+<h3 id="52-taxonomies-分类法">5.2 Taxonomies 分类法<a hidden class="anchor" aria-hidden="true" href="#52-taxonomies-分类法">#</a></h3>
+<p><code>hugo.toml</code> 中 <code>category = &quot;categories&quot;</code>、<code>tag = &quot;tags&quot;</code>、<code>series = &quot;series&quot;</code>：</p>
+<ul>
+<li><strong>等号左边</strong>是逻辑标识（在 Front Matter 写 <code>categories:</code>、<code>tags:</code>、<code>series:</code>，或在模板写 <code>.GetTerms &quot;tags&quot;</code>）。</li>
+<li><strong>等号右边</strong>是 URL 路径（<code>/tags/</code>、<code>/categories/</code>、<code>/series/</code>）。把 <code>series</code> 右边改成 <code>&quot;topics&quot;</code>，系列 URL 就会变成 <code>/topics/</code>，但 Front Matter 键仍叫 <code>series</code>。</li>
+<li>不想用 <code>series</code>：删掉 <code>[taxonomies]</code> 里的 <code>series = &quot;series&quot;</code> 行、删掉菜单里 <code>/series/</code> 那一项，并把 <code>params.personal.enableSeriesBox</code> 设为 <code>false</code> 即可。</li>
+</ul>
+<h3 id="53-固定链接与-url-控制">5.3 固定链接与 URL 控制<a hidden class="anchor" aria-hidden="true" href="#53-固定链接与-url-控制">#</a></h3>
+<p>本项目配置了：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">permalinks</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[</span><span class="nx">permalinks</span><span class="p">.</span><span class="nx">page</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">posts</span> <span class="p">=</span> <span class="s2">&#34;/posts/:slug/&#34;</span>
+</span></span></code></pre></div><p>实测规律：<strong><code>:slug</code> 默认取的是页面 <code>Slug</code>，未显式指定 <code>slug</code> 时 Hugo 会把标题转成小写连字符 slug</strong>（例如标题 <code>My Hugo Note</code> 即使文件名是 <code>abc.md</code>，URL 也会变成 <code>/posts/my-hugo-note/</code>）。</p>
+<p>因此对 URL 有固定要求时，建议在 Front Matter 显式控制：</p>
+<ul>
+<li><code>slug: &quot;feature-tests&quot;</code>：只改最后一段路径（推荐，干净可控）。本项目所有文章都显式写了 <code>slug</code>。</li>
+<li><code>url: &quot;/special/path/&quot;</code>：<strong>直接指定完整相对 URL</strong>，优先级高于 <code>permalinks</code> 规则（<code>content/search.md</code> 与 <code>content/archives.md</code> 就靠它固定为 <code>/search/</code> 和 <code>/archives/</code>）。</li>
+<li><code>aliases: [&quot;/old-url.html&quot;]</code>：为旧地址生成静态跳转页（含 <code>&lt;link rel=&quot;canonical&quot;&gt;</code> 和 meta 刷新），适合做改版后的旧链接兼容。本站 <a href="/posts/feature-tests/">功能测试文章</a> 就生成了 <code>/feature-check.html</code>。</li>
+<li><strong>Page Bundle（目录 + <code>index.md</code>）注意</strong>：因为文件内容基名是 <code>index</code>，建议显式写 <code>slug</code>，否则可能得到 <code>/posts/index/</code> 之类的路径。</li>
+</ul>
+<h3 id="54-输出格式-outputs-与站内搜索">5.4 输出格式 <code>[outputs]</code> 与站内搜索<a hidden class="anchor" aria-hidden="true" href="#54-输出格式-outputs-与站内搜索">#</a></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">outputs</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">home</span> <span class="p">=</span> <span class="p">[</span><span class="s2">&#34;html&#34;</span><span class="p">,</span> <span class="s2">&#34;rss&#34;</span><span class="p">,</span> <span class="s2">&#34;json&#34;</span><span class="p">]</span>
+</span></span></code></pre></div><p>PaperMod 的搜索页（<code>layout: &quot;search&quot;</code>）加载前端脚本 <code>fastsearch.js</code>，通过 fetch 请求首页的 JSON 输出 <code>/index.json</code> 来建立搜索索引。默认 <code>[outputs] home</code> 只有 <code>[&quot;html&quot;, &quot;rss&quot;]</code>，<strong>漏加 <code>&quot;json&quot;</code> 会导致 <code>/index.json</code> 404、搜索框一直不可用</strong>。这是配置 PaperMod 搜索时最常见的一步遗漏。</p>
+<p>PaperMod 自带的 <code>layouts/index.json</code> 模板只索引 <code>site.RegularPages</code>（普通文章页），并<strong>自动跳过</strong>：草稿、<code>searchHidden: true</code> 的页面、<code>layout</code> 为 <code>archives</code> 或 <code>search</code> 的页面。</p>
+<h3 id="55-相关文章-related">5.5 相关文章 <code>[related]</code><a hidden class="anchor" aria-hidden="true" href="#55-相关文章-related">#</a></h3>
+<p><strong>v0.173.0 新规则（重点，网上旧教程几乎都没更新）</strong>：索引 Front Matter 参数（包括 <code>tags</code>、<code>categories</code>、<code>series</code> 等分类字段）时，<code>name</code> 必须写成 <strong><code>params.tags</code> 这种带 <code>params.</code> 前缀</strong>的形式！直接写 <code>tags</code> 会索引不到内容导致相关文章为空（本 Demo 实测踩坑后修复）。</p>
+<ul>
+<li><code>weight</code>：相对权重（例如 <code>tags</code> 写 3、<code>categories</code> 写 2，表示共享一个标签的重要性约是共享一个分类的 1.5 倍），不用写 0–100 的绝对大数。</li>
+<li><code>threshold</code>：取值范围 <code>0</code> 到 <code>100</code> 的最低相关性分数，越小匹配越宽松（本站设 <code>50</code>）。</li>
+<li><code>includeNewer</code>：默认是 <code>false</code>（旧文章不会推荐比它晚发布的文章）；本站设为 <code>true</code> 让新文旧文能互相推荐。</li>
+<li><code>toLower = true</code>：英文标签不区分大小写。</li>
+</ul>
+<p>本站在 <code>layouts/_partials/extend_post_content.html</code> 里用 <strong><code>site.RegularPages.Related .</code></strong>（页集合方法，注意不是 <code>.Related</code> 单页字段）获取最多 3 篇相关文章。另外注意一旦你在 <code>hugo.toml</code> 里写了 <code>[related]</code> 表，Hugo 就不再套用默认索引列表，所以 <code>indices</code> 里需要的项必须写全。如果某篇太冷门匹配不到相关文章，它会自动不显示该区块，不会留下空白标题。</p>
+<h2 id="6-papermod-主题参数-params-详解">6. PaperMod 主题参数 <code>[params]</code> 详解<a hidden class="anchor" aria-hidden="true" href="#6-papermod-主题参数-params-详解">#</a></h2>
+<h3 id="61-开关与文章元信息">6.1 开关与文章元信息<a hidden class="anchor" aria-hidden="true" href="#61-开关与文章元信息">#</a></h3>
+<p>以下 <code>Show*</code> 参数写在 <code>hugo.toml</code> 的 <code>[params]</code> 里对所有文章生效，写在单篇文章 Front Matter 里<strong>只覆盖当前文章</strong>（注意 Front Matter 里不要放进嵌套的 <code>params:</code> 表——PaperMod 这些参数是直接读顶层 <code>.Param &quot;ShowToc&quot;</code> 的）：</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">参数名</th>
+					<th style="text-align: center">本站全局值</th>
+					<th style="text-align: left">作用</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><code>ShowReadingTime</code></td>
+					<td style="text-align: center"><code>true</code></td>
+					<td style="text-align: left">顶部 meta 显示预计阅读时间</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>ShowWordCount</code></td>
+					<td style="text-align: center"><code>false</code></td>
+					<td style="text-align: left">顶部 meta 显示词数（中文场景建议保持关闭，用我们的自定义汉字统计）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>ShowPostNavLinks</code></td>
+					<td style="text-align: center"><code>true</code></td>
+					<td style="text-align: left">文末显示前一篇 / 后一篇链接（按钮文案沿用主题自带的「上一页 / 下一页」词条）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>ShowBreadCrumbs</code></td>
+					<td style="text-align: center"><code>true</code></td>
+					<td style="text-align: left">文章页顶部显示「主页 › 栏目 › …」面包屑</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>ShowToc</code></td>
+					<td style="text-align: center"><code>false</code></td>
+					<td style="text-align: left">是否显示文章目录（本文设 <code>ShowToc: true</code> 单独开启）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>TocOpen</code></td>
+					<td style="text-align: center"><code>false</code></td>
+					<td style="text-align: left">TOC 默认展开还是折叠（本文设 <code>TocOpen: true</code> 单独覆盖）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>ShowCodeCopyButtons</code></td>
+					<td style="text-align: center"><code>true</code></td>
+					<td style="text-align: left">代码块复制按钮（桌面悬停显示；我们额外魔改了触屏常显）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>ShowShareButtons</code></td>
+					<td style="text-align: center"><code>false</code></td>
+					<td style="text-align: left">分享按钮（链接到外部社交网站，注意隐私与需求再开启）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>ShowRssButtonInSectionTermList</code></td>
+					<td style="text-align: center"><code>true</code></td>
+					<td style="text-align: left">栏目/标签页标题旁显示 RSS 图标</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>ShowPageNums</code></td>
+					<td style="text-align: center"><code>true</code></td>
+					<td style="text-align: left">分页链接显示「上一页 / 2」页码</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>ShowAllPagesInArchive</code></td>
+					<td style="text-align: center"><code>true</code></td>
+					<td style="text-align: left">归档页聚合全站文章</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>disableSpecial1stPost</code></td>
+					<td style="text-align: center"><code>true</code></td>
+					<td style="text-align: left">关闭首页第一篇文章的特殊放大样式</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="62-首页模式文章流-vs-profile-名片">6.2 首页模式：文章流 vs Profile 名片<a hidden class="anchor" aria-hidden="true" href="#62-首页模式文章流-vs-profile-名片">#</a></h3>
+<p>PaperMod 提供两种首页模式（<code>themes/PaperMod/layouts/list.html</code> 控制）：</p>
+<ol>
+<li><strong>当前默认：文章流 + 欢迎信息卡</strong>
+<ul>
+<li>条件：<code>profileMode.enabled = false</code></li>
+<li>顶部欢迎卡内容来自 <code>[params.homeInfoParams]</code>（<code>Title</code> 和 <code>Content</code>），保存后卡片下方接文章列表与分页。</li>
+<li>如果 <code>content/_index.md</code> 里也写了正文，它也会显示在欢迎卡上方，所以本站 <code>content/_index.md</code> 只保留 front matter。</li>
+</ul>
+</li>
+<li><strong>可选：Profile 个人名片首页</strong>
+<ul>
+<li>把 <code>hugo.toml</code> 中 <code>[params.profileMode]</code> 的 <code>enabled</code> 改为 <code>true</code> 即可（本站已预填了 <code>title</code>、<code>subtitle</code>、<code>imageUrl = &quot;images/avatar.svg&quot;</code> 和两组按钮）。</li>
+<li><code>imageUrl</code> 若非 <code>http</code> 外链，主题会先去 <code>assets/</code> 用 <code>resources.Get</code> 找，找不到再按 <code>static/</code> 的 <code>absURL</code> 找。本站头像放在 <code>static/images/avatar.svg</code>，所以写 <code>&quot;images/avatar.svg&quot;</code> 能命中。</li>
+<li><code>buttons</code> 是数组表 <code>[[params.profileMode.buttons]]</code>：站内按钮写 <code>&quot;/posts/&quot;</code>，外链按钮写完整 <code>https://...</code>（模板识别到 <code>://</code> 会自动加外链图标）。</li>
+</ul>
+</li>
+</ol>
+<h3 id="63-封面图-cover-参数与源码级细节">6.3 封面图 <code>cover</code> 参数与源码级细节<a hidden class="anchor" aria-hidden="true" href="#63-封面图-cover-参数与源码级细节">#</a></h3>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">cover</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;cover-feature.png&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">alt</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;封面替代文字&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">caption</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;封面说明文字（支持 Markdown）&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">hiddenInList</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">      </span><span class="c"># true 则在列表页卡片隐藏封面</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">hiddenInSingle</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">    </span><span class="c"># true 则在文章详情页隐藏封面（hidden 同时控制两者）</span><span class="w">
+</span></span></span></code></pre></div><p>直接阅读 <code>themes/PaperMod/layouts/_partials/cover.html</code> 源码可确认三个实用事实：</p>
+<ul>
+<li><strong>找图顺序</strong>：先查当前页 Page Bundle（<code>.Resources.ByType &quot;image&quot;</code>），再查全局 <code>assets/</code>（<code>resources.ByType &quot;image&quot;</code>），最后回退把 <code>cover.image</code> 当 <code>absURL</code> 字符串原样输出（适用于 <code>static/</code> 或外部 URL）。</li>
+<li><strong>无需 <code>relative</code> 参数</strong>：主题源码注释明确写了 <em>We are not using the .Param.cover.relative to decide the location of image</em>，所以网上旧教程让你加的 <code>relative: true</code> 在新版里其实不影响查找逻辑。</li>
+<li><strong>本项目已覆盖 <code>cover.html</code> 修复两个本地预览小毛病</strong>（见 <code>layouts/_partials/cover.html</code>）：
+<ol>
+<li>主题原版把图片 <code>src</code> 和 <code>srcset</code> 写成 <code>.Permalink</code>（绝对 URL），当 <code>baseURL</code> 还是 <code>https://example.org/</code> 时，本地预览文章封面会去请求 <code>example.org</code> 导致图片破图；我们改成了 <code>.RelPermalink</code>（相对根路径 <code>/...</code>），本地与正式部署都能正常显示。</li>
+<li>原版匹配模式 <code>*文件名*</code> 中的单个 <code>*</code> 不跨 <code>/</code> 目录分隔符，导致把封面放在 <code>assets/</code> 的子文件夹时写纯文件名匹配不到。我们把匹配改成了 <code>**文件名</code> 支持跨目录，因此直接放在 <code>assets/</code> 根目录或子目录都能命中。</li>
+</ol>
+</li>
+<li><strong><code>srcset</code> 只在「生产模式且栅格图」生成</strong>：源码判断条件是 <code>in $processableFormats ... and (eq $prod true)</code>，其中 <code>$prod</code> 是 <code>hugo.IsProduction</code> 或 <code>params.env == &quot;production&quot;</code>。因此在 <code>hugo server</code>（默认 development）下看源码发现没有 <code>srcset</code> 是<strong>性能优化而非错误</strong>，运行 <code>hugo --minify</code> 输出 <code>public/</code> 后再查看即可看到多尺寸 <code>srcset</code>。SVG 格式不可光栅缩放，会直接原图输出 <code>&lt;img&gt;</code>。</li>
+</ul>
+<h3 id="64-搜索参数-paramssearch-与社交图标">6.4 搜索参数 <code>[params.search]</code> 与社交图标<a hidden class="anchor" aria-hidden="true" href="#64-搜索参数-paramssearch-与社交图标">#</a></h3>
+<ul>
+<li><code>fields</code>：索引字段列表，如 <code>[&quot;title&quot;, &quot;tags&quot;, &quot;summary&quot;, &quot;description&quot;, &quot;content&quot;]</code>。<code>title</code>、<code>tags</code>、<code>summary</code> 在脚本中权重更高，<code>content</code> 匹配正文中部/后部权重为 1。</li>
+<li><code>limit</code>：最大结果数（本站 20）；<code>contentLength</code>：每篇索引的最大字符数（本站 20000）。</li>
+<li><code>fuzzy</code> / <code>casesensitive</code>：模糊纠错与大小写开关。<strong>中文主要靠子串匹配</strong>（输入连续汉字即可命中），英文单词拼写容错主要靠 <code>fuzzy</code>。</li>
+<li>社交图标 <code>[[params.socialIcons]]</code>：<code>name</code> 对应 <code>themes/PaperMod/layouts/_partials/svg.html</code> 中的分支名（如 <code>github</code>、<code>rss</code>、<code>email</code>、<code>x</code>、<code>bilibili</code> 是否存在可先在该文件搜索确认），<code>url</code> 填链接。注意主题默认给所有社交链接加了 <code>target=&quot;_blank&quot;</code>，连 <code>mailto:</code> 也是——如需改行为请覆盖 <code>social_icons.html</code>（教程见个性化指南）。</li>
+</ul>
+<h2 id="7-markdown代码高亮toc-与数学配置">7. Markdown、代码高亮、TOC 与数学配置<a hidden class="anchor" aria-hidden="true" href="#7-markdown代码高亮toc-与数学配置">#</a></h2>
+<h3 id="71-markup-核心配置">7.1 <code>[markup]</code> 核心配置<a hidden class="anchor" aria-hidden="true" href="#71-markup-核心配置">#</a></h3>
+<ul>
+<li><strong><code>markup.goldmark.renderer.unsafe</code></strong>：控制是否放行正文里的原生 HTML。
+<ul>
+<li><code>false</code>（Hugo 默认）：原生 HTML 被忽略并提示 <code>Raw HTML omitted</code>，最安全。</li>
+<li><code>true</code>（本站当前值）：放行 <code>&lt;sub&gt;</code>、<code>&lt;kbd&gt;</code>、<code>&lt;img&gt;</code> 等原生标签。个人可信笔记推荐；开放投稿站点建议改回 <code>false</code>，改用 Shortcode 扩展。</li>
+</ul>
+</li>
+<li><strong><code>markup.goldmark.parser.attribute</code></strong>：本站开了 <code>title = true</code> 和 <code>block = true</code>，所以支持标题后写 <code>{#custom-id .class}</code>。</li>
+<li><strong><code>markup.highlight</code></strong>：<code>noClasses = false</code> 配合 PaperMod 的 CSS 类配色（此时 <code>style</code> 参数不再决定颜色）；单块加行号写 <code>```python {linenos=true}</code>。</li>
+<li><strong><code>markup.tableOfContents</code></strong>：<code>startLevel = 2</code>、<code>endLevel = 4</code> 表示 h2–h4 进目录；<code>ordered = false</code> 表示目录不带数字序号。PaperMod 内置 <code>anchored_headings.html</code> 会自动给正文 h2/h3 标题加上悬停可见的 <code>#</code> 锚点链接（想关掉可在 Front Matter 设 <code>disableAnchoredHeadings: true</code>）。</li>
+</ul>
+<h3 id="72-为什么公式用--和-而默认不用-">7.2 为什么公式用 <code>\(...\)</code> 和 <code>$$...$$</code>，而默认不用 <code>$...$</code><a hidden class="anchor" aria-hidden="true" href="#72-为什么公式用--和-而默认不用-">#</a></h3>
+<p>本站 <code>passthrough</code> 配置为：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">markup</span><span class="p">.</span><span class="nx">goldmark</span><span class="p">.</span><span class="nx">extensions</span><span class="p">.</span><span class="nx">passthrough</span><span class="p">.</span><span class="nx">delimiters</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">inline</span> <span class="p">=</span> <span class="p">[[</span><span class="s1">&#39;\(&#39;</span><span class="p">,</span> <span class="s1">&#39;\)&#39;</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">block</span> <span class="p">=</span> <span class="p">[[</span><span class="s1">&#39;$$&#39;</span><span class="p">,</span> <span class="s1">&#39;$$&#39;</span><span class="p">],</span> <span class="p">[</span><span class="s1">&#39;\[&#39;</span><span class="p">,</span> <span class="s1">&#39;\]&#39;</span><span class="p">]]</span>
+</span></span></code></pre></div><p>如果你不写公式，只写一句日常技术说明：「每月服务器费 $5，第二个实例 $20，环境变量在 $HOME/.config 里」，一旦开启 <code>['$', '$']</code> 定界符，<code>5，第二个实例 </code> 与 <code>20...</code> 之间的文本会被当成 LaTeX 数学公式编译！即使写 <code>\$</code> 转义在部分 Markdown 位置也容易混淆。因此技术博客默认推荐 <code>\(...\)</code> 写行内公式，零歧义。</p>
+<p>如果你确定自己几乎不写美元金额，想开启 <code>$...$</code>，只需在上面 <code>inline</code> 里追加一项 <code>['$', '$']</code>：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl">  <span class="nx">inline</span> <span class="p">=</span> <span class="p">[[</span><span class="s1">&#39;\(&#39;</span><span class="p">,</span> <span class="s1">&#39;\)&#39;</span><span class="p">],</span> <span class="p">[</span><span class="s1">&#39;$&#39;</span><span class="p">,</span> <span class="s1">&#39;$&#39;</span><span class="p">]]</span>
+</span></span></code></pre></div><p>因为 <code>render-passthrough.html</code> 使用的是 passthrough 钩子，改定界符后<strong>不需要改模板</strong>就能生效（这点比纯客户端 KaTeX auto-render 方案省心）。</p>
+<h2 id="8-shortcode-两种定界符与展示短代码源码写法v0173-必看">8. Shortcode 两种定界符与「展示短代码源码」写法（v0.173 必看）<a hidden class="anchor" aria-hidden="true" href="#8-shortcode-两种定界符与展示短代码源码写法v0173-必看">#</a></h2>
+<p>本节非常重要，因为旧版博客文章对 <code>{{&lt; &gt;}}</code> 和 <code>{{% %}}</code> 的解释在新版已经变了，而且短代码在代码块里也会被 Hugo 解析！</p>
+<h3 id="81-两种定界符的真实行为v01732-实测">8.1 两种定界符的真实行为（v0.173.2 实测）<a hidden class="anchor" aria-hidden="true" href="#81-两种定界符的真实行为v01732-实测">#</a></h3>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">写法</th>
+					<th style="text-align: left">官方新名称</th>
+					<th style="text-align: left">执行时机</th>
+					<th style="text-align: left"><code>.Inner</code> 是否被 Markdown 渲染</th>
+					<th style="text-align: left">输出 HTML 是否受 <code>unsafe=false</code> 限制</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><code>{{&lt; callout &gt;}}...{{&lt; /callout &gt;}}</code></td>
+					<td style="text-align: left">Post-render（后渲染）</td>
+					<td style="text-align: left">先生成占位符渲染整页 Markdown，最后再执行短代码替换占位符</td>
+					<td style="text-align: left">需模板里自行调用 <code>RenderString</code> 或 <code>markdownify</code>（我们的自定义短代码都已加好）</td>
+					<td style="text-align: left"><strong>不受限制</strong>，短代码 HTML 正常显示 ✅</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>{{% callout %}}...{{% /callout %}}</code></td>
+					<td style="text-align: left">Pre-render（先渲染）</td>
+					<td style="text-align: left">先执行短代码把输出拼回 Markdown，再交给 Goldmark 渲染</td>
+					<td style="text-align: left">会被 Goldmark 一并渲染</td>
+					<td style="text-align: left">若 <code>unsafe=false</code> 且短代码直接输出 HTML 到 Markdown 流中，可能被 Goldmark 当作原生 HTML 省略！</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>结论</strong>：对于返回 HTML 的自定义组件（提示框、徽章、折叠块），请始终使用 <code>{{&lt; ... &gt;}}</code> 定界符调用（闭合标签对应 <code>{{&lt; /名字 &gt;}}</code>），这也是 Hugo 官方文档对返回 HTML 的短代码的建议用法。</p>
+<h3 id="82-怎么在文章里只展示代码不执行短代码">8.2 怎么在文章里「只展示代码、不执行短代码」<a hidden class="anchor" aria-hidden="true" href="#82-怎么在文章里只展示代码不执行短代码">#</a></h3>
+<p>在反引号或代码围栏里直接写 <code>{{&lt; ... &gt;}}</code> 这种不带转义的短代码 <strong>会被 Hugo 当成真短代码执行</strong>（<code>&lt;div&gt;</code> 会被塞进 <code>&lt;code&gt;</code> 标签里）！</p>
+<p>解决办法是使用 Hugo 的<strong>短代码注释转义语法</strong>：在起始定界符的小于号 <code>&lt;</code> 后面紧接写 <code>/*</code>，在结束定界符的尖括号 <code>&gt;</code> 前面紧接写 <code>*/</code>。Hugo 看到这种结构就不会执行短代码，而是把中间的内容当纯文本交给 Markdown 渲染（百分号起始的定界符同理处理）。</p>
+<p>下面两个代码框并排对照：第一个展示你在 <code>.md</code> 源文件里<strong>真正要写的转义源码</strong>，第二个展示它<strong>在网页上呈现出的干净短代码文本</strong>（可安全复制使用）：</p>
+<p><code>.md</code> 源文件里这样写（注意里面有 <code>/*</code> 和 <code>*/</code>）：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl">{{&lt;/* callout type=&#34;tip&#34; title=&#34;这是一条示例标题&#34; */&gt;}}
+</span></span><span class="line"><span class="cl">这里写正文，支持 <span class="gs">**Markdown**</span>。
+</span></span><span class="line"><span class="cl">{{&lt;/* /callout */&gt;}}
+</span></span></code></pre></div><p>网页代码块里最终显示成这样（干净的短代码语法）：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">{{&lt; callout type=&#34;tip&#34; title=&#34;这是一条示例标题&#34; &gt;}}
+</span></span><span class="line"><span class="cl">这里写正文，支持 **Markdown**。
+</span></span><span class="line"><span class="cl">{{&lt; /callout &gt;}}
+</span></span></code></pre></div><p>行内代码同理：比如现在显示的 <code>{{&lt; badge &quot;推荐&quot; &quot;green&quot; &gt;}}</code> 这行代码，在源文件里就是用转义语法包起来的（你可以查看本页 <code>.md</code> 源文件对应位置核对）。养成这个习惯后，写任何 Hugo 教程都不会被「代码块里的短代码乱跑」困扰。</p>
+<h2 id="9-文章-front-matter-完整参考">9. 文章 Front Matter 完整参考<a hidden class="anchor" aria-hidden="true" href="#9-文章-front-matter-完整参考">#</a></h2>
+<p>本站文章默认用 <strong>YAML 格式（<code>---</code> 包围）</strong>，也支持 <strong>TOML（<code>+++</code> 包围）</strong> 和 JSON（<code>{}</code>）。一个文件只用一种格式，不同文件之间可以随意混用（参见 <a href="/posts/toml-front-matter-demo/">TOML 前置参数演示文</a>）。</p>
+<h3 id="91-通用与元信息字段">9.1 通用与元信息字段<a hidden class="anchor" aria-hidden="true" href="#91-通用与元信息字段">#</a></h3>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">字段</th>
+					<th style="text-align: left">类型/示例</th>
+					<th style="text-align: left">作用与注意事项</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><code>title</code></td>
+					<td style="text-align: left"><code>&quot;配置方法详解&quot;</code></td>
+					<td style="text-align: left">页面主标题（h1）。未写 <code>slug</code> 时会影响默认 URL。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>date</code></td>
+					<td style="text-align: left"><code>2026-12-21T10:00:00+08:00</code></td>
+					<td style="text-align: left">发布时间。带时区最稳妥；文章列表默认按 <code>date</code> <strong>倒序</strong>排列。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>lastmod</code></td>
+					<td style="text-align: left">日期时间</td>
+					<td style="text-align: left">最后修改时间。本站 <code>[frontmatter] lastmod</code> 配置为 <code>&quot;:fileModTime&quot;</code> 优先（文件保存时间）。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>publishDate</code></td>
+					<td style="text-align: left">未来时间</td>
+					<td style="text-align: left">到达该时间才发布；未到时间时需加 <code>-F</code>（<code>--buildFuture</code>）才可见。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>expiryDate</code></td>
+					<td style="text-align: left">日期时间</td>
+					<td style="text-align: left">过期时间，到期后默认构建不再输出；<code>-E</code> 可强制构建。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>draft</code></td>
+					<td style="text-align: left"><code>true</code> / <code>false</code></td>
+					<td style="text-align: left"><code>true</code> 为草稿，仅在 <code>-D</code> 模式下输出。注意 <code>archetypes</code> 默认写的是 <code>draft: true</code>。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>description</code></td>
+					<td style="text-align: left">字符串</td>
+					<td style="text-align: left">显示在<strong>文章详情页标题下方</strong>的副标题，以及 <code>&lt;meta name=&quot;description&quot;&gt;</code>。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>summary</code></td>
+					<td style="text-align: left">字符串</td>
+					<td style="text-align: left">显式指定<strong>列表卡片摘要</strong>（优先级最高）。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>&lt;!--more--&gt;</code></td>
+					<td style="text-align: left">正文中的注释标记</td>
+					<td style="text-align: left">插在它前面的内容作为 <code>.Summary</code>（优先级次于显式 <code>summary</code>）。放在第一段纯文字后即可避免摘要截断公式或代码块。</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>hideSummary</code></td>
+					<td style="text-align: left"><code>true</code> / <code>false</code></td>
+					<td style="text-align: left">设为 <code>true</code> 时列表卡片不显示摘要段（<code>list.html</code> 检查它，而不是 <code>description</code>）。</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p><strong>易混点</strong>：PaperMod 列表卡片显示的是 <strong><code>.Summary</code></strong>（<code>summary</code> 字段 &gt; <code>&lt;!--more--&gt;</code> 前内容 &gt; 自动摘要），而详情页标题下方那行灰字显示的是 <strong><code>.Description</code></strong>！所以改 <code>description</code> 不会改变列表卡片摘要，这是很多人第一次用 PaperMod 会困惑的地方。</p>
+</blockquote>
+<h3 id="92-外观分类与行为覆盖字段">9.2 外观、分类与行为覆盖字段<a hidden class="anchor" aria-hidden="true" href="#92-外观分类与行为覆盖字段">#</a></h3>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">字段</th>
+					<th style="text-align: left">示例</th>
+					<th style="text-align: left">作用</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><code>tags</code></td>
+					<td style="text-align: left"><code>[&quot;Hugo&quot;, &quot;配置&quot;]</code></td>
+					<td style="text-align: left">标签列表，链接到 <code>/tags/...</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>categories</code></td>
+					<td style="text-align: left"><code>[&quot;配置方法&quot;]</code></td>
+					<td style="text-align: left">分类列表，链接到 <code>/categories/...</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>series</code></td>
+					<td style="text-align: left"><code>[&quot;Hugo 实战实验室&quot;]</code></td>
+					<td style="text-align: left">自定义系列分类，配合我们的系列盒自动生成分章阅读目录</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>ShowToc</code> / <code>TocOpen</code></td>
+					<td style="text-align: left"><code>true</code> / <code>false</code></td>
+					<td style="text-align: left">覆盖全局 TOC 开关与展开状态（直接写在 YAML 顶层！）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>hideMeta</code></td>
+					<td style="text-align: left"><code>true</code> / <code>false</code></td>
+					<td style="text-align: left">隐藏详情页标题下方的 meta 行（日期、时长、作者）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>ShowBreadCrumbs</code></td>
+					<td style="text-align: left"><code>true</code> / <code>false</code></td>
+					<td style="text-align: left">单篇是否显示面包屑</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>ShowReadingTime</code> / <code>ShowPostNavLinks</code></td>
+					<td style="text-align: left">布尔值</td>
+					<td style="text-align: left">单篇覆盖阅读时间 / 上下篇导航</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>disableShare</code></td>
+					<td style="text-align: left"><code>true</code></td>
+					<td style="text-align: left">即使全局开了分享按钮，本篇也不显示</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>disableAnchoredHeadings</code></td>
+					<td style="text-align: left"><code>true</code></td>
+					<td style="text-align: left">去掉标题旁的 <code>#</code> 悬停锚点链接</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>searchHidden</code></td>
+					<td style="text-align: left"><code>true</code></td>
+					<td style="text-align: left">不让本篇出现在搜索索引里（页面本身仍可访问）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>robotsNoIndex</code></td>
+					<td style="text-align: left"><code>true</code></td>
+					<td style="text-align: left">让页面输出 <code>&lt;meta name=&quot;robots&quot; content=&quot;noindex, nofollow&quot;&gt;</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>cover</code></td>
+					<td style="text-align: left">字典块</td>
+					<td style="text-align: left">子键见 6.3 节</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>math</code></td>
+					<td style="text-align: left"><code>true</code> / <code>false</code></td>
+					<td style="text-align: left">自定义辅助参数：设 <code>true</code> 时无论钩子检测结果如何，<code>extend_head</code> 都会加载 KaTeX CSS</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>url</code> / <code>slug</code> / <code>aliases</code></td>
+					<td style="text-align: left">字符串 / 列表</td>
+					<td style="text-align: left">URL 控制（见 5.3 节）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>layout</code></td>
+					<td style="text-align: left"><code>&quot;archives&quot;</code> 或 <code>&quot;search&quot;</code></td>
+					<td style="text-align: left">指定特殊布局。归档页和搜索页<strong>必须</strong>分别靠这两个 layout 激活对应模板</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="93-单文件-front-matter-参数嵌套提醒">9.3 单文件 Front Matter 参数嵌套提醒<a hidden class="anchor" aria-hidden="true" href="#93-单文件-front-matter-参数嵌套提醒">#</a></h3>
+<p>注意区分「Hugo 内置识别的键」与「主题自定义 <code>params</code> 字典键」：本站用到的 PaperMod 开关（<code>ShowToc</code>、<code>ShowReadingTime</code>、<code>cover</code>、<code>hideMeta</code> 等）模板都是直接读 <code>.Param &quot;ShowToc&quot;</code> / <code>.Params.cover</code>（即页面顶层或 Hugo 参数映射），所以在 Front Matter 顶层平铺写 <code>ShowToc: true</code> 即可，不要多包一层 <code>params:</code>。</p>
+<h2 id="10-archetypes新文章模板与-hugo-new-实测">10. Archetypes（新文章模板）与 <code>hugo new</code> 实测<a hidden class="anchor" aria-hidden="true" href="#10-archetypes新文章模板与-hugo-new-实测">#</a></h2>
+<p>Hugo 按以下优先级挑选新建文章的骨架模板（已在 v0.173.2 实测）：</p>
+<ol>
+<li>命令行显式指定的 <code>--kind</code>（或 <code>-k</code>）：如 <code>hugo new content posts/a.md --kind notes</code> 用 <code>archetypes/notes.md</code>。</li>
+<li>与目标子目录同名的模板：<code>hugo new content posts/b.md</code> 自动命中 <strong><code>archetypes/posts.md</code></strong>（优先级高于 <code>default.md</code>）。</li>
+<li><code>archetypes/default.md</code> 兜底。</li>
+</ol>
+<p>创建命令（在终端运行，路径相对于 <code>content/</code>）：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 新建普通专栏文章（自动套用 archetypes/posts.md，默认 draft: true）</span>
+</span></span><span class="line"><span class="cl">hugo new content posts/my-first-note.md
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 新建轻量随手记（套用 archetypes/notes.md）</span>
+</span></span><span class="line"><span class="cl">hugo new content posts/quick-tip.md --kind notes
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 预览草稿：-D 参数不可少！新建出来的 draft: true 不加 -D 是看不到的</span>
+</span></span><span class="line"><span class="cl">hugo server -D
+</span></span></code></pre></div><p>创建后编辑 <code>title</code>、正文，把 <code>draft: true</code> 改为 <code>draft: false</code>（或删掉该行），正式 <code>hugo</code> 构建就会包含它。</p>
+<h2 id="11-常用-cli-命令速查">11. 常用 CLI 命令速查<a hidden class="anchor" aria-hidden="true" href="#11-常用-cli-命令速查">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">命令</th>
+					<th style="text-align: left">用途</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><code>hugo server</code></td>
+					<td style="text-align: left">启动开发服务器（默认 <code>http://localhost:1313</code>），保存文件自动热重载</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>hugo server -D --navigateToChanged</code></td>
+					<td style="text-align: left">包含草稿预览，且新建/切换页面时浏览器自动跳转到对应文章</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>hugo server -D -F</code></td>
+					<td style="text-align: left">同时预览草稿（D）和未来 <code>publishDate</code> 文章（F）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>hugo --gc --minify</code></td>
+					<td style="text-align: left">正式生产构建：清理未使用缓存（<code>--gc</code>），压缩 HTML/CSS/JS（<code>--minify</code>），输出到 <code>public/</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>hugo -d &lt;目录&gt;</code></td>
+					<td style="text-align: left">指定输出目录（测试时不想覆盖 <code>public/</code> 时很方便）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>hugo config</code> / <code>hugo config --format json</code></td>
+					<td style="text-align: left">打印最终合并配置，用来排查「为什么某个键没生效」</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>hugo list drafts</code> / <code>hugo list future</code></td>
+					<td style="text-align: left">列出当前所有草稿 / 未来发布的文章路径</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>hugo env</code></td>
+					<td style="text-align: left">查看 Hugo 版本、是否 extended、内置 KaTeX/WebP 等组件版本</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p>关于压缩 <code>--minify</code>：Hugo v0.173 的 <code>minify</code> 在配置里是一个表 <code>[minify]</code>（配置 <code>minifier = &quot;tdewolff&quot;</code> 等细节），<strong>不要</strong>在 <code>hugo.toml</code> 顶层写 <code>minify = true</code> 去覆盖这个表结构；直接在命令行加 <code>--minify</code> 或在环境变量/命令脚本里加参数最干净。</p>
+</blockquote>
+<h2 id="12-多环境配置拆分进阶可选">12. 多环境配置拆分（进阶可选）<a hidden class="anchor" aria-hidden="true" href="#12-多环境配置拆分进阶可选">#</a></h2>
+<p>当你准备把 demo 发布到不同环境（例如本地预览 vs 正式域名）时，可以把单文件拆成目录配置：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">config/
+</span></span><span class="line"><span class="cl">├── _default/
+</span></span><span class="line"><span class="cl">│   ├── hugo.toml          # 放所有通用配置
+</span></span><span class="line"><span class="cl">│   ├── params.toml        # 只写 [params] 内容
+</span></span><span class="line"><span class="cl">│   ├── menus.toml         # 只写 [[menu.main]] 内容
+</span></span><span class="line"><span class="cl">│   └── markup.toml        # 只写 [markup] 内容
+</span></span><span class="line"><span class="cl">├── development/
+</span></span><span class="line"><span class="cl">│   └── hugo.toml          # 放开发环境覆盖（如 baseURL = &#34;http://localhost:1313/&#34;）
+</span></span><span class="line"><span class="cl">└── production/
+</span></span><span class="line"><span class="cl">    └── hugo.toml          # 放生产覆盖（如 baseURL = &#34;https://你的真实域名/&#34;）
+</span></span></code></pre></div><p>迁移时注意：<strong>使用 <code>config/</code> 目录后，要把根目录的旧 <code>hugo.toml</code> 删掉或移走</strong>，避免两份配置来源混淆；拆分文件里只写该表内部键（比如 <code>params.toml</code> 里直接写 <code>description = &quot;...&quot;</code>，不要重复套一层 <code>[params]</code>）。本 Demo 为了让你一眼看全所有配置，特意保留在单个 <code>hugo.toml</code> 中。</p>
+<h2 id="13-配置改了不生效按这张清单排查">13. 配置改了不生效？按这张清单排查<a hidden class="anchor" aria-hidden="true" href="#13-配置改了不生效按这张清单排查">#</a></h2>
+<ol>
+<li><strong>TOML 表位置写错</strong>：是不是把根级键写在了某个 <code>[table]</code> 后面？用 <code>hugo config</code> 查真实落点。</li>
+<li><strong>草稿没开 <code>-D</code> / 未来文章没开 <code>-F</code></strong>：新文章 <code>draft: true</code> 最常见！文章列表、搜索、标签页里全都看不到它。</li>
+<li><strong><code>baseURL</code> 与绝对资源路径</strong>：<code>public/</code> 下页面引用的是 <code>/css/...</code> 这类根绝对路径，双击 HTML 用 <code>file://</code> 打开会丢样式，请用 <code>hugo server</code> 或本地 HTTP 服务打开。</li>
+<li><strong><code>partialCached</code> 缓存</strong>：如果你修改了被 <code>partialCached</code> 包裹的 partial（如 <code>header.html</code>、<code>footer.html</code>）里依赖页面差异的逻辑，偶尔会出现页面间表现串台；先重启 <code>hugo server</code>，并参考 <a href="/posts/personalization-deep-dive/">个性化指南</a> 里讲到的缓存规避原则。</li>
+<li><strong>浏览器缓存</strong>：改 CSS 后按 <code>Ctrl + F5</code> 强制刷新（生产构建带指纹哈希的 CSS 不受影响，自定义未指纹内联样式可能受缓存影响）。</li>
+</ol>
+
+  </div><div class="post-info-strip">
+  <div class="post-info-row"><span class="post-info-label">分类</span><a class="custom-tag-pill" href="/categories/%E9%85%8D%E7%BD%AE%E6%96%B9%E6%B3%95/">📁 配置方法</a>
+  </div>
+  <div class="post-info-row">
+    <span class="post-info-label">系列</span><a class="custom-tag-pill" href="/series/hugo-%E5%AE%9E%E6%88%98%E5%AE%9E%E9%AA%8C%E5%AE%A4/">📚 Hugo 实战实验室</a>
+  </div>
+  <div class="post-info-row post-cjk-stats">
+    📝 正文汉字约 <strong>5457</strong> 字 · 按 400 字/分钟估算阅读约 <strong>14</strong> 分钟
+    <span title="Hugo 内置 WordCount 在 hasCJKLanguage=true 时会统计 CJK 字与非 CJK 单词，内置 ReadingTime 默认按 212 词/分钟计算">（对比 Hugo 内置口径：WordCount=10336，ReadingTime=21 min）</span>
+  </div>
+</div>
+    <nav class="series-box" aria-label="系列文章导航">
+      <h3>📚 所属系列：Hugo 实战实验室（共 3 篇）</h3>
+      <ol class="series-list">
+          <li><a href="/posts/feature-tests/">功能特性可用性测试：逐项验收 Hugo 与 PaperMod</a></li>
+          <li class="active">配置方法详解：hugo.toml、Front Matter 与命令行（v0.173 版） <span class="badge badge-orange">当前篇</span></li>
+          <li><a href="/posts/personalization-deep-dive/">高度个性化设置指南：主题换肤、钩子、模板覆盖与 Shortcode 开发</a></li>
+      </ol>
+    </nav>
+<section class="related-section" aria-label="相关文章推荐">
+  <h3>🔗 相关阅读（基于标签 / 分类 / 系列相似度计算）</h3>
+  <div class="related-grid">
+    <a class="related-card" href="/posts/front-matter-cheatsheet/">
+      <div>
+        <div class="related-card-title">Front Matter 速查卡：摘要、目录与封面的组合实验</div>
+        <div class="related-card-summary">本篇专门演示 summary 覆盖自动摘要、cover.hiddenInList 让封面只在详情 …</div>
+      </div>
+      <div class="related-card-meta">2026-12-26 · 506 词/字</div>
+    </a>
+    <a class="related-card" href="/posts/toml-front-matter-demo/">
+      <div>
+        <div class="related-card-title">TOML 前置参数写法演示（同站混用 YAML 与 TOML）</div>
+        <div class="related-card-summary">演示用 TOML 三加号 &#43;&#43;&#43; 写 Front Matter 的文章，以及 hideMeta …</div>
+      </div>
+      <div class="related-card-meta">2026-12-26 · 387 词/字</div>
+    </a>
+    <a class="related-card" href="/posts/github-pages-deploy/">
+      <div>
+        <div class="related-card-title">GitHub Pages 部署配置示例（本地示例，未执行部署）</div>
+        <div class="related-card-summary">讲解本项目中 .github/workflows/hugo.yml 与 .nojekyll 的配 …</div>
+      </div>
+      <div class="related-card-meta">2026-12-29 · 3399 词/字</div>
+    </a>
+  </div>
+</section>
+
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/hugo.toml/">hugo.toml</a></li>
+      <li><a href="http://localhost:1313/tags/front-matter/">Front Matter</a></li>
+      <li><a href="http://localhost:1313/tags/%E9%85%8D%E7%BD%AE%E6%95%99%E7%A8%8B/">配置教程</a></li>
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>Copyright © 2024-now lmdlg000</span> · 
+        主题 PaperMod · 色板 warm-paper · 纯本地构建无外部 CDN · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+<div id="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<div id="reading-tools" role="group" aria-label="阅读偏好工具">
+  <button type="button" data-size-set="small" title="缩小正文字号" aria-label="缩小正文字号" aria-pressed="false">A-</button>
+  <button type="button" data-size-set="normal" title="恢复默认字号" aria-label="恢复默认字号" aria-pressed="true">A</button>
+  <button type="button" data-size-set="large" title="放大正文字号" aria-label="放大正文字号" aria-pressed="false">A+</button>
+  <button type="button" data-font-toggle title="切换正文霞鹜文楷 GB / 宋体" aria-label="切换正文霞鹜文楷 GB 或宋体" aria-pressed="false">楷体</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+   
+  var barWrap = document.getElementById("reading-progress");
+  var bar = document.getElementById("reading-progress-bar");
+  if (barWrap && bar) {
+    var barTicking = false;
+    function updateBar() {
+      var doc = document.documentElement;
+      var maxScroll = doc.scrollHeight - window.innerHeight;
+      var top = window.pageYOffset || doc.scrollTop || 0;
+      var ratio = maxScroll > 0 ? Math.min(1, Math.max(0, top / maxScroll)) : 0;
+      bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      barWrap.style.opacity = maxScroll > 40 ? "1" : "0";
+      barTicking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!barTicking) {
+        barTicking = true;
+        window.requestAnimationFrame(updateBar);
+      }
+    }, { passive: true });
+    window.addEventListener("resize", updateBar);
+    updateBar();
+  }
+
+   
+  var tools = document.getElementById("reading-tools");
+  if (tools) {
+    function syncButtons() {
+      var size = document.documentElement.getAttribute("data-reading-size") || "normal";
+      var sizeBtns = tools.querySelectorAll("[data-size-set]");
+      sizeBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-size-set") === size ? "true" : "false");
+      });
+      var isSerif = document.documentElement.getAttribute("data-reading-font") === "serif";
+      var fontBtn = tools.querySelector("[data-font-toggle]");
+      if (fontBtn) {
+        fontBtn.setAttribute("aria-pressed", isSerif ? "true" : "false");
+        fontBtn.textContent = isSerif ? "宋体" : "楷体";
+        fontBtn.title = isSerif ? "当前：衬线宋体系（点击切回霞鹜文楷 GB）仅正文生效" : "当前：霞鹜文楷 GB（点击切换为宋体系）仅正文生效";
+      }
+    }
+    tools.addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      try {
+        if (btn.hasAttribute("data-size-set")) {
+          var s = btn.getAttribute("data-size-set");
+          if (s === "normal") {
+            document.documentElement.removeAttribute("data-reading-size");
+            localStorage.removeItem("reading-size");
+          } else {
+            document.documentElement.setAttribute("data-reading-size", s);
+            localStorage.setItem("reading-size", s);
+          }
+        } else if (btn.hasAttribute("data-font-toggle")) {
+          var cur = document.documentElement.getAttribute("data-reading-font");
+          if (cur === "serif") {
+            document.documentElement.removeAttribute("data-reading-font");
+            localStorage.removeItem("reading-font");
+          } else {
+            document.documentElement.setAttribute("data-reading-font", "serif");
+            localStorage.setItem("reading-font", "serif");
+          }
+        }
+      } catch (err) {   }
+      syncButtons();
+    });
+    syncButtons();
+  }
+
+   
+  var diagrams = Array.prototype.slice.call(document.querySelectorAll(".mermaid"));
+  if (diagrams.length > 0) {
+    var sources = new Map();
+    diagrams.forEach(function (el) { sources.set(el, el.textContent); });
+
+    function isDark() {
+      return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    function palette() {
+      if (isDark()) {
+        return {
+          primaryColor: "#2e2822",
+          primaryTextColor: "#f3ece0",
+          primaryBorderColor: "#e59452",
+          lineColor: "#b3a593",
+          secondaryColor: "#3a3229",
+          tertiaryColor: "#26221e",
+          clusterBkg: "#26221e",
+          clusterBorder: "#3b342b",
+          edgeLabelBackground: "#26221e",
+          nodeTextColor: "#f3ece0"
+        };
+      }
+      return {
+        primaryColor: "#fbf8f1",
+        primaryTextColor: "#2f2a25",
+        primaryBorderColor: "#d97c3c",
+        lineColor: "#8a7f70",
+        secondaryColor: "#f3e6d4",
+        tertiaryColor: "#f7f2e8",
+        clusterBkg: "#fbf8f1",
+        clusterBorder: "#ded4c4",
+        edgeLabelBackground: "#f7f2e8",
+        nodeTextColor: "#2f2a25"
+      };
+    }
+
+    var rendering = false;
+    var needsRerender = false;
+    function renderAll() {
+      if (typeof window.mermaid === "undefined") return;
+      if (rendering) { needsRerender = true; return; }
+      rendering = true;
+
+      window.mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "strict",
+        suppressErrors: true,
+        theme: "base",
+        themeVariables: palette(),
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+      });
+
+      
+      diagrams.forEach(function (el) {
+        el.removeAttribute("data-processed");
+        el.textContent = sources.get(el);
+      });
+
+      try {
+        var result = window.mermaid.run({ nodes: diagrams });
+        Promise.resolve(result).catch(function (err) {
+          console.warn("Mermaid 图表语法提示（不影响其它内容）：", err);
+        }).finally(function () {
+          rendering = false;
+          if (needsRerender) { needsRerender = false; renderAll(); }
+        });
+      } catch (e) {
+        rendering = false;
+        console.warn("Mermaid 渲染异常：", e);
+      }
+    }
+
+    var scriptEl = document.createElement("script");
+    scriptEl.src = "\/js\/vendor\/mermaid.min.js";
+    scriptEl.async = true;
+    scriptEl.onload = renderAll;
+    scriptEl.onerror = function () {
+      diagrams.forEach(function (el) {
+        el.insertAdjacentHTML("afterbegin", '<p class="mermaid-diagram-fallback">本地 Mermaid 脚本加载失败，请检查 static/js/vendor/mermaid.min.js 是否存在。</p>');
+      });
+    };
+    document.body.appendChild(scriptEl);
+
+    var themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      
+      themeBtn.addEventListener("click", function () {
+        setTimeout(renderAll, 0);
+      });
+    }
+  }
+})();
+</script>
+
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

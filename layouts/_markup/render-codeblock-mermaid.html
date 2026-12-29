@@ -1,0 +1,13 @@
+{{- /*
+  代码块渲染钩子：拦截 ```mermaid 围栏代码块
+  生成 <div class="mermaid"> 容器；extend_footer.html 里的小加载器发现页面存在 .mermaid 后，
+  才会动态加载本地 static/js/vendor/mermaid.min.js 并渲染为 SVG。
+  注意：{{ .Inner }} 保持默认 HTML 转义（不要 safeHTML！），
+  浏览器 JS 读取 textContent 时会自动还原成原始字符，既防 XSS 又能正确识别 --> 箭头。
+*/ -}}
+<figure class="mermaid-figure">
+  <div class="mermaid">{{ .Inner }}</div>
+  {{- with .Attributes.caption }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

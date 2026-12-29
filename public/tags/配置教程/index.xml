@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>配置教程 on lmdlg000.site(); // Construction Site</title>
+    <link>http://localhost:1313/tags/%E9%85%8D%E7%BD%AE%E6%95%99%E7%A8%8B/</link>
+    <description>Recent content in 配置教程 on lmdlg000.site(); // Construction Site</description>
+    <generator>Hugo</generator>
+    <language>zh-Hans-CN</language>
+    <copyright>Copyright © 2024-now lmdlg000</copyright>
+    <lastBuildDate>Mon, 28 Dec 2026 22:07:05 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/%E9%85%8D%E7%BD%AE%E6%95%99%E7%A8%8B/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>配置方法详解：hugo.toml、Front Matter 与命令行（v0.173 版）</title>
+      <link>http://localhost:1313/posts/configuration-guide/</link>
+      <pubDate>Mon, 21 Dec 2026 10:00:00 +0800</pubDate>
+      <guid>http://localhost:1313/posts/configuration-guide/</guid>
+      <description>逐项解释本站 hugo.toml、PaperMod 参数、菜单、Taxonomy、搜索、Markdown/数学配置与文章 Front Matter 的写法，并专门整理 Hugo v0.173 与旧版教程的差异。</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh" dir="auto" data-theme="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>文章列表 | lmdlg000.site(); // Construction Site</title>
+<meta name="description" content="按发布时间倒序排列的全部专栏文章。由于分页大小设为 5，文章超过 5 篇后底部会出现翻页按钮。">
+<meta name="author" content="lmdlg000">
+<link rel="canonical" href="http://localhost:1313/posts/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.7cf635768e837310c742279d723c57cce76f56fcd0d0769fdb6f68901d52a385.css" integrity="sha256-fPY1do6DcxDHQiedcjxXzOdvVvzQ0Haf229okB1So4U=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/images/favicon.svg">
+<link rel="apple-touch-icon" href="http://localhost:1313/images/apple-touch-icon.png">
+<meta name="theme-color" content="#f7f2e8">
+<link rel="alternate" type="application/rss+xml" href="http://localhost:1313/posts/index.xml" title="rss">
+<link rel="alternate" hreflang="zh" href="http://localhost:1313/posts/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script>
+<style id="user-config-css-vars">:root { --custom-card-shadow: 0 8px 24px -12px rgba(122, 92, 58, 0.22); --header-height: 64px; --home-info-margin-bottom: 36px; --home-info-margin-top: 28px; --home-info-padding-x: 32px; --home-info-padding-y: 28px; --home-info-radius: 18px; --main-width: 780px; --nav-width: 1080px; --profile-card-margin-bottom: 36px; --profile-card-margin-top: 28px; --profile-card-max-width: 680px; --profile-card-padding-x: 48px; --profile-card-padding-y: 40px; --profile-card-radius: 24px; --radius: 14px; }</style><script>
+  try {
+    var rootEl = document.documentElement;
+    var savedFont = localStorage.getItem("reading-font");
+    var savedSize = localStorage.getItem("reading-size");
+    if (savedFont) rootEl.setAttribute("data-reading-font", savedFont);
+    if (savedSize) rootEl.setAttribute("data-reading-size", savedSize);
+  } catch (e) {}
+</script>
+
+</head>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="lmdlg000.site(); (Alt + H)">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="24" height="24" fill="none"><rect x="3" y="3" width="26" height="26" rx="8" fill="#d97c3c"/><path d="M10 11h12M10 16h8M10 21h10" stroke="#fff8ee" stroke-width="2.6" stroke-linecap="round"/></svg>lmdlg000.site();</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="http://localhost:1313/" title="首页">
+                    <span>首页</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts/" title="文章">
+                    <span class="active">文章</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/series/" title="系列">
+                    <span>系列</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/tags/" title="标签">
+                    <span>标签</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/archives/" title="归档">
+                    <span>归档</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/search/" title="搜索">
+                    <span>搜索</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/about/" title="关于">
+                    <span>关于</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<header class="page-header"><nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">主页</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
+  <h1>
+    文章列表
+  </h1>
+  <div class="post-description">
+    按发布时间倒序排列的全部专栏文章。由于分页大小设为 5，文章超过 5 篇后底部会出现翻页按钮。
+  </div>
+</header>
+
+<article class="post-entry">
+
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">GitHub Pages 部署配置示例（本地示例，未执行部署）
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p> 边界声明：只写了本地配置，没有真的部署 本页和 .github/workflows/hugo.yml 只是放在项目里的配置示例。到目前为止，本项目没有执行 git init、没有创建 GitHub 远程仓库、没有执行 git push、没有上传任何文件，也没有调用任何部署服务。只有你以后自己把代码推到 GitHub 仓库并完成仓库设置后，它才会在云端运行。
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-12-29T20:00:00+08:00'>2026年12月29日</span>&nbsp;·&nbsp;<span>lmdlg000</span></footer>
+  <a class="entry-link" aria-label="post link to GitHub Pages 部署配置示例（本地示例，未执行部署）" href="http://localhost:1313/posts/github-pages-deploy/"></a>
+</article>
+
+<article class="post-entry">
+
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">【草稿】构建开关 -D 测试专用文章
+      <span class="entry-hint" title="Draft">
+        <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" fill="currentColor">
+          <path
+            d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z" />
+        </svg>
+      </span>
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>你现在能看到这篇文章，说明你启动预览时加了 -D（--buildDrafts）参数，或者用 hugo -D 构建了草稿。
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-12-28T12:00:00+08:00'>2026年12月28日</span>&nbsp;·&nbsp;<span>lmdlg000</span></footer>
+  <a class="entry-link" aria-label="post link to 【草稿】构建开关 -D 测试专用文章" href="http://localhost:1313/posts/draft-preview/"></a>
+</article>
+
+<article class="post-entry">
+
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">站点更新流水账（演示 searchHidden 搜索排除实验）
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>这是一个用来演示 searchHidden 的小页面，顺便记录本 Demo 的搭建流水账（日期与内容均为演示记录）。
+本篇正文里藏了一句独一无二的对照暗号：KCX99-ONLY-META。
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-12-27T18:00:00+08:00'>2026年12月27日</span>&nbsp;·&nbsp;<span>lmdlg000</span></footer>
+  <a class="entry-link" aria-label="post link to 站点更新流水账（演示 searchHidden 搜索排除实验）" href="http://localhost:1313/posts/internal-changelog/"></a>
+</article>
+
+<article class="post-entry">
+
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">TOML 前置参数写法演示（同站混用 YAML 与 TOML）
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>本篇用的是 TOML 格式前置参数（以 &#43;&#43;&#43; 包围），而其他大多数文章用的是 YAML（以 --- 包围）。Hugo 完全允许它们在同一个 content/ 目录里并存，甚至同一栏目下并存。
+两个观察点 看文章标题下方：因为本页设置了 hideMeta = true，标题下面没有日期、作者、阅读时长那一行 meta 信息。往下滚动到正文末尾，我们在 extend_post_content.html 里注入的分类/系列与汉字数信息条仍然照常显示（说明 hideMeta 只管主题自带的顶部 .post-meta 区块）。 看列表卡片摘要：本页既没有写 summary，也没有写 ` ...</p>
+  </div>
+  <a class="entry-link" aria-label="post link to TOML 前置参数写法演示（同站混用 YAML 与 TOML）" href="http://localhost:1313/posts/toml-front-matter-demo/"></a>
+</article>
+
+<article class="post-entry">
+
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Front Matter 速查卡：摘要、目录与封面的组合实验
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>欢迎来到 Front Matter 微实验页。本篇故意设置了三个与全局默认或常用习惯不同的参数，你可以对照检查它们是否真的生效。
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-12-26T09:00:00+08:00'>2026年12月26日</span>&nbsp;·&nbsp;<span>lmdlg000</span></footer>
+  <a class="entry-link" aria-label="post link to Front Matter 速查卡：摘要、目录与封面的组合实验" href="http://localhost:1313/posts/front-matter-cheatsheet/"></a>
+</article>
+<footer class="page-footer">
+  <nav class="pagination">
+    <a class="next" href="http://localhost:1313/posts/page/2/">下一页&nbsp;&nbsp;»
+    </a>
+  </nav>
+</footer>
+    </main>
+    
+<footer class="footer">
+        <span>Copyright © 2024-now lmdlg000</span> · 
+        主题 PaperMod · 色板 warm-paper · 纯本地构建无外部 CDN · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+<div id="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<div id="reading-tools" role="group" aria-label="阅读偏好工具">
+  <button type="button" data-size-set="small" title="缩小正文字号" aria-label="缩小正文字号" aria-pressed="false">A-</button>
+  <button type="button" data-size-set="normal" title="恢复默认字号" aria-label="恢复默认字号" aria-pressed="true">A</button>
+  <button type="button" data-size-set="large" title="放大正文字号" aria-label="放大正文字号" aria-pressed="false">A+</button>
+  <button type="button" data-font-toggle title="切换正文霞鹜文楷 GB / 宋体" aria-label="切换正文霞鹜文楷 GB 或宋体" aria-pressed="false">楷体</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+   
+  var barWrap = document.getElementById("reading-progress");
+  var bar = document.getElementById("reading-progress-bar");
+  if (barWrap && bar) {
+    var barTicking = false;
+    function updateBar() {
+      var doc = document.documentElement;
+      var maxScroll = doc.scrollHeight - window.innerHeight;
+      var top = window.pageYOffset || doc.scrollTop || 0;
+      var ratio = maxScroll > 0 ? Math.min(1, Math.max(0, top / maxScroll)) : 0;
+      bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      barWrap.style.opacity = maxScroll > 40 ? "1" : "0";
+      barTicking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!barTicking) {
+        barTicking = true;
+        window.requestAnimationFrame(updateBar);
+      }
+    }, { passive: true });
+    window.addEventListener("resize", updateBar);
+    updateBar();
+  }
+
+   
+  var tools = document.getElementById("reading-tools");
+  if (tools) {
+    function syncButtons() {
+      var size = document.documentElement.getAttribute("data-reading-size") || "normal";
+      var sizeBtns = tools.querySelectorAll("[data-size-set]");
+      sizeBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-size-set") === size ? "true" : "false");
+      });
+      var isSerif = document.documentElement.getAttribute("data-reading-font") === "serif";
+      var fontBtn = tools.querySelector("[data-font-toggle]");
+      if (fontBtn) {
+        fontBtn.setAttribute("aria-pressed", isSerif ? "true" : "false");
+        fontBtn.textContent = isSerif ? "宋体" : "楷体";
+        fontBtn.title = isSerif ? "当前：衬线宋体系（点击切回霞鹜文楷 GB）仅正文生效" : "当前：霞鹜文楷 GB（点击切换为宋体系）仅正文生效";
+      }
+    }
+    tools.addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      try {
+        if (btn.hasAttribute("data-size-set")) {
+          var s = btn.getAttribute("data-size-set");
+          if (s === "normal") {
+            document.documentElement.removeAttribute("data-reading-size");
+            localStorage.removeItem("reading-size");
+          } else {
+            document.documentElement.setAttribute("data-reading-size", s);
+            localStorage.setItem("reading-size", s);
+          }
+        } else if (btn.hasAttribute("data-font-toggle")) {
+          var cur = document.documentElement.getAttribute("data-reading-font");
+          if (cur === "serif") {
+            document.documentElement.removeAttribute("data-reading-font");
+            localStorage.removeItem("reading-font");
+          } else {
+            document.documentElement.setAttribute("data-reading-font", "serif");
+            localStorage.setItem("reading-font", "serif");
+          }
+        }
+      } catch (err) {   }
+      syncButtons();
+    });
+    syncButtons();
+  }
+
+   
+  var diagrams = Array.prototype.slice.call(document.querySelectorAll(".mermaid"));
+  if (diagrams.length > 0) {
+    var sources = new Map();
+    diagrams.forEach(function (el) { sources.set(el, el.textContent); });
+
+    function isDark() {
+      return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    function palette() {
+      if (isDark()) {
+        return {
+          primaryColor: "#2e2822",
+          primaryTextColor: "#f3ece0",
+          primaryBorderColor: "#e59452",
+          lineColor: "#b3a593",
+          secondaryColor: "#3a3229",
+          tertiaryColor: "#26221e",
+          clusterBkg: "#26221e",
+          clusterBorder: "#3b342b",
+          edgeLabelBackground: "#26221e",
+          nodeTextColor: "#f3ece0"
+        };
+      }
+      return {
+        primaryColor: "#fbf8f1",
+        primaryTextColor: "#2f2a25",
+        primaryBorderColor: "#d97c3c",
+        lineColor: "#8a7f70",
+        secondaryColor: "#f3e6d4",
+        tertiaryColor: "#f7f2e8",
+        clusterBkg: "#fbf8f1",
+        clusterBorder: "#ded4c4",
+        edgeLabelBackground: "#f7f2e8",
+        nodeTextColor: "#2f2a25"
+      };
+    }
+
+    var rendering = false;
+    var needsRerender = false;
+    function renderAll() {
+      if (typeof window.mermaid === "undefined") return;
+      if (rendering) { needsRerender = true; return; }
+      rendering = true;
+
+      window.mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "strict",
+        suppressErrors: true,
+        theme: "base",
+        themeVariables: palette(),
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+      });
+
+      
+      diagrams.forEach(function (el) {
+        el.removeAttribute("data-processed");
+        el.textContent = sources.get(el);
+      });
+
+      try {
+        var result = window.mermaid.run({ nodes: diagrams });
+        Promise.resolve(result).catch(function (err) {
+          console.warn("Mermaid 图表语法提示（不影响其它内容）：", err);
+        }).finally(function () {
+          rendering = false;
+          if (needsRerender) { needsRerender = false; renderAll(); }
+        });
+      } catch (e) {
+        rendering = false;
+        console.warn("Mermaid 渲染异常：", e);
+      }
+    }
+
+    var scriptEl = document.createElement("script");
+    scriptEl.src = "\/js\/vendor\/mermaid.min.js";
+    scriptEl.async = true;
+    scriptEl.onload = renderAll;
+    scriptEl.onerror = function () {
+      diagrams.forEach(function (el) {
+        el.insertAdjacentHTML("afterbegin", '<p class="mermaid-diagram-fallback">本地 Mermaid 脚本加载失败，请检查 static/js/vendor/mermaid.min.js 是否存在。</p>');
+      });
+    };
+    document.body.appendChild(scriptEl);
+
+    var themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      
+      themeBtn.addEventListener("click", function () {
+        setTimeout(renderAll, 0);
+      });
+    }
+  }
+})();
+</script>
+
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

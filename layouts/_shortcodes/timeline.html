@@ -1,0 +1,29 @@
+{{- /*
+  自定义 Shortcode：timeline 数据驱动时间线
+  演示 Shortcode 与 Hugo data/ 目录（hugo.Data）联动。
+  注意：旧版写法 site.Data / .Site.Data 自 Hugo v0.156.0 起废弃并被移除，v0.173 必须用 hugo.Data！
+  用法：{{< timeline data="roadmap" >}}
+  数据文件：data/timelines/roadmap.yaml
+*/ -}}
+{{- $key := .Get "data" | default "roadmap" -}}
+{{- $data := index (index hugo.Data "timelines") $key -}}
+{{- if $data }}
+<div class="timeline-block">
+  <div class="timeline-title">{{ $data.title }}</div>
+  <ol class="timeline-list">
+    {{- range $data.items }}
+    <li class="timeline-item timeline-item-{{ .type | default "primary" }}">
+      <div class="timeline-meta">
+        <time>{{ .date }}</time>
+        {{- with .tag }}{{ partial "custom/inline-badge.html" . }}{{ end }}
+      </div>
+      <div class="timeline-item-title">{{ .title }}</div>
+      <p class="timeline-desc">{{ .description | markdownify }}</p>
+    </li>
+    {{- end }}
+  </ol>
+</div>
+{{- else }}
+{{- warnf "timeline 短代码找不到数据：hugo.Data.timelines.%s（请检查 data/timelines/%s.yaml 是否存在）" $key $key -}}
+<p class="mermaid-diagram-fallback">⚠️ timeline 数据未找到：<code>data/timelines/{{ $key }}.yaml</code></p>
+{{- end }}

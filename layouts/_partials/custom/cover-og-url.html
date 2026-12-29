@@ -1,0 +1,13 @@
+{{- /*
+  辅助 partial：返回封面图的「真实可访问绝对 URL」（供 og:image / twitter:image 使用）
+  演示 Hugo partial 的 {{ return ... }} 返回值语法（返回字符串而非直接打印 HTML）。
+  与 cover.html 的查找逻辑保持一致：优先页面包资源，其次全局 assets 资源；找不到再回退 absURL。
+*/ -}}
+{{- $imgName := .Params.cover.image -}}
+{{- $url := $imgName | absURL -}}
+{{- if not (urls.Parse $imgName).IsAbs -}}
+  {{- $cover := (.Resources.ByType "image").GetMatch (printf "**%s" $imgName) -}}
+  {{- if not $cover }}{{ $cover = (resources.ByType "image").GetMatch (printf "**%s" $imgName) }}{{ end -}}
+  {{- if $cover }}{{ $url = $cover.Permalink }}{{ end -}}
+{{- end -}}
+{{- return $url -}}

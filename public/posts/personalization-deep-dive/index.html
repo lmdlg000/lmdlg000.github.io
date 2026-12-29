@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh" dir="auto" data-theme="auto">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>高度个性化设置指南：主题换肤、钩子、模板覆盖与 Shortcode 开发 | lmdlg000.site(); // Construction Site</title>
+<meta name="description" content="深入演示不修改 themes/ 源码前提下，如何用 CSS 变量、参数驱动内联样式、extend 钩子、模板覆盖、自定义 Shortcode 与渲染钩子把 PaperMod 改成自己的专属站点。">
+<meta name="author" content="lmdlg000">
+<link rel="canonical" href="http://localhost:1313/posts/personalization-deep-dive/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.7cf635768e837310c742279d723c57cce76f56fcd0d0769fdb6f68901d52a385.css" integrity="sha256-fPY1do6DcxDHQiedcjxXzOdvVvzQ0Haf229okB1So4U=" rel="preload stylesheet" as="style">
+<link rel="icon" href="http://localhost:1313/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/images/favicon.svg">
+<link rel="apple-touch-icon" href="http://localhost:1313/images/apple-touch-icon.png">
+<meta name="theme-color" content="#f7f2e8">
+<link rel="alternate" hreflang="zh" href="http://localhost:1313/posts/personalization-deep-dive/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script>
+<link rel="stylesheet" href="/css/vendor/katex.min.css">
+<style id="user-config-css-vars">:root { --custom-card-shadow: 0 8px 24px -12px rgba(122, 92, 58, 0.22); --header-height: 64px; --home-info-margin-bottom: 36px; --home-info-margin-top: 28px; --home-info-padding-x: 32px; --home-info-padding-y: 28px; --home-info-radius: 18px; --main-width: 780px; --nav-width: 1080px; --profile-card-margin-bottom: 36px; --profile-card-margin-top: 28px; --profile-card-max-width: 680px; --profile-card-padding-x: 48px; --profile-card-padding-y: 40px; --profile-card-radius: 24px; --radius: 14px; }</style><script>
+  try {
+    var rootEl = document.documentElement;
+    var savedFont = localStorage.getItem("reading-font");
+    var savedSize = localStorage.getItem("reading-size");
+    if (savedFont) rootEl.setAttribute("data-reading-font", savedFont);
+    if (savedSize) rootEl.setAttribute("data-reading-size", savedSize);
+  } catch (e) {}
+</script>
+
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="http://localhost:1313/" accesskey="h" title="lmdlg000.site(); (Alt + H)">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="24" height="24" fill="none"><rect x="3" y="3" width="26" height="26" rx="8" fill="#d97c3c"/><path d="M10 11h12M10 16h8M10 21h10" stroke="#fff8ee" stroke-width="2.6" stroke-linecap="round"/></svg>lmdlg000.site();</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="http://localhost:1313/" title="首页">
+                    <span>首页</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/posts/" title="文章">
+                    <span>文章</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/series/" title="系列">
+                    <span>系列</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/tags/" title="标签">
+                    <span>标签</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/archives/" title="归档">
+                    <span>归档</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/search/" title="搜索">
+                    <span>搜索</span>
+                </a>
+            </li>
+            <li>
+                <a href="http://localhost:1313/about/" title="关于">
+                    <span>关于</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">主页</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/posts/">文章列表</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
+    <h1 class="post-title entry-hint-parent">
+      高度个性化设置指南：主题换肤、钩子、模板覆盖与 Shortcode 开发
+    </h1>
+    <div class="post-description">
+      深入演示不修改 themes/ 源码前提下，如何用 CSS 变量、参数驱动内联样式、extend 钩子、模板覆盖、自定义 Shortcode 与渲染钩子把 PaperMod 改成自己的专属站点。
+    </div>
+    <div class="post-meta">
+
+<span title='2026-12-22T11:00:00+08:00'>2026年12月22日</span>&nbsp;·&nbsp;<span>lmdlg000</span>
+
+</div>
+  </header>
+<figure class="entry-cover">
+        <a href="/cover-personal.png" target="_blank" rel="noopener noreferrer">
+            <img loading="eager" fetchpriority="high" decoding="async" src="/cover-personal.png" width="1200" height="630" alt="个性化魔改封面（粉紫暖橙节点插图）">
+        </a>
+        <figcaption>所有魔改都放在项目自己的 assets/ 与 layouts/ 下，未改动 themes/PaperMod/ 任何一行代码</figcaption>
+</figure>
+<details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">目录</span>
+    </summary>
+
+    <div class="inner"><ul>
+            <li>
+                <a href="#1-%e9%bb%84%e9%87%91%e6%b3%95%e5%88%99%e7%bb%9d%e4%b8%8d%e7%9b%b4%e6%8e%a5%e4%bf%ae%e6%94%b9-themes-%e9%87%8c%e7%9a%84%e6%96%87%e4%bb%b6" aria-label="1. 黄金法则：绝不直接修改 themes/ 里的文件">1. 黄金法则：绝不直接修改 themes/ 里的文件</a></li>
+            <li>
+                <a href="#2-%e6%9c%ac%e9%a1%b9%e7%9b%ae%e4%b8%aa%e6%80%a7%e5%8c%96%e6%96%87%e4%bb%b6%e6%b8%85%e5%8d%95%e6%94%b9%e5%93%aa%e9%87%8c%e4%b8%80%e7%9b%ae%e4%ba%86%e7%84%b6" aria-label="2. 本项目个性化文件清单（改哪里一目了然）">2. 本项目个性化文件清单（改哪里一目了然）</a></li>
+            <li>
+                <a href="#3-%e4%b8%89%e5%b1%82%e5%ae%9a%e5%88%b6%e6%b3%95%e4%bb%8e%e7%ae%80%e5%8d%95%e5%88%b0%e6%b7%b1%e5%85%a5" aria-label="3. 三层定制法（从简单到深入）">3. 三层定制法（从简单到深入）</a><ul>
+                    
+            <li>
+                <a href="#31-%e7%ac%ac%e4%b8%80%e5%b1%82%e9%9b%b6%e4%bb%a3%e7%a0%81%e6%94%b9%e9%85%8d%e7%bd%ae" aria-label="3.1 第一层：零代码改配置">3.1 第一层：零代码改配置</a></li>
+            <li>
+                <a href="#32-%e7%ac%ac%e4%ba%8c%e5%b1%82css-%e5%8f%98%e9%87%8f%e6%8d%a2%e8%82%a4%e6%94%b9%e8%89%b2%e6%94%b9%e5%9c%86%e8%a7%92%e6%94%b9%e5%ae%bd%e5%ba%a6" aria-label="3.2 第二层：CSS 变量换肤（改色、改圆角、改宽度）">3.2 第二层：CSS 变量换肤（改色、改圆角、改宽度）</a><ul>
+                    
+            <li>
+                <a href="#%e4%b8%8d%e5%8a%a8-css-%e6%96%87%e4%bb%b6%e4%b9%9f%e8%83%bd%e6%8d%a2%e8%82%a4paramspersonalcssvars-%e5%8f%82%e6%95%b0%e9%a9%b1%e5%8a%a8%e6%a0%b7%e5%bc%8f" aria-label="不动 CSS 文件也能换肤：[params.personal.cssVars] 参数驱动样式">不动 CSS 文件也能换肤：[params.personal.cssVars] 参数驱动样式</a></li>
+            <li>
+                <a href="#%e9%a6%96%e9%a1%b5%e4%bf%a1%e6%81%af%e5%8d%a1homeinfoparams%e7%9a%84%e8%be%b9%e8%b7%9d%e4%b8%8e%e5%9c%86%e8%a7%92%e4%b8%93%e7%94%a8%e5%8f%98%e9%87%8f" aria-label="首页信息卡（homeInfoParams）的边距与圆角专用变量">首页信息卡（homeInfoParams）的边距与圆角专用变量</a></li>
+            <li>
+                <a href="#profile-mode-%e5%90%8d%e7%89%87%e5%8d%a1profilemode%e7%9a%84%e8%be%b9%e8%b7%9d%e4%b8%8e%e5%9c%86%e8%a7%92%e4%b8%93%e7%94%a8%e5%8f%98%e9%87%8f" aria-label="Profile Mode 名片卡（profileMode）的边距与圆角专用变量">Profile Mode 名片卡（profileMode）的边距与圆角专用变量</a></li></ul>
+            </li>
+            <li>
+                <a href="#33-%e7%ac%ac%e4%b8%89%e5%b1%82%e6%a8%a1%e6%9d%bf%e8%a6%86%e7%9b%96%e4%b8%8e%e9%92%a9%e5%ad%90%e6%94%b9-html-%e7%bb%93%e6%9e%84%e4%b8%8e%e4%ba%a4%e4%ba%92" aria-label="3.3 第三层：模板覆盖与钩子（改 HTML 结构与交互）">3.3 第三层：模板覆盖与钩子（改 HTML 结构与交互）</a></li></ul>
+            </li>
+            <li>
+                <a href="#4-%e6%b7%b1%e5%ba%a6%e4%ba%a4%e4%ba%92%e9%ad%94%e6%94%b9%e5%8e%9f%e7%90%86%e6%8b%86%e8%a7%a3" aria-label="4. 深度交互魔改原理拆解">4. 深度交互魔改原理拆解</a><ul>
+                    
+            <li>
+                <a href="#41-%e9%a6%96%e5%b1%8f%e6%81%a2%e5%a4%8d%e9%98%85%e8%af%bb%e5%81%8f%e5%a5%bd%e9%81%bf%e5%85%8d%e9%97%aa%e7%83%81-fouc" aria-label="4.1 首屏恢复阅读偏好（避免闪烁 FOUC）">4.1 首屏恢复阅读偏好（避免闪烁 FOUC）</a></li>
+            <li>
+                <a href="#42-%e9%98%85%e8%af%bb%e8%bf%9b%e5%ba%a6%e6%9d%a1%e7%9a%84%e6%80%a7%e8%83%bd%e5%86%99%e6%b3%95" aria-label="4.2 阅读进度条的性能写法">4.2 阅读进度条的性能写法</a></li>
+            <li>
+                <a href="#43-%e8%b8%a9%e5%9d%91%e5%ae%9e%e5%bd%95papermod-%e7%9a%84-partialcached-footerhtml-%e9%99%b7%e9%98%b1" aria-label="4.3 踩坑实录：PaperMod 的 partialCached &quot;footer.html&quot; 陷阱">4.3 踩坑实录：PaperMod 的 partialCached &quot;footer.html&quot; 陷阱</a></li>
+            <li>
+                <a href="#44-%e4%b8%ad%e6%96%87%e5%ad%97%e6%95%b0%e4%b8%8e%e9%98%85%e8%af%bb%e6%97%b6%e9%95%bf%e5%8f%a3%e5%be%84%e4%b8%ba%e4%bb%80%e4%b9%88%e5%92%8c%e4%b8%bb%e9%a2%98%e9%bb%98%e8%ae%a4%e4%b8%8d%e4%b8%80%e6%a0%b7" aria-label="4.4 中文字数与阅读时长口径（为什么和主题默认不一样）">4.4 中文字数与阅读时长口径（为什么和主题默认不一样）</a></li></ul>
+            </li>
+            <li>
+                <a href="#5-%e8%87%aa%e5%ae%9a%e4%b9%89-shortcode-%e5%bc%80%e5%8f%91%e6%95%99%e7%a8%8b%e4%b8%8e%e6%b8%85%e5%8d%95" aria-label="5. 自定义 Shortcode 开发教程与清单">5. 自定义 Shortcode 开发教程与清单</a><ul>
+                    
+            <li>
+                <a href="#51-%e6%9c%ac%e7%ab%99%e8%87%aa%e5%ae%9a%e4%b9%89-shortcode-%e9%80%9f%e6%9f%a5" aria-label="5.1 本站自定义 Shortcode 速查">5.1 本站自定义 Shortcode 速查</a></li>
+            <li>
+                <a href="#52-%e6%a8%a1%e6%9d%bf%e9%87%8c%e7%94%a8%e5%88%b0%e4%ba%86%e5%93%aa%e4%ba%9b%e6%a0%b8%e5%bf%83-api" aria-label="5.2 模板里用到了哪些核心 API">5.2 模板里用到了哪些核心 API</a></li>
+            <li>
+                <a href="#53-%e5%8a%a8%e6%89%8b%e7%bb%83%e4%b9%a05-%e5%88%86%e9%92%9f%e8%87%aa%e5%b7%b1%e5%86%99%e4%b8%80%e4%b8%aa%e5%89%a7%e9%80%8f%e9%81%ae%e7%bd%a9%e7%9f%ad%e4%bb%a3%e7%a0%81" aria-label="5.3 动手练习：5 分钟自己写一个「剧透遮罩」短代码">5.3 动手练习：5 分钟自己写一个「剧透遮罩」短代码</a></li></ul>
+            </li>
+            <li>
+                <a href="#6-%e6%95%b0%e5%ad%a6%e5%85%ac%e5%bc%8f%e6%b7%b1%e5%ba%a6%e4%b8%aa%e6%80%a7%e5%8c%96%e5%ae%8f%e5%ae%b9%e9%94%99%e4%b8%8e%e6%97%a0-js" aria-label="6. 数学公式深度个性化（宏、容错与无 JS）">6. 数学公式深度个性化（宏、容错与无 JS）</a><ul>
+                    
+            <li>
+                <a href="#61-%e8%87%aa%e5%ae%9a%e4%b9%89-latex-%e5%ae%8f%e5%ae%9e%e6%b5%8b" aria-label="6.1 自定义 LaTeX 宏实测">6.1 自定义 LaTeX 宏实测</a></li>
+            <li>
+                <a href="#62-%e8%b0%83%e6%95%b4-katex-%e7%bc%96%e8%af%91%e5%8f%82%e6%95%b0" aria-label="6.2 调整 KaTeX 编译参数">6.2 调整 KaTeX 编译参数</a></li></ul>
+            </li>
+            <li>
+                <a href="#7-%e5%9b%be%e7%89%87%e4%b8%aa%e6%80%a7%e5%8c%96%e9%a1%b5%e9%9d%a2%e5%8c%85%e5%b0%81%e9%9d%a2%e4%b8%8e-imgproc" aria-label="7. 图片个性化：页面包封面与 imgproc">7. 图片个性化：页面包封面与 imgproc</a></li>
+            <li>
+                <a href="#8-%e5%b8%b8%e7%94%a8%e9%ad%94%e6%94%b9%e9%80%9f%e6%9f%a5%e9%a3%9f%e8%b0%b1%e6%8b%bf%e6%9d%a5%e5%8d%b3%e7%94%a8" aria-label="8. 常用魔改速查食谱（拿来即用）">8. 常用魔改速查食谱（拿来即用）</a><ul>
+                    
+            <li>
+                <a href="#81-%e5%85%b3%e9%97%ad%e5%bc%80%e5%90%af%e6%9c%ac%e7%ab%99%e5%90%84%e4%b8%aa%e5%a2%9e%e5%bc%ba%e6%a8%a1%e5%9d%97" aria-label="8.1 关闭/开启本站各个增强模块">8.1 关闭/开启本站各个增强模块</a></li>
+            <li>
+                <a href="#82-%e4%bf%ae%e6%94%b9%e5%bc%ba%e8%b0%83%e8%89%b2%e4%b8%ba%e7%a7%91%e6%8a%80%e8%93%9d--%e8%87%aa%e7%84%b6%e7%bb%bf%e4%b8%80%e9%94%ae%e6%8d%a2%e8%89%b2%e6%9d%bf%e7%81%b5%e6%84%9f" aria-label="8.2 修改强调色为科技蓝 / 自然绿（一键换色板灵感）">8.2 修改强调色为科技蓝 / 自然绿（一键换色板灵感）</a></li>
+            <li>
+                <a href="#83-%e7%bb%99%e6%96%87%e7%ab%a0%e5%88%97%e8%a1%a8%e5%8a%a0%e5%88%86%e7%b1%bb%e8%89%b2%e7%82%b9" aria-label="8.3 给文章列表加「分类色点」">8.3 给文章列表加「分类色点」</a></li></ul>
+            </li>
+            <li>
+                <a href="#9-%e8%b0%83%e8%af%95%e5%b7%a5%e5%85%b7%e4%b8%8e%e8%87%aa%e6%a3%80%e5%91%bd%e4%bb%a4" aria-label="9. 调试工具与自检命令">9. 调试工具与自检命令</a></li>
+            <li>
+                <a href="#10-%e5%b0%8f%e7%bb%93%e6%8e%a8%e8%8d%90%e7%9a%84%e5%ae%89%e5%85%a8%e4%bf%ae%e6%94%b9%e9%a1%ba%e5%ba%8f" aria-label="10. 小结：推荐的安全修改顺序">10. 小结：推荐的安全修改顺序</a>
+            </li>
+        </ul>
+    </div>
+</details>
+
+  <div class="post-content md-content"><p>本站的「暖纸橙」外观、文末的「汉字数与阅读时长」条、自动出现的「系列导航盒」和「相关阅读」卡片、右下角的「字号 / 字体」小工具、顶部阅读进度条，全部是通过<strong>项目目录覆盖主题默认空钩子或追加扩展文件</strong>实现的。</p>
+<h2 id="1-黄金法则绝不直接修改-themes-里的文件">1. 黄金法则：绝不直接修改 <code>themes/</code> 里的文件<a hidden class="anchor" aria-hidden="true" href="#1-黄金法则绝不直接修改-themes-里的文件">#</a></h2>
+<p>Hugo 查找模板和资源时遵循「<strong>项目根目录优先，主题目录兜底</strong>」的规则：</p>
+<ol>
+<li>模板文件：先在项目的 <code>layouts/</code> 找同名相对路径文件（如 <code>layouts/404.html</code>），找到就用项目的；找不到才去 <code>themes/PaperMod/layouts/</code> 找。</li>
+<li>CSS / JS 资源：<code>assets/</code> 下文件在主题与项目间合并，同名时项目优先；而 PaperMod 专门预留了 <code>assets/css/extended/*.css</code> 自动拼接入口，让我们<strong>连文件名都不用冲突</strong>就能改样式。</li>
+</ol>
+<p>好处：以后你想升级 PaperMod 版本，直接替换 <code>themes/PaperMod/</code> 目录即可，你的配色、短代码、布局增强一个都不会丢。</p>
+<h2 id="2-本项目个性化文件清单改哪里一目了然">2. 本项目个性化文件清单（改哪里一目了然）<a hidden class="anchor" aria-hidden="true" href="#2-本项目个性化文件清单改哪里一目了然">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">文件路径（相对项目根目录）</th>
+					<th style="text-align: left">作用类型</th>
+					<th style="text-align: left">它实现了什么</th>
+					<th style="text-align: left">不想要时怎么处理</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><code>assets/css/extended/10-warm-paper-theme.css</code></td>
+					<td style="text-align: left">新增（自动拼接）</td>
+					<td style="text-align: left">warm-paper 浅/深色色板映射、分类色板、字体栈、链接对比度修正、代码块与引用框美化</td>
+					<td style="text-align: left">删除文件即恢复主题默认蓝灰配色</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>assets/css/extended/20-components.css</code></td>
+					<td style="text-align: left">新增（自动拼接）</td>
+					<td style="text-align: left">卡片悬停动效、标签胶囊、提示框/徽章/折叠/时间线/按键样式、系列盒/相关文章卡片、进度条/工具条/404 样式</td>
+					<td style="text-align: left">删除文件（自定义 Shortcode 会失去专属样式但内容仍在）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>layouts/_partials/extend_head.html</code></td>
+					<td style="text-align: left">覆盖主题空钩子</td>
+					<td style="text-align: left">按需加载 KaTeX CSS、把 <code>[params.personal.cssVars]</code> 注入为内联样式、首屏恢复字体/字号偏好</td>
+					<td style="text-align: left">把文件内容清空为注释即可</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>layouts/_partials/extend_footer.html</code></td>
+					<td style="text-align: left">覆盖主题空钩子</td>
+					<td style="text-align: left">阅读进度条、字号/字体偏好小工具、本地 Mermaid 脚本按需加载与深浅色联动重绘</td>
+					<td style="text-align: left">清空文件或改 <code>params.personal</code> 下两个开关</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>layouts/_partials/extend_post_content.html</code></td>
+					<td style="text-align: left">覆盖主题空钩子</td>
+					<td style="text-align: left">分类/系列胶囊、汉字数与阅读时长对照、系列导航盒、相关文章卡片</td>
+					<td style="text-align: left">清空文件或改 <code>params.personal</code> 开关</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>layouts/_partials/cover.html</code></td>
+					<td style="text-align: left">覆盖主题封面 partial</td>
+					<td style="text-align: left">把封面 <code>src</code>/<code>srcset</code> 从绝对 <code>.Permalink</code> 改为相对 <code>.RelPermalink</code>（避免本地预览请求占位域名破图），并支持子目录匹配</td>
+					<td style="text-align: left">删除文件回退主题原版（注意原版 src 受 baseURL 影响）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>layouts/_partials/social_icons.html</code></td>
+					<td style="text-align: left">覆盖主题社交图标 partial</td>
+					<td style="text-align: left">图标链接改用 <code>absURL</code>（部署到 GitHub Pages 子路径时 <code>/index.xml</code> 自动带上子路径前缀）；<code>mailto:</code> 不再强制新窗口打开</td>
+					<td style="text-align: left">删除文件回退主题原版</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>layouts/_partials/templates/opengraph.html</code> 与 <code>twitter_cards.html</code></td>
+					<td style="text-align: left">覆盖主题分享卡片模板</td>
+					<td style="text-align: left">修正 <code>og:image</code> / <code>twitter:image</code>：原版直接把 <code>cover.image</code> 拼到域名后，文件名方式会指向不存在的 URL；改用辅助 partial <code>custom/cover-og-url.html</code>（演示 <code>{{ return }}</code> 返回字符串）输出封面资源的真实地址</td>
+					<td style="text-align: left">删除文件回退主题原版</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>layouts/404.html</code></td>
+					<td style="text-align: left">覆盖主题页面模板</td>
+					<td style="text-align: left">暖纸风自定义 404 页（含返回首页、文章列表、搜索和核心文章直达）</td>
+					<td style="text-align: left">删除文件即恢复主题默认 404</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>layouts/_shortcodes/*.html</code></td>
+					<td style="text-align: left">新增 + 覆盖 <code>collapse</code></td>
+					<td style="text-align: left"><code>callout</code>、<code>badge</code>、<code>timeline</code>、<code>kbd</code>、<code>imgproc</code>，以及增强版 <code>collapse</code></td>
+					<td style="text-align: left">删除对应文件（<code>collapse</code> 删除后回退主题原版，需用 <code>summary</code> 参数）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>layouts/_markup/render-passthrough.html</code></td>
+					<td style="text-align: left">新增渲染钩子</td>
+					<td style="text-align: left">用 Hugo 内置 <code>transform.ToMath</code> 在构建期把公式编译成 KaTeX HTML</td>
+					<td style="text-align: left">删除文件后公式定界符会原样显示文本</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>layouts/_markup/render-codeblock-mermaid.html</code></td>
+					<td style="text-align: left">新增渲染钩子</td>
+					<td style="text-align: left">把 <code>```mermaid</code> 围栏渲染为图表容器</td>
+					<td style="text-align: left">删除文件后 mermaid 代码块按普通代码块显示</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>layouts/_partials/custom/inline-badge.html</code></td>
+					<td style="text-align: left">新增辅助 partial</td>
+					<td style="text-align: left">给 timeline 状态文字配对应颜色徽章</td>
+					<td style="text-align: left">被 <code>timeline.html</code> 引用，删它需同步改 timeline</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="3-三层定制法从简单到深入">3. 三层定制法（从简单到深入）<a hidden class="anchor" aria-hidden="true" href="#3-三层定制法从简单到深入">#</a></h2>
+<h3 id="31-第一层零代码改配置">3.1 第一层：零代码改配置<a hidden class="anchor" aria-hidden="true" href="#31-第一层零代码改配置">#</a></h3>
+<p>很多「个性化」根本不需要碰样式，改 <code>hugo.toml</code> 即可：</p>
+<ul>
+<li>换站点名：根级 <code>title</code> 与 <code>[params.label] text</code>。</li>
+<li>切换首页模式：<code>[params.profileMode] enabled = false</code> 改为 <code>true</code>，立即从「文章流 + 欢迎卡」变成「个人名片首页」。</li>
+<li>固定浅色主题：<code>defaultTheme = &quot;light&quot;</code> 且 <code>disableThemeToggle = true</code>（右上角不再显示月亮/太阳按钮）。</li>
+<li>改作者名：<code>author = &quot;你的名字&quot;</code>（主题 <code>author.html</code> 读取它），以及我们自己的 <code>[params.personal] authorName</code>。</li>
+</ul>
+<h3 id="32-第二层css-变量换肤改色改圆角改宽度">3.2 第二层：CSS 变量换肤（改色、改圆角、改宽度）<a hidden class="anchor" aria-hidden="true" href="#32-第二层css-变量换肤改色改圆角改宽度">#</a></h3>
+<p>PaperMod 的颜色几乎全部走 CSS 自定义属性（<code>var(--theme)</code> 等），定义在主题的 <code>assets/css/core/theme-vars.css</code>。它把这些变量映射成了界面角色：</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">PaperMod 变量</th>
+					<th style="text-align: left">负责什么</th>
+					<th style="text-align: left">本站浅色值</th>
+					<th style="text-align: left">本站深色值</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><code>--theme</code></td>
+					<td style="text-align: left">整页背景色</td>
+					<td style="text-align: left"><code>#f7f2e8</code>（暖米白）</td>
+					<td style="text-align: left"><code>#1c1916</code>（暖咖黑）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>--entry</code></td>
+					<td style="text-align: left">卡片、TOC、输入框底色</td>
+					<td style="text-align: left"><code>#fbf8f1</code>（暖纸白）</td>
+					<td style="text-align: left"><code>#26221e</code>（深暖灰）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>--primary</code></td>
+					<td style="text-align: left">标题、主按钮、强调文字</td>
+					<td style="text-align: left"><code>#2f2a25</code></td>
+					<td style="text-align: left"><code>#f3ece0</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>--content</code></td>
+					<td style="text-align: left">正文颜色</td>
+					<td style="text-align: left"><code>#3b342d</code></td>
+					<td style="text-align: left"><code>#ded5c8</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>--secondary</code></td>
+					<td style="text-align: left">次要文字（日期、摘要等）</td>
+					<td style="text-align: left"><code>#6f6559</code>（从 <code>--muted</code> 加深以保证对比度）</td>
+					<td style="text-align: left"><code>#b3a593</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>--border</code> / <code>--tertiary</code></td>
+					<td style="text-align: left">边框、分割线、悬浮按钮底色</td>
+					<td style="text-align: left"><code>#e5dccb</code> / <code>#d5c9b6</code></td>
+					<td style="text-align: left"><code>#3b342b</code> / <code>#3f372d</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>--code-bg</code></td>
+					<td style="text-align: left">行内代码底色</td>
+					<td style="text-align: left"><code>#f0e8da</code></td>
+					<td style="text-align: left"><code>#302a24</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>--code-block-bg</code></td>
+					<td style="text-align: left">代码块整体背景色</td>
+					<td style="text-align: left"><code>#2c2622</code>（暖咖黑）</td>
+					<td style="text-align: left"><code>#221e1a</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>--radius</code></td>
+					<td style="text-align: left">全局圆角半径</td>
+					<td style="text-align: left"><code>14px</code>（被我们下面讲的 <code>cssVars</code> 覆盖，主题默认 <code>8px</code>）</td>
+					<td style="text-align: left">同左</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>两个值得抄走的工程细节</strong>：</p>
+<ol>
+<li><strong>对比度修正（WCAG）</strong>：原色板的暖橙 <code>#d97c3c</code> 很漂亮，但直接当米白底上的文字链接时对比度只有约 2.8:1，读起来费眼。我们保留 <code>#d97c3c</code> 画进度条、图标和边框，另外派生 <code>--orange-strong: #b2571b</code> 做文字链接色（对比度 &gt; 4.8:1）；深色模式则把橙色提亮为 <code>#f0a266</code>。</li>
+<li><strong><code>prefers-color-scheme</code> 自动深色 + <code>&lt;noscript&gt;</code> 坑</strong>：PaperMod 的深色切换依赖 JS 给 <code>&lt;html&gt;</code> 设置 <code>data-theme=&quot;dark&quot;</code>。当访客<strong>禁用 JavaScript</strong> 且系统是深色模式时，PaperMod 会在 <code>&lt;noscript&gt;</code> 里注入一段冷灰色 <code>:root</code> 深色变量覆盖我们的暖色！我们在 <code>10-warm-paper-theme.css</code> 中用更高特异性的 <code>:root[data-theme=&quot;auto&quot;]</code> 包在 <code>@media (prefers-color-scheme: dark)</code> 里写了一遍暖色变量，把禁用 JS 时的深色也守住了。</li>
+</ol>
+<h4 id="不动-css-文件也能换肤paramspersonalcssvars-参数驱动样式">不动 CSS 文件也能换肤：<code>[params.personal.cssVars]</code> 参数驱动样式<a hidden class="anchor" aria-hidden="true" href="#不动-css-文件也能换肤paramspersonalcssvars-参数驱动样式">#</a></h4>
+<p><code>layouts/_partials/extend_head.html</code> 里有这样一段模板逻辑（示意，非完整源码）：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go-html-template" data-lang="go-html-template"><span class="line"><span class="cl"><span class="cp">{{</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="nx">site</span><span class="na">.Params.personal.cssVars</span><span class="w"> </span><span class="cp">}}</span>
+</span></span><span class="line"><span class="cl">  <span class="cp">{{</span><span class="w"> </span><span class="nx">$rules</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">slice</span><span class="w"> </span><span class="cp">}}</span>
+</span></span><span class="line"><span class="cl">  <span class="cp">{{</span><span class="w"> </span><span class="k">range</span><span class="w"> </span><span class="nx">$k</span><span class="o">,</span><span class="w"> </span><span class="nx">$v</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="na">.</span><span class="w"> </span><span class="cp">}}</span>
+</span></span><span class="line"><span class="cl">    <span class="cp">{{</span><span class="w"> </span><span class="nx">$rules</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$rules</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nx">append</span><span class="w"> </span><span class="o">(</span><span class="k">printf</span><span class="w"> </span><span class="s">&#34;%s: %s&#34;</span><span class="w"> </span><span class="nx">$k</span><span class="w"> </span><span class="nx">$v</span><span class="o">)</span><span class="w"> </span><span class="cp">}}</span>
+</span></span><span class="line"><span class="cl">  <span class="cp">{{</span><span class="w"> </span><span class="k">end</span><span class="w"> </span><span class="cp">}}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">&lt;</span><span class="nt">style</span> <span class="na">id</span><span class="o">=</span><span class="s">&#34;user-config-css-vars&#34;</span><span class="p">&gt;</span><span class="cp">{{</span><span class="w"> </span><span class="k">printf</span><span class="w"> </span><span class="s">&#34;:root { %s; }&#34;</span><span class="w"> </span><span class="o">(</span><span class="nx">delimit</span><span class="w"> </span><span class="nx">$rules</span><span class="w"> </span><span class="s">&#34;; &#34;</span><span class="o">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nx">safeCSS</span><span class="w"> </span><span class="cp">}}</span><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="cp">{{</span><span class="w"> </span><span class="k">end</span><span class="w"> </span><span class="cp">}}</span>
+</span></span></code></pre></div><blockquote>
+<p><strong>踩坑实录（<code>ZgotmplZ</code> 是什么）</strong>：最开始我直接写 <code>:root { {{ $k }}: {{ $v }}; }</code>，结果构建出来的 CSS 变成 <code>:root { ZgotmplZ: ZgotmplZ; }</code>！原因是 Go 的 <code>html/template</code> 安全引擎在 <code>&lt;style&gt;</code> 标签里遇到动态的 CSS 属性名（尤其是 <code>--xxx</code> 自定义属性）和部分函数值时，无法静态证明其安全性，会统一替换成占位符 <code>ZgotmplZ</code>。解决办法是先把它们拼成完整字符串，再用 Hugo 的 <code>safeCSS</code> 声明「这是我（站点作者）在可信配置文件 <code>hugo.toml</code> 中写的样式，请放行」。同理，在 HTML 属性或 URL 里看到 <code>ZgotmplZ</code> 时，也说明模板内容被安全过滤器拦截了，切忌对不可信用户输入滥用 <code>safeHTML</code>/<code>safeURL</code>。</p>
+</blockquote>
+<p>因为 <code>extend_head.html</code> 在 <code>head.html</code> 里位于样式表 <code>&lt;link&gt;</code> <strong>之后</strong>执行，所以这里生成的内联 CSS 变量会覆盖 <code>extended/*.css</code> 中的同名变量。</p>
+<p>现在你就可以打开 <code>hugo.toml</code>，找到 <code>[params.personal.cssVars]</code>，把下面<strong>任意一套配方</strong>复制替换进去（保存后 <code>hugo server</code> 会自动刷新页面）：</p>
+<p><strong>配方 A：圆润杂志风（大圆角、宽松呼吸感）</strong></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">personal</span><span class="p">.</span><span class="nx">cssVars</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;--radius&#34;</span> <span class="p">=</span> <span class="s2">&#34;24px&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;--main-width&#34;</span> <span class="p">=</span> <span class="s2">&#34;720px&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;--nav-width&#34;</span> <span class="p">=</span> <span class="s2">&#34;1020px&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;--header-height&#34;</span> <span class="p">=</span> <span class="s2">&#34;68px&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;--custom-card-shadow&#34;</span> <span class="p">=</span> <span class="s2">&#34;0 14px 34px -16px rgba(150, 100, 50, 0.28)&#34;</span>
+</span></span></code></pre></div><p><strong>配方 B：紧凑文档风（小圆角、高密度阅读）</strong></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">personal</span><span class="p">.</span><span class="nx">cssVars</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;--radius&#34;</span> <span class="p">=</span> <span class="s2">&#34;6px&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;--main-width&#34;</span> <span class="p">=</span> <span class="s2">&#34;860px&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;--nav-width&#34;</span> <span class="p">=</span> <span class="s2">&#34;1100px&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;--header-height&#34;</span> <span class="p">=</span> <span class="s2">&#34;54px&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;--custom-card-shadow&#34;</span> <span class="p">=</span> <span class="s2">&#34;none&#34;</span>
+</span></span></code></pre></div><p><strong>配方 C：宽幅代码/表格风（适合长代码与技术文档）</strong></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">personal</span><span class="p">.</span><span class="nx">cssVars</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;--radius&#34;</span> <span class="p">=</span> <span class="s2">&#34;10px&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;--main-width&#34;</span> <span class="p">=</span> <span class="s2">&#34;960px&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;--nav-width&#34;</span> <span class="p">=</span> <span class="s2">&#34;1160px&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;--header-height&#34;</span> <span class="p">=</span> <span class="s2">&#34;60px&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;--custom-card-shadow&#34;</span> <span class="p">=</span> <span class="s2">&#34;0 6px 16px -12px rgba(0, 0, 0, 0.2)&#34;</span>
+</span></span></code></pre></div><h4 id="首页信息卡homeinfoparams的边距与圆角专用变量">首页信息卡（homeInfoParams）的边距与圆角专用变量<a hidden class="anchor" aria-hidden="true" href="#首页信息卡homeinfoparams的边距与圆角专用变量">#</a></h4>
+<p>PaperMod 原版的 <code>.home-info</code> 复用了 <code>.first-entry</code> 类，只有外边距和 <code>min-height: 320px</code>，<strong>默认没有内边距、背景色和圆角</strong>；如果直接给它加边框，就会变成一个直角细框、文字紧贴边框。我们在 <code>assets/css/extended/20-components.css</code> 中专门补齐了 <code>.home-info</code> 的卡片样式（背景色、圆角、内外边距、列表行距，并把卡片内容区改回正常 <code>display: block</code>），并把最常用的 5 个参数放进了 <code>hugo.toml</code> 的 <code>[params.personal.cssVars]</code> 供你直接改：</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">CSS 变量名（在 <code>cssVars</code> 中修改）</th>
+					<th style="text-align: left">本站当前值</th>
+					<th style="text-align: left">控制什么</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><code>--home-info-radius</code></td>
+					<td style="text-align: left"><code>18px</code></td>
+					<td style="text-align: left">首页信息卡圆角（设 <code>0px</code> 恢复直角；普通文章卡片圆角仍由 <code>--radius</code> 控制）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>--home-info-padding-x</code></td>
+					<td style="text-align: left"><code>32px</code></td>
+					<td style="text-align: left">卡片左右<strong>内边距</strong>（文字与卡片左右边框的距离）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>--home-info-padding-y</code></td>
+					<td style="text-align: left"><code>28px</code></td>
+					<td style="text-align: left">卡片上下<strong>内边距</strong>（标题/底部图标与卡片上下边框的距离）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>--home-info-margin-top</code></td>
+					<td style="text-align: left"><code>28px</code></td>
+					<td style="text-align: left">卡片与顶部导航栏之间的<strong>外边距</strong></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>--home-info-margin-bottom</code></td>
+					<td style="text-align: left"><code>36px</code></td>
+					<td style="text-align: left">卡片与下方文章列表之间的<strong>外边距</strong></td>
+			</tr>
+	</tbody>
+</table>
+<p>补充细节：卡片背景色改 <code>20-components.css</code> 里的 <code>--home-info-bg</code>（浅色默认 <code>var(--paper)</code>、深色默认 <code>var(--entry)</code>）；屏幕宽度 <code>≤ 768px</code> 时 CSS 会自动把内边距收紧到 <code>20px</code>、圆角略微缩小，手机上看不会浪费横向空间。另外我们为欢迎卡关掉了鼠标悬停上浮效果，阅读时卡片更稳。</p>
+<h4 id="profile-mode-名片卡profilemode的边距与圆角专用变量">Profile Mode 名片卡（profileMode）的边距与圆角专用变量<a hidden class="anchor" aria-hidden="true" href="#profile-mode-名片卡profilemode的边距与圆角专用变量">#</a></h4>
+<p>当你把 <code>profileMode.enabled</code> 设为 <code>true</code> 时，首页显示的不再是文章流，而是个人名片卡（<code>.profile_inner</code>）。主题原版的 <code>.profile_inner</code> 只是无边框、无背景、无内边距的居中 Flex 容器，我们同样把它包装成了一张暖纸卡片（带头像柔光环、主/副按钮配色与窄屏全宽按钮），并提供独立的 CSS 变量（在 <code>hugo.toml</code> 的 <code>[params.personal.cssVars]</code> 中修改）：</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">CSS 变量名</th>
+					<th style="text-align: left">本站当前值</th>
+					<th style="text-align: left">控制什么</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><code>--profile-card-radius</code></td>
+					<td style="text-align: left"><code>24px</code></td>
+					<td style="text-align: left">名片卡圆角（设 <code>0px</code> 为直角）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>--profile-card-padding-x</code></td>
+					<td style="text-align: left"><code>48px</code></td>
+					<td style="text-align: left">名片卡左右内边距</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>--profile-card-padding-y</code></td>
+					<td style="text-align: left"><code>40px</code></td>
+					<td style="text-align: left">名片卡上下内边距</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>--profile-card-margin-top</code> / <code>--profile-card-margin-bottom</code></td>
+					<td style="text-align: left"><code>28px</code> / <code>36px</code></td>
+					<td style="text-align: left">名片卡与顶部导航、页脚之间的外边距</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>--profile-card-max-width</code></td>
+					<td style="text-align: left"><code>680px</code></td>
+					<td style="text-align: left">名片卡最大宽度（超出后在屏幕正中居中）</td>
+			</tr>
+	</tbody>
+</table>
+<p>名片卡背景色由 CSS 中的 <code>--profile-card-bg</code> 控制；按钮文字默认排第一的是暖橙强调色主按钮（改按钮顺序即可切换哪个是主按钮），窄屏（<code>≤ 680px</code>）下按钮会自动变成纵向全宽排列。</p>
+<h3 id="33-第三层模板覆盖与钩子改-html-结构与交互">3.3 第三层：模板覆盖与钩子（改 HTML 结构与交互）<a hidden class="anchor" aria-hidden="true" href="#33-第三层模板覆盖与钩子改-html-结构与交互">#</a></h3>
+<p>当你想改变页面结构（比如在文章末尾加模块）时，有两种做法：</p>
+<ul>
+<li><strong>优先用主题预留的 extend 钩子</strong>（本项目 <code>extend_*</code> 三个文件）：<code>themes/PaperMod/layouts/</code> 里这些文件本身就是只有注释的空文件，专门等你去 <code>layouts/_partials/</code> 下新建同名文件填充内容。</li>
+<li><strong>非用不可时才完整覆盖主题 partial</strong>：例如在 <code>layouts/_partials/post_meta.html</code> 放一份你修改后的完整模板（建议先复制主题同名文件作为起点再改），或者像我们对 <code>collapse.html</code>、<code>404.html</code> 做的那样。</li>
+</ul>
+<p>例如想把社交图标链接 <code>mailto:</code> 改为当前窗口打开（去掉 <code>target=&quot;_blank&quot;</code>）：在 <code>layouts/_partials/</code> 新建 <code>social_icons.html</code>，复制主题文件后把 <code>target=&quot;_blank&quot;</code> 改为 <code>{{ if hasPrefix .url &quot;http&quot; }}target=&quot;_blank&quot;{{ end }}</code> 即可。同理，想加自定义社交 SVG 图标，可以复制 <code>themes/PaperMod/layouts/_partials/svg.html</code> 到 <code>layouts/_partials/svg.html</code>，仿照里面的 <code>{{- else if (eq $icon_name &quot;github&quot;) -}}</code> 分支在末尾添加自己的分支，再在 <code>[[params.socialIcons]]</code> 里把 <code>name</code> 写成你的分支名。</p>
+<h2 id="4-深度交互魔改原理拆解">4. 深度交互魔改原理拆解<a hidden class="anchor" aria-hidden="true" href="#4-深度交互魔改原理拆解">#</a></h2>
+<h3 id="41-首屏恢复阅读偏好避免闪烁-fouc">4.1 首屏恢复阅读偏好（避免闪烁 FOUC）<a hidden class="anchor" aria-hidden="true" href="#41-首屏恢复阅读偏好避免闪烁-fouc">#</a></h3>
+<p>右下角的小工具提供：<code>A-</code> / <code>A</code> / <code>A+</code>（三档字号）和 <code>黑体 / 宋体</code> 切换（切换正文字体栈 <code>--font-sans</code> / <code>--font-serif</code>）。</p>
+<ul>
+<li>点击按钮时，JS 修改 <code>&lt;html data-reading-font=&quot;serif&quot; data-reading-size=&quot;large&quot;&gt;</code> 并写入 <code>localStorage</code>。</li>
+<li>CSS 里定义 <code>html[data-reading-font=&quot;serif&quot;] { --reading-font: var(--font-serif) }</code> 与 <code>html[data-reading-size=&quot;large&quot;] { --reading-scale: 1.14 }</code>，作用于 <code>.md-content</code>（<strong>只放大/换字体正文，不把导航和代码块撑变形</strong>）。</li>
+<li><code>extend_head.html</code> 中有一段极短的同步 <code>&lt;script&gt;</code>，在浏览器画正文之前从 <code>localStorage</code> 把这两个属性重新挂到 <code>&lt;html&gt;</code> 上，所以翻页或刷新时字体/字号不会先跳一下再变回去。</li>
+<li>隐私模式下 <code>localStorage</code> 可能抛异常，我们用 <code>try { ... } catch (e) {}</code> 包裹，保证脚本永不报错中断。</li>
+</ul>
+<h3 id="42-阅读进度条的性能写法">4.2 阅读进度条的性能写法<a hidden class="anchor" aria-hidden="true" href="#42-阅读进度条的性能写法">#</a></h3>
+<p><code>#reading-progress-bar</code> 宽度固定 <code>100%</code>，JS 只修改 <code>transform: scaleX(0~1)</code> 并设置 <code>transform-origin: 0 50%</code>。相比修改 <code>style.width</code>，<code>transform</code> 只触发 GPU 合成层变换，不会引起页面回流重排；同时配合 <code>requestAnimationFrame</code> 节流与 <code>{ passive: true }</code> 滚动监听，长文滚动依然顺滑。</p>
+<h3 id="43-踩坑实录papermod-的-partialcached-footerhtml-陷阱">4.3 踩坑实录：PaperMod 的 <code>partialCached &quot;footer.html&quot;</code> 陷阱<a hidden class="anchor" aria-hidden="true" href="#43-踩坑实录papermod-的-partialcached-footerhtml-陷阱">#</a></h3>
+<p>这是一个如果你不看源码很难发现的坑，讲清楚它能帮你避开大量「灵异现象」：</p>
+<p>PaperMod 的 <code>themes/PaperMod/layouts/baseof.html</code> 第 28 行长这样：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go-html-template" data-lang="go-html-template"><span class="line"><span class="cl"><span class="cp">{{</span><span class="w"> </span><span class="nx">partialCached</span><span class="w"> </span><span class="s">&#34;footer.html&#34;</span><span class="w"> </span><span class="na">.</span><span class="w"> </span><span class="na">.Layout</span><span class="w"> </span><span class="na">.Kind</span><span class="w"> </span><span class="o">(</span><span class="na">.Param</span><span class="w"> </span><span class="s">&#34;hideFooter&#34;</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="na">.Param</span><span class="w"> </span><span class="s">&#34;ShowCodeCopyButtons&#34;</span><span class="o">)</span><span class="w"> </span><span class="cp">-}}</span>
+</span></span></code></pre></div><p>意思是：<strong><code>footer.html</code>（连同它内部调用的 <code>extend_footer.html</code>）的渲染结果会按「布局 + 页面类型」缓存并跨页面复用！</strong></p>
+<ul>
+<li>如果你在 <code>extend_footer.html</code> 里写 <code>{{ if .Page.Store.Get &quot;hasMermaid&quot; }}&lt;script src=&quot;mermaid.min.js&quot;&gt;...{{ end }}</code>，会发生什么？
+<ul>
+<li>假设第 1 个渲染的普通文章页没有图表，缓存下来的 footer 就不含 Mermaid 脚本；接着第 2 个有图表的文章页直接复用第 1 个的缓存——<strong>第 2 篇文章的 Mermaid 图表永远不会加载脚本</strong>！</li>
+<li>反过来第 1 个有图表，后面所有普通文章页都会白白加载 3.4MB 的 Mermaid 脚本。</li>
+</ul>
+</li>
+</ul>
+<p><strong>我们的解法（既绕开缓存又节省流量）</strong>：<code>extend_footer.html</code> 对每篇文章输出<strong>完全相同</strong>的一小段原生 JS——它在浏览器端用 <code>document.querySelectorAll(&quot;.mermaid&quot;)</code> 检查当前页面 DOM 里有没有图表容器：</p>
+<ul>
+<li>有 <code>.mermaid</code> 元素 → 动态 <code>document.createElement(&quot;script&quot;)</code> 加载本地 <code>/js/vendor/mermaid.min.js</code> 并调用 <code>mermaid.run()</code> 渲染；点主题切换按钮时还能用新配色重新绘制 SVG（浅色用 warm-paper 米白底橙描边 <code>themeVariables</code>，深色用暖咖底亮橙描边）。</li>
+<li>没有 <code>.mermaid</code> 元素 → <strong>根本不发起这个 JS 请求</strong>，3.4MB 流量全省了。</li>
+</ul>
+<p>此外我们给 <code>render-codeblock-mermaid.html</code> 中的 <code>{{ .Inner }}</code> <strong>故意不加 <code>safeHTML</code></strong>：让 Go 模板把 <code>&lt;</code>、<code>&gt;</code> 默认转义为 <code>&amp;lt;</code>、<code>&amp;gt;</code>（防 XSS），浏览器里 Mermaid 读取元素 <code>textContent</code> 时会自动还原成原始符号——安全又准确。</p>
+<blockquote>
+<p>如果你想在<strong>服务端</strong>按页面条件注入 <code>&lt;script&gt;</code> 标签，请把它写在 <code>extend_head.html</code> 中（<code>head.html</code> 没有被 <code>partialCached</code> 缓存，还记得 <code>extend_head.html</code> 里那句 <code>{{ $noop := .Content }}</code> 吗？它会先强制渲染正文触发渲染钩子填充 <code>.Store</code>，然后再判断 <code>.Store.Get &quot;hasMath&quot;</code>，KaTeX CSS 就是这样做到只给含公式页面加载的）。</p>
+</blockquote>
+<h3 id="44-中文字数与阅读时长口径为什么和主题默认不一样">4.4 中文字数与阅读时长口径（为什么和主题默认不一样）<a hidden class="anchor" aria-hidden="true" href="#44-中文字数与阅读时长口径为什么和主题默认不一样">#</a></h3>
+<p>我们在 <code>extend_post_content.html</code> 里用正则去掉非汉字再统计长度：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go-html-template" data-lang="go-html-template"><span class="line"><span class="cl"><span class="cp">{{</span><span class="w"> </span><span class="nx">$hanOnly</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">replaceRE</span><span class="w"> </span><span class="s">&#34;[^\\p{Han}]&#34;</span><span class="w"> </span><span class="s">&#34;&#34;</span><span class="w"> </span><span class="na">.Plain</span><span class="w"> </span><span class="cp">}}</span>
+</span></span><span class="line"><span class="cl"><span class="cp">{{</span><span class="w"> </span><span class="nx">$hanCount</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">len</span><span class="w"> </span><span class="o">(</span><span class="nx">split</span><span class="w"> </span><span class="nx">$hanOnly</span><span class="w"> </span><span class="s">&#34;&#34;</span><span class="o">)</span><span class="w"> </span><span class="cp">}}</span>
+</span></span><span class="line"><span class="cl"><span class="cp">{{</span><span class="w"> </span><span class="nx">$minutes</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">int</span><span class="w"> </span><span class="o">(</span><span class="nx">math</span><span class="na">.Max</span><span class="w"> </span><span class="nx">1</span><span class="w"> </span><span class="o">(</span><span class="nx">div</span><span class="w"> </span><span class="o">(</span><span class="nx">add</span><span class="w"> </span><span class="nx">$hanCount</span><span class="w"> </span><span class="nx">399</span><span class="o">)</span><span class="w"> </span><span class="nx">400</span><span class="o">))</span><span class="w"> </span><span class="cp">}}</span>
+</span></span></code></pre></div><ul>
+<li>为什么用 <code>split $hanOnly &quot;&quot;</code> 再 <code>len</code>？因为 Go 模板中直接对字符串 <code>len</code> 得到的是 <strong>UTF-8 字节数</strong>（一个汉字 3 字节），而 <code>strings.Split(s, &quot;&quot;)</code> 会按字符（rune）切分，得到真正的汉字个数。</li>
+<li><code>div (add $hanCount 399) 400</code> 是两个整数相除的<strong>向上取整</strong>写法（保证不足 400 字也有 1 分钟）。</li>
+<li>下方括号里同时打印了 Hugo 内置的 <code>.WordCount</code> 与 <code>.ReadingTime</code>，方便你对比：Hugo 内置 <code>.ReadingTime</code> 按西方语言阅读速度折算，数值往往偏短；你可以按自己喜好把公式里的 <code>400</code> 改成 <code>300</code>（慢读）或 <code>500</code>（快读）。</li>
+</ul>
+<h2 id="5-自定义-shortcode-开发教程与清单">5. 自定义 Shortcode 开发教程与清单<a hidden class="anchor" aria-hidden="true" href="#5-自定义-shortcode-开发教程与清单">#</a></h2>
+<h3 id="51-本站自定义-shortcode-速查">5.1 本站自定义 Shortcode 速查<a hidden class="anchor" aria-hidden="true" href="#51-本站自定义-shortcode-速查">#</a></h3>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">短代码</th>
+					<th style="text-align: left">参数（命名 / 位置）</th>
+					<th style="text-align: left">示例写法（网页上显示的即干净语法，可直接复制）</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><code>callout</code></td>
+					<td style="text-align: left"><code>type</code>（info/tip/warning/danger/note）或第 1 位置参数；<code>title</code> 或第 2 位置参数</td>
+					<td style="text-align: left"><code>{{&lt; callout type=&quot;tip&quot; title=&quot;注意&quot; &gt;}}正文{{&lt; /callout &gt;}}</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>badge</code></td>
+					<td style="text-align: left"><code>text</code> 或第 1 参数；<code>color</code>（orange/blue/green/pink/purple/gray）或第 2 参数</td>
+					<td style="text-align: left"><code>{{&lt; badge &quot;进行中&quot; &quot;orange&quot; &gt;}}</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>collapse</code></td>
+					<td style="text-align: left"><code>summary</code> / <code>title</code> / 第 1 参数；<code>open</code>（或兼容主题的 <code>openByDefault</code>）</td>
+					<td style="text-align: left"><code>{{&lt; collapse &quot;展开看答案&quot; &gt;}}答案内容{{&lt; /collapse &gt;}}</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>timeline</code></td>
+					<td style="text-align: left"><code>data</code>（<code>data/timelines/</code> 下的文件名，不带扩展名）</td>
+					<td style="text-align: left"><code>{{&lt; timeline data=&quot;learning&quot; &gt;}}</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>kbd</code></td>
+					<td style="text-align: left">第 1 参数：<code>+</code> 分隔的按键字符串</td>
+					<td style="text-align: left"><code>{{&lt; kbd &quot;Ctrl + Shift + S&quot; &gt;}}</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><code>imgproc</code></td>
+					<td style="text-align: left"><code>src</code>（页面包或 <code>assets/</code> 图片名）、<code>width</code>（默认 640）、<code>format</code>（默认 webp）、<code>alt</code>、<code>caption</code></td>
+					<td style="text-align: left"><code>{{&lt; imgproc src=&quot;diagram.png&quot; width=&quot;640&quot; &gt;}}</code></td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p>表格里的示例在网页上呈现的就是不带 <code>/*</code> 的正常短代码文本，可以直接复制到你自己的文章里使用。比如下面两个徽章就是真正运行出来的效果：</p>
+</blockquote>
+<p><span class="badge badge-green">可正常使用</span>
+ <kbd class="kbd">Ctrl</kbd><span class="kbd-plus">+</span><kbd class="kbd">S</kbd></p>
+<h3 id="52-模板里用到了哪些核心-api">5.2 模板里用到了哪些核心 API<a hidden class="anchor" aria-hidden="true" href="#52-模板里用到了哪些核心-api">#</a></h3>
+<ul>
+<li><code>.Get 0</code> / <code>.Get &quot;title&quot;</code>：读取参数（位置参数和命名参数二选一混写时 Hugo 会报错：同一次调用里要么全用位置参数，要么全用命名参数！）。</li>
+<li><code>.Get &quot;open&quot;</code> 而不是 <code>isset .Params &quot;open&quot;</code>：位置参数调用时 <code>.Params</code> 是切片、命名参数调用时是字典，直接对 <code>.Params</code> 用 <code>isset &quot;字符串键&quot;</code> 会报类型错误；<code>.Get</code> 会自动兼容两种形态。</li>
+<li><code>.Inner | $.Page.RenderString (dict &quot;display&quot; &quot;block&quot;)</code>：把短代码包裹的 Markdown 渲染成 HTML（并且保留内部嵌套的其他 Shortcode！）。注意 <code>$.Page</code> 前面的 <code>$</code> 表示根上下文变量，防止在 <code>range</code> 循环内部调用时 <code>.</code> 已经变成别的对象。</li>
+<li><strong>要不要写 <code>.Inner</code> 决定了短代码能不能单标签调用</strong>（本次搭建真实踩坑经验）：只要模板里出现了 <code>.Inner</code>，Hugo 的解析器就认为它是「可包裹内容」的短代码，要求调用时<strong>要么写闭合标签</strong> <code>{{&lt; /名字 &gt;}}</code>，<strong>要么写成 <code>/&gt;</code> 结尾的自闭合形式</strong> <code>{{&lt; badge &quot;x&quot; / &gt;}}</code>（去掉里面空格写成 <code>&lt;badge ... /&gt;</code>）。像 <code>badge</code>、<code>kbd</code>、<code>timeline</code>、<code>imgproc</code> 这种只用 <code>.Get</code> 参数、模板里完全不提 <code>.Inner</code> 的短代码，直接写单标签 <code>{{&lt; badge &quot;x&quot; &gt;}}</code> 就不会干扰外层 <code>callout</code> / <code>collapse</code> 的闭合配对。</li>
+<li><code>hugo.Data</code>（不是旧版的 <code>site.Data</code>）：读取 <code>data/</code> 目录文件。注意旧写法 <code>.Site.Data</code> 自 Hugo v0.156.0 起弃用并被移除，v0.173 里写它会直接报 deprecated 错误！例如 <code>timeline.html</code> 里用 <code>index (index hugo.Data &quot;timelines&quot;) $key</code> 取出对应 YAML；你可以自己在 <code>data/timelines/</code> 下新建一个 <code>habits.yaml</code>，写上 <code>title</code> 和 <code>items</code>（含 <code>date</code>、<code>title</code>、<code>tag</code>、<code>type</code>、<code>description</code>），然后在文章里写 <code>{{&lt; timeline data=&quot;habits&quot; &gt;}}</code> 就能生成一条全新的时间线！</li>
+</ul>
+<h3 id="53-动手练习5-分钟自己写一个剧透遮罩短代码">5.3 动手练习：5 分钟自己写一个「剧透遮罩」短代码<a hidden class="anchor" aria-hidden="true" href="#53-动手练习5-分钟自己写一个剧透遮罩短代码">#</a></h3>
+<p>按下面三步操作，你会亲眼看到自己的模板出现在文章里：</p>
+<ol>
+<li>
+<p>新建文件 <code>layouts/_shortcodes/spoiler.html</code>，内容写：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-go-html-template" data-lang="go-html-template"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;spoiler-box&#34;</span> <span class="na">title</span><span class="o">=</span><span class="s">&#34;点击文字查看剧透&#34;</span> <span class="na">onclick</span><span class="o">=</span><span class="s">&#34;this.classList.toggle(&#39;revealed&#39;)&#34;</span> <span class="na">style</span><span class="o">=</span><span class="s">&#34;cursor:pointer;&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;spoiler-text&#34;</span><span class="p">&gt;</span><span class="cp">{{</span><span class="w"> </span><span class="na">.Inner</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="na">$.Page.RenderString</span><span class="w"> </span><span class="cp">}}</span><span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span></span></code></pre></div></li>
+<li>
+<p>在 <code>assets/css/extended/20-components.css</code> 末尾追加样式：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-css" data-lang="css"><span class="line"><span class="cl"><span class="p">.</span><span class="nc">spoiler-text</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">background</span><span class="p">:</span> <span class="nf">var</span><span class="p">(</span><span class="o">--</span><span class="kc">ink</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="k">color</span><span class="p">:</span> <span class="kc">transparent</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">border-radius</span><span class="p">:</span> <span class="mi">4</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">padding</span><span class="p">:</span> <span class="mi">0</span> <span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">transition</span><span class="p">:</span> <span class="kc">color</span> <span class="mf">0.2</span><span class="kt">s</span> <span class="kc">ease</span><span class="p">,</span> <span class="k">background</span> <span class="mf">0.2</span><span class="kt">s</span> <span class="kc">ease</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">user-select</span><span class="p">:</span> <span class="kc">none</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nc">spoiler-box</span><span class="p">.</span><span class="nc">revealed</span> <span class="p">.</span><span class="nc">spoiler-text</span><span class="o">,</span>
+</span></span><span class="line"><span class="cl"><span class="p">.</span><span class="nc">spoiler-text</span><span class="p">:</span><span class="nd">hover</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">color</span><span class="p">:</span> <span class="nf">var</span><span class="p">(</span><span class="o">--</span><span class="kc">ink</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="k">background</span><span class="p">:</span> <span class="nb">rgba</span><span class="p">(</span><span class="mi">217</span><span class="p">,</span> <span class="mi">124</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mf">0.18</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="k">user-select</span><span class="p">:</span> <span class="kc">auto</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div></li>
+<li>
+<p>新建一篇草稿测试（或加到已有文章末尾）：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-markdown" data-lang="markdown"><span class="line"><span class="cl">{{&lt; callout type=&#34;note&#34; title=&#34;剧透测试&#34; &gt;}}
+</span></span><span class="line"><span class="cl">这部电影真正的凶手是：{{&lt; spoiler &gt;}}隔壁看似老实的园丁{{&lt; /spoiler &gt;}}！（鼠标移上去或点击显示）
+</span></span><span class="line"><span class="cl">{{&lt; /callout &gt;}}
+</span></span></code></pre></div></li>
+</ol>
+<blockquote>
+<p>上面 Markdown 代码框里直接复制出来的就是可正常执行的短代码（源文件里加了防执行转义符而已）。另外提醒：这是纯前端 CSS 遮罩，只防手滑，不算真正的内容加密。</p>
+</blockquote>
+<h2 id="6-数学公式深度个性化宏容错与无-js">6. 数学公式深度个性化（宏、容错与无 JS）<a hidden class="anchor" aria-hidden="true" href="#6-数学公式深度个性化宏容错与无-js">#</a></h2>
+<h3 id="61-自定义-latex-宏实测">6.1 自定义 LaTeX 宏实测<a hidden class="anchor" aria-hidden="true" href="#61-自定义-latex-宏实测">#</a></h3>
+<p><code>hugo.toml</code> 中配置了：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">mathMacros</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;\\R&#34;</span> <span class="p">=</span> <span class="s2">&#34;\\mathbb{R}&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;\\bold&#34;</span> <span class="p">=</span> <span class="s2">&#34;\\mathbf{#1}&#34;</span>
+</span></span></code></pre></div><p>（注意在双引号 TOML 字符串里反斜杠写两个 <code>\\</code>，因为 TOML 会把它们解析成一个 <code>\</code> 传给 KaTeX。）</p>
+<p><code>render-passthrough.html</code> 把这张表作为 <code>macros</code> 选项传给 <code>transform.ToMath</code>，因此在正文里你可以直接写短宏而不用每次敲长命令：</p>
+<ul>
+<li>实数集符号：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">R</mi></mrow><annotation encoding="application/x-tex">\R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span>，区间可写 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="double-struck">R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\R^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>，配合宏粗体向量 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">x</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">\bold{x} \in \R^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathbf">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6889em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span>！</li>
+<li>矩阵示例（用宏写单位矩阵）：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold">I</mi><mn>2</mn></msub><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">\bold{I}_2 = \begin{bmatrix}1 &amp; 0 \\ 0 &amp; 1\end{bmatrix}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8361em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbf">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">[</span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.61em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">]</span></span></span></span></span></span></li>
+</ul>
+<blockquote>
+<p>如果删掉某篇文章里的宏或改 <code>mathMacros</code> 导致某个宏失效，构建时也不会全盘崩溃：我们的 <code>render-passthrough.html</code> 使用了 <code>with try (transform.ToMath ...)</code> 捕获错误——用 <code>warnf</code> 在终端打印一条警告（包含具体文件与行号位置），并在网页原位渲染一个带虚线红框的 <code>&lt;code class=&quot;math-fallback&quot;&gt;</code> 显示原始 LaTeX，<strong>其他正常公式和整站构建照常完成</strong>。如果你希望严格模式（一个公式写错立刻终止构建），把 <code>try</code> 改成直接调用 <code>transform.ToMath .Inner $opts</code>（默认 <code>throwOnError = true</code> 即报错即停）。</p>
+</blockquote>
+<h3 id="62-调整-katex-编译参数">6.2 调整 KaTeX 编译参数<a hidden class="anchor" aria-hidden="true" href="#62-调整-katex-编译参数">#</a></h3>
+<p><code>render-passthrough.html</code> 中还可以加的 <code>options</code> 键（来自 Hugo 官方 <code>transform.ToMath</code> 文档）：</p>
+<ul>
+<li><code>output</code>：<code>&quot;htmlAndMathml&quot;</code>（默认，兼顾视觉与屏幕阅读器无障碍 MathML）、<code>&quot;html&quot;</code>（更小，仅视觉 HTML）、<code>&quot;mathml&quot;</code>（原生 MathML，现代浏览器已支持，连 KaTeX CSS 都不需要！）。</li>
+<li><code>strict</code>：<code>&quot;ignore&quot;</code>（本站值，容忍 LaTeX 里一些非严格写法）、<code>&quot;warn&quot;</code>、<code>&quot;error&quot;</code>。</li>
+<li><code>fleqn</code>：<code>true</code> 时块级公式靠左对齐并留 2em 缩进（偏数学教材风格）；默认 <code>false</code> 居中。</li>
+<li><code>errorColor</code>：出错公式文字颜色（默认 <code>#cc0000</code>）。</li>
+</ul>
+<h2 id="7-图片个性化页面包封面与-imgproc">7. 图片个性化：页面包封面与 <code>imgproc</code><a hidden class="anchor" aria-hidden="true" href="#7-图片个性化页面包封面与-imgproc">#</a></h2>
+<p>PaperMod 封面的三种摆放位置及区别：</p>
+<ol>
+<li><strong>Page Bundle 内</strong>（推荐用于图文紧密相关的文章）：例如 <code>content/posts/markdown-kitchen-sink/cover.png</code> 和它的 <code>index.md</code> 放一起，Front Matter 写 <code>cover.image: &quot;cover.png&quot;</code>。图片文件跟着文章目录走，移动/重命名文章目录图片也不丢。</li>
+<li><strong>全局 <code>assets/</code> 内</strong>（多篇文章共用封面图时推荐）：本项目的 4 张封面 PNG 放在 <code>assets/</code> 根目录下，文章里写 <code>cover.image: &quot;cover-feature.png&quot;</code>，就能被 <code>cover.html</code> 匹配并生成响应式 <code>srcset</code>（本项目覆盖的 <code>cover.html</code> 也支持 <code>assets/</code> 子目录下的图片）。</li>
+<li><strong><code>static/</code> 目录或外链</strong>：写 <code>cover.image: &quot;/images/avatar.svg&quot;</code> 或直接 <code>https://...</code>，主题原样引用，不生成 <code>srcset</code>，也不做尺寸处理（SVG 矢量图本身无损缩放，放 <code>static/</code> 正合适）。</li>
+</ol>
+<p><code>imgproc</code> 短代码则是演示「把页面包大图按指定宽度缩放并转码 WebP」的利器（在 <a href="/posts/markdown-kitchen-sink/">页面包实测文章</a> 里能看到真实输出对比），其核心就是 Hugo 图片资源对象的 <code>.Resize &quot;640x webp&quot;</code> 方法。</p>
+<h2 id="8-常用魔改速查食谱拿来即用">8. 常用魔改速查食谱（拿来即用）<a hidden class="anchor" aria-hidden="true" href="#8-常用魔改速查食谱拿来即用">#</a></h2>
+<h3 id="81-关闭开启本站各个增强模块">8.1 关闭/开启本站各个增强模块<a hidden class="anchor" aria-hidden="true" href="#81-关闭开启本站各个增强模块">#</a></h3>
+<p>打开 <code>hugo.toml</code> 的 <code>[params.personal]</code>，下面四个开关独立控制对应功能：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">personal</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">enableProgressBar</span> <span class="p">=</span> <span class="kc">true</span>         <span class="c"># 顶部阅读进度条</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">enableReadingTools</span> <span class="p">=</span> <span class="kc">true</span>        <span class="c"># 右下角字号/字体小工具</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">enableRelatedPosts</span> <span class="p">=</span> <span class="kc">true</span>        <span class="c"># 文末「相关阅读」推荐卡片</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">enableSeriesBox</span> <span class="p">=</span> <span class="kc">true</span>           <span class="c"># 文末「所属系列」文章目录盒</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">enableCustomSummaryMeta</span> <span class="p">=</span> <span class="kc">true</span>   <span class="c"># 正文后分类/系列胶囊与汉字数统计条</span>
+</span></span></code></pre></div><h3 id="82-修改强调色为科技蓝--自然绿一键换色板灵感">8.2 修改强调色为科技蓝 / 自然绿（一键换色板灵感）<a hidden class="anchor" aria-hidden="true" href="#82-修改强调色为科技蓝--自然绿一键换色板灵感">#</a></h3>
+<p>如果你想把 warm-paper 换成内置色板中的 <code>tech-blue</code>（<code>#2f8fd8</code>）或 <code>forest-green</code>（<code>#5d9463</code>），只需编辑 <code>assets/css/extended/10-warm-paper-theme.css</code> 顶部的 <code>:root</code> 里的这几个变量：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-css" data-lang="css"><span class="line"><span class="cl"><span class="p">:</span><span class="nd">root</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="c">/* 以科技蓝为例：改强调色与派生文字色，同时微调底色即可 */</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">--orange</span><span class="p">:</span> <span class="mh">#2f8fd8</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">--orange-strong</span><span class="p">:</span> <span class="mh">#1c6db0</span><span class="p">;</span>   <span class="c">/* 深一点的蓝，保证米白底上文字对比度 */</span>
+</span></span><span class="line"><span class="cl">  <span class="c">/* 或者自然绿：*/</span>
+</span></span><span class="line"><span class="cl">  <span class="c">/* --orange: #5d9463; */</span>
+</span></span><span class="line"><span class="cl">  <span class="c">/* --orange-strong: #417649; */</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><h3 id="83-给文章列表加分类色点">8.3 给文章列表加「分类色点」<a hidden class="anchor" aria-hidden="true" href="#83-给文章列表加分类色点">#</a></h3>
+<p>分类色板变量 <code>--cat-feature</code>、<code>--cat-config</code>、<code>--cat-personal</code>、<code>--cat-markdown</code>、<code>--cat-shortcode</code>、<code>--cat-notes</code> 已经定义在 <code>:root</code> 里，你可以在 <code>20-components.css</code> 中按分类名给链接加色点，例如给标签「功能测试」加暖橙圆点：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-css" data-lang="css"><span class="line"><span class="cl"><span class="c">/* 使用属性选择器匹配标签文字或 href */</span>
+</span></span><span class="line"><span class="cl"><span class="nt">a</span><span class="p">.</span><span class="nc">custom-tag-pill</span><span class="o">[</span><span class="nt">href</span><span class="o">*=</span><span class="s2">&#34;/tags/%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95&#34;</span><span class="o">]</span><span class="p">::</span><span class="nd">before</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">content</span><span class="p">:</span> <span class="s2">&#34;&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">width</span><span class="p">:</span> <span class="mi">7</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">height</span><span class="p">:</span> <span class="mi">7</span><span class="kt">px</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">border-radius</span><span class="p">:</span> <span class="mi">50</span><span class="kt">%</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">background</span><span class="p">:</span> <span class="nf">var</span><span class="p">(</span><span class="o">--</span><span class="n">cat</span><span class="o">-</span><span class="n">feature</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><h2 id="9-调试工具与自检命令">9. 调试工具与自检命令<a hidden class="anchor" aria-hidden="true" href="#9-调试工具与自检命令">#</a></h2>
+<p>当模板报错或样式不对时，这些 Hugo v0.173 自带参数能救命（均为 <code>--help</code> 实测存在的参数）：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># 构建并打印所有模板/路径/i18n 警告（检查翻译缺失或路径冲突）</span>
+</span></span><span class="line"><span class="cl">hugo --printPathWarnings --printI18nWarnings --printUnusedTemplates
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看每个模板的渲染耗时，定位慢模板</span>
+</span></span><span class="line"><span class="cl">hugo --templateMetrics --templateMetricsHints
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 查看合并后真实生效的配置值（比肉眼读 toml 靠谱）</span>
+</span></span><span class="line"><span class="cl">hugo config
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 列出草稿和未来文章</span>
+</span></span><span class="line"><span class="cl">hugo list drafts
+</span></span><span class="line"><span class="cl">hugo list future
+</span></span></code></pre></div><p>浏览器端排查样式：按 <code>F12</code> 打开开发者工具 → 选中元素（如 <code>&lt;html&gt;</code>）→ 在右侧「Computed / 计算样式」面板搜索 <code>--theme</code> 或 <code>--radius</code>，能直接看到当前生效的是哪一个值、被哪条 CSS 规则覆盖，比重启主题猜原因快得多。</p>
+<h2 id="10-小结推荐的安全修改顺序">10. 小结：推荐的安全修改顺序<a hidden class="anchor" aria-hidden="true" href="#10-小结推荐的安全修改顺序">#</a></h2>
+<ol>
+<li>先改 <code>hugo.toml</code>（标题、菜单、<code>params.personal.cssVars</code>、开关）。</li>
+<li>再改 <code>assets/css/extended/</code> 里两个 CSS 文件（颜色、圆角、字体）。</li>
+<li>需要加区块时去改对应的 <code>extend_*.html</code>（内容、文末模块、页脚脚本）。</li>
+<li>最后才复制并覆盖完整的页面模板（如 <code>single.html</code>），并且每次只覆盖一个文件，确认无误后再继续。</li>
+</ol>
+
+  </div><div class="post-info-strip">
+  <div class="post-info-row"><span class="post-info-label">分类</span><a class="custom-tag-pill" href="/categories/%E4%B8%AA%E6%80%A7%E5%8C%96%E9%AD%94%E6%94%B9/">📁 个性化魔改</a>
+  </div>
+  <div class="post-info-row">
+    <span class="post-info-label">系列</span><a class="custom-tag-pill" href="/series/hugo-%E5%AE%9E%E6%88%98%E5%AE%9E%E9%AA%8C%E5%AE%A4/">📚 Hugo 实战实验室</a>
+  </div>
+  <div class="post-info-row post-cjk-stats">
+    📝 正文汉字约 <strong>4998</strong> 字 · 按 400 字/分钟估算阅读约 <strong>13</strong> 分钟
+    <span title="Hugo 内置 WordCount 在 hasCJKLanguage=true 时会统计 CJK 字与非 CJK 单词，内置 ReadingTime 默认按 212 词/分钟计算">（对比 Hugo 内置口径：WordCount=8604，ReadingTime=18 min）</span>
+  </div>
+</div>
+    <nav class="series-box" aria-label="系列文章导航">
+      <h3>📚 所属系列：Hugo 实战实验室（共 3 篇）</h3>
+      <ol class="series-list">
+          <li><a href="/posts/feature-tests/">功能特性可用性测试：逐项验收 Hugo 与 PaperMod</a></li>
+          <li><a href="/posts/configuration-guide/">配置方法详解：hugo.toml、Front Matter 与命令行（v0.173 版）</a></li>
+          <li class="active">高度个性化设置指南：主题换肤、钩子、模板覆盖与 Shortcode 开发 <span class="badge badge-orange">当前篇</span></li>
+      </ol>
+    </nav>
+<section class="related-section" aria-label="相关文章推荐">
+  <h3>🔗 相关阅读（基于标签 / 分类 / 系列相似度计算）</h3>
+  <div class="related-grid">
+    <a class="related-card" href="/posts/shortcode-playground/">
+      <div>
+        <div class="related-card-title">自定义 Shortcode 交互与嵌套测试合集</div>
+        <div class="related-card-summary">集中测试 callout、badge、collapse、timeline、kbd 五种自定义/增 …</div>
+      </div>
+      <div class="related-card-meta">2026-12-24 · 2067 词/字</div>
+    </a>
+    <a class="related-card" href="/posts/configuration-guide/">
+      <div>
+        <div class="related-card-title">配置方法详解：hugo.toml、Front Matter 与命令行（v0.173 版）</div>
+        <div class="related-card-summary">逐项解释本站 hugo.toml、PaperMod 参数、菜单、Taxonomy、搜索 …</div>
+      </div>
+      <div class="related-card-meta">2026-12-21 · 10336 词/字</div>
+    </a>
+    <a class="related-card" href="/posts/feature-tests/">
+      <div>
+        <div class="related-card-title">功能特性可用性测试：逐项验收 Hugo 与 PaperMod</div>
+        <div class="related-card-summary">系统测试 Goldmark 排版、代码高亮、脚注、TOC、内部链接、公式、图表 …</div>
+      </div>
+      <div class="related-card-meta">2026-12-20 · 4588 词/字</div>
+    </a>
+  </div>
+</section>
+
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="http://localhost:1313/tags/css%E5%8F%98%E9%87%8F/">CSS变量</a></li>
+      <li><a href="http://localhost:1313/tags/%E6%A8%A1%E6%9D%BF%E8%A6%86%E7%9B%96/">模板覆盖</a></li>
+      <li><a href="http://localhost:1313/tags/%E9%AD%94%E6%94%B9%E6%8C%87%E5%8D%97/">魔改指南</a></li>
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>Copyright © 2024-now lmdlg000</span> · 
+        主题 PaperMod · 色板 warm-paper · 纯本地构建无外部 CDN · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+<div id="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+<div id="reading-tools" role="group" aria-label="阅读偏好工具">
+  <button type="button" data-size-set="small" title="缩小正文字号" aria-label="缩小正文字号" aria-pressed="false">A-</button>
+  <button type="button" data-size-set="normal" title="恢复默认字号" aria-label="恢复默认字号" aria-pressed="true">A</button>
+  <button type="button" data-size-set="large" title="放大正文字号" aria-label="放大正文字号" aria-pressed="false">A+</button>
+  <button type="button" data-font-toggle title="切换正文霞鹜文楷 GB / 宋体" aria-label="切换正文霞鹜文楷 GB 或宋体" aria-pressed="false">楷体</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+   
+  var barWrap = document.getElementById("reading-progress");
+  var bar = document.getElementById("reading-progress-bar");
+  if (barWrap && bar) {
+    var barTicking = false;
+    function updateBar() {
+      var doc = document.documentElement;
+      var maxScroll = doc.scrollHeight - window.innerHeight;
+      var top = window.pageYOffset || doc.scrollTop || 0;
+      var ratio = maxScroll > 0 ? Math.min(1, Math.max(0, top / maxScroll)) : 0;
+      bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+      barWrap.style.opacity = maxScroll > 40 ? "1" : "0";
+      barTicking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!barTicking) {
+        barTicking = true;
+        window.requestAnimationFrame(updateBar);
+      }
+    }, { passive: true });
+    window.addEventListener("resize", updateBar);
+    updateBar();
+  }
+
+   
+  var tools = document.getElementById("reading-tools");
+  if (tools) {
+    function syncButtons() {
+      var size = document.documentElement.getAttribute("data-reading-size") || "normal";
+      var sizeBtns = tools.querySelectorAll("[data-size-set]");
+      sizeBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-size-set") === size ? "true" : "false");
+      });
+      var isSerif = document.documentElement.getAttribute("data-reading-font") === "serif";
+      var fontBtn = tools.querySelector("[data-font-toggle]");
+      if (fontBtn) {
+        fontBtn.setAttribute("aria-pressed", isSerif ? "true" : "false");
+        fontBtn.textContent = isSerif ? "宋体" : "楷体";
+        fontBtn.title = isSerif ? "当前：衬线宋体系（点击切回霞鹜文楷 GB）仅正文生效" : "当前：霞鹜文楷 GB（点击切换为宋体系）仅正文生效";
+      }
+    }
+    tools.addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      try {
+        if (btn.hasAttribute("data-size-set")) {
+          var s = btn.getAttribute("data-size-set");
+          if (s === "normal") {
+            document.documentElement.removeAttribute("data-reading-size");
+            localStorage.removeItem("reading-size");
+          } else {
+            document.documentElement.setAttribute("data-reading-size", s);
+            localStorage.setItem("reading-size", s);
+          }
+        } else if (btn.hasAttribute("data-font-toggle")) {
+          var cur = document.documentElement.getAttribute("data-reading-font");
+          if (cur === "serif") {
+            document.documentElement.removeAttribute("data-reading-font");
+            localStorage.removeItem("reading-font");
+          } else {
+            document.documentElement.setAttribute("data-reading-font", "serif");
+            localStorage.setItem("reading-font", "serif");
+          }
+        }
+      } catch (err) {   }
+      syncButtons();
+    });
+    syncButtons();
+  }
+
+   
+  var diagrams = Array.prototype.slice.call(document.querySelectorAll(".mermaid"));
+  if (diagrams.length > 0) {
+    var sources = new Map();
+    diagrams.forEach(function (el) { sources.set(el, el.textContent); });
+
+    function isDark() {
+      return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    function palette() {
+      if (isDark()) {
+        return {
+          primaryColor: "#2e2822",
+          primaryTextColor: "#f3ece0",
+          primaryBorderColor: "#e59452",
+          lineColor: "#b3a593",
+          secondaryColor: "#3a3229",
+          tertiaryColor: "#26221e",
+          clusterBkg: "#26221e",
+          clusterBorder: "#3b342b",
+          edgeLabelBackground: "#26221e",
+          nodeTextColor: "#f3ece0"
+        };
+      }
+      return {
+        primaryColor: "#fbf8f1",
+        primaryTextColor: "#2f2a25",
+        primaryBorderColor: "#d97c3c",
+        lineColor: "#8a7f70",
+        secondaryColor: "#f3e6d4",
+        tertiaryColor: "#f7f2e8",
+        clusterBkg: "#fbf8f1",
+        clusterBorder: "#ded4c4",
+        edgeLabelBackground: "#f7f2e8",
+        nodeTextColor: "#2f2a25"
+      };
+    }
+
+    var rendering = false;
+    var needsRerender = false;
+    function renderAll() {
+      if (typeof window.mermaid === "undefined") return;
+      if (rendering) { needsRerender = true; return; }
+      rendering = true;
+
+      window.mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "strict",
+        suppressErrors: true,
+        theme: "base",
+        themeVariables: palette(),
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+      });
+
+      
+      diagrams.forEach(function (el) {
+        el.removeAttribute("data-processed");
+        el.textContent = sources.get(el);
+      });
+
+      try {
+        var result = window.mermaid.run({ nodes: diagrams });
+        Promise.resolve(result).catch(function (err) {
+          console.warn("Mermaid 图表语法提示（不影响其它内容）：", err);
+        }).finally(function () {
+          rendering = false;
+          if (needsRerender) { needsRerender = false; renderAll(); }
+        });
+      } catch (e) {
+        rendering = false;
+        console.warn("Mermaid 渲染异常：", e);
+      }
+    }
+
+    var scriptEl = document.createElement("script");
+    scriptEl.src = "\/js\/vendor\/mermaid.min.js";
+    scriptEl.async = true;
+    scriptEl.onload = renderAll;
+    scriptEl.onerror = function () {
+      diagrams.forEach(function (el) {
+        el.insertAdjacentHTML("afterbegin", '<p class="mermaid-diagram-fallback">本地 Mermaid 脚本加载失败，请检查 static/js/vendor/mermaid.min.js 是否存在。</p>');
+      });
+    };
+    document.body.appendChild(scriptEl);
+
+    var themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      
+      themeBtn.addEventListener("click", function () {
+        setTimeout(renderAll, 0);
+      });
+    }
+  }
+})();
+</script>
+
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

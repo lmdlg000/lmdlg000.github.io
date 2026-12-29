@@ -1,0 +1,69 @@
+{{- /*
+  覆盖 PaperMod 的 cover.html（基于主题原版修改两处，保持其余响应式逻辑一致）：
+  1. 原版对 src / srcset 使用 .Permalink（绝对 URL，受 baseURL 影响），
+     在本地用任意静态服务器预览 public/ 时会请求占位域名 https://example.org/... 导致图片打不开！
+     这里统一改为 .RelPermalink（相对站点根路径），本地与正式部署都能正确加载。
+  2. 原版匹配模式为 "*文件名*"（单个 * 在 glob 中不跨 / 目录分隔符），
+     当 cover.image 写纯文件名而图片放在 assets/ 子目录时匹配不到；
+     这里用 "**" 前缀让 glob 支持跨目录匹配，并在匹配全局资源时优先精确路径或文件名。
+*/ -}}
+{{- with .cxt }}
+{{- if (and .Params.cover.image (not $.isHidden)) }}
+<figure class="entry-cover">
+    {{- $eager := or $.IsSingle $.isFirst }}
+    {{- $loading := cond $eager "eager" "lazy" }}
+    {{- $addLink := (and site.Params.cover.linkFullImages $.IsSingle) }}
+    {{- $prod := (hugo.IsProduction | or (eq site.Params.env "production")) }}
+    {{- $alt := (.Params.cover.alt | default .Params.cover.caption | plainify) }}
+    {{- $responsiveImages := (.Params.cover.responsiveImages | default site.Params.cover.responsiveImages) | default true }}
+
+    {{- $imgName := .Params.cover.image }}
+    {{- $cover := (.Resources.ByType "image").GetMatch (printf "**%s" $imgName) }}
+    {{- if not $cover }}
+        {{- $cover = (resources.ByType "image").GetMatch (printf "**%s" $imgName) }}
+    {{- end }}
+
+    {{- $sizes := (slice "360" "480" "720" "1080" "1500") }}
+    {{- $processableFormats := (slice "jpg" "jpeg" "png" "tif" "bmp" "gif" "webp") }}
+
+    {{- $imgdl := $imgName | absURL }}
+    {{- if $cover }}
+        {{- $imgdl = $cover.RelPermalink }}
+    {{- end }}
+
+    {{- if $addLink }}
+        <a href="{{ $imgdl }}" target="_blank" rel="noopener noreferrer">
+    {{- end }}
+
+    {{- if $cover }}
+        {{- if (and (in $processableFormats $cover.MediaType.SubType) ($responsiveImages) (eq $prod true)) }}
+            <img loading="{{ $loading }}"{{ if $eager }} fetchpriority="high"{{ end }} decoding="async"
+                srcset='{{- range $size := $sizes -}}
+                            {{- if (ge $cover.Width $size) }}
+                                {{- printf "%s %s" (($cover.Resize (printf "%sx" $size)).RelPermalink) (printf "%sw, " $size) }}
+                            {{- end }}
+                        {{- end }}
+                        {{- printf "%s %dw" $cover.RelPermalink $cover.Width }}'
+                src="{{ $cover.RelPermalink }}"
+                sizes="(min-width: 768px) 780px, 100vw"
+                width="{{ $cover.Width }}" height="{{ $cover.Height }}"
+                alt="{{ $alt }}">
+        {{- else }}
+            <img loading="{{ $loading }}"{{ if $eager }} fetchpriority="high"{{ end }} decoding="async" src="{{ $imgdl }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" alt="{{ $alt }}">
+        {{- end }}
+    {{- else }}
+        <img loading="{{ $loading }}"{{ if $eager }} fetchpriority="high"{{ end }} decoding="async" src="{{ $imgdl }}" alt="{{ $alt }}">
+    {{- end }}
+
+    {{- if $addLink }}
+        </a>
+    {{- end }}
+
+    {{- if $.IsSingle }}
+        {{ with .Params.cover.caption -}}
+            <figcaption>{{ . | markdownify }}</figcaption>
+        {{- end }}
+    {{- end }}
+</figure>
+{{- end }}
+{{- end }}

@@ -1,0 +1,27 @@
+{{- /*
+  自定义 Shortcode：callout 提示框
+  用法：
+    {{< callout type="tip" title="自定义标题" >}}正文（支持 **Markdown** 和嵌套 badge 短代码）{{< /callout >}}
+    {{< callout warning "位置参数标题" >}}也可以使用位置参数{{< /callout >}}
+  参数：type = info | tip | warning | danger | note（默认 info）
+*/ -}}
+{{- $type := .Get "type" | default (.Get 0) | default "info" | lower -}}
+{{- if not (in (slice "info" "tip" "warning" "danger" "note") $type) }}{{ $type = "info" }}{{ end -}}
+{{- $defaultTitles := dict "info" "提示" "tip" "小贴士" "warning" "请注意" "danger" "重要警告" "note" "备注" -}}
+{{- $title := .Get "title" | default (.Get 1) | default (index $defaultTitles $type) -}}
+{{- $iconPaths := dict
+  "info"    `<circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r="0.6" fill="currentColor"/>`
+  "tip"     `<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.6 1 1.5 1 2.5h6c0-1 .2-1.9 1-2.5A6 6 0 0 0 12 3z"/>`
+  "warning" `<path d="M10.3 3.8 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="0.5"/>`
+  "danger"  `<circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.5"/>`
+  "note"    `<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="14 3 14 9 20 9"/><line x1="8" y1="13" x2="16" y2="13"/>`
+  -}}
+<div class="callout callout-{{ $type }}" role="note">
+  <div class="callout-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ index $iconPaths $type | safeHTML }}</svg>
+    <span>{{ $title | markdownify }}</span>
+  </div>
+  <div class="callout-body">
+    {{ .Inner | $.Page.RenderString (dict "display" "block") }}
+  </div>
+</div>

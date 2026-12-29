@@ -1,0 +1,37 @@
+{{- /*
+  项目级 extend_head.html（覆盖 themes/PaperMod/layouts/_partials/extend_head.html 的空钩子）
+  插入位置：PaperMod head.html 末尾、主题样式表之后（因此这里的 <style> 优先级能覆盖样式表中的同名变量）。
+  注意：head.html 未被 partialCached 缓存，所以这里按页面 Store 条件加载 KaTeX CSS 是安全的。
+*/ -}}
+
+{{- /* 强制先渲染正文：触发 render-passthrough 钩子中的 .Store.Set "hasMath" true */ -}}
+{{- $noop := .Content -}}
+
+{{- /* 只给真正含数学公式（或 Front Matter 显式写 math = true）的页面加载本地 KaTeX 样式 */ -}}
+{{- if or (.Store.Get "hasMath") (.Param "math") }}
+<link rel="stylesheet" href="{{ "css/vendor/katex.min.css" | relURL }}">
+{{- end }}
+
+{{- /*
+  配置驱动样式：把 hugo.toml 中 [params.personal.cssVars] 的键值直接生成为内联 CSS 变量。
+  注意：直接在 <style> 里写 {{ $k }}: {{ $v }} 会被 Go html/template 的安全过滤器判为未知 CSS 属性而替换成 ZgotmplZ！
+  因此先拼成完整 CSS 字符串，再用 safeCSS 明确标记为可信样式（hugo.toml 属于站点作者自己的可信配置）。
+*/ -}}
+{{- with site.Params.personal.cssVars }}
+{{- $rules := slice -}}
+{{- range $k, $v := . }}
+  {{- $rules = $rules | append (printf "%s: %s" $k $v) -}}
+{{- end }}
+<style id="user-config-css-vars">{{ printf ":root { %s; }" (delimit $rules "; ") | safeCSS }}</style>
+{{- end }}
+
+{{- /* 首屏渲染前恢复用户的「字体 / 字号」偏好，避免页面加载后跳动（FOUC） */ -}}
+<script>
+  try {
+    var rootEl = document.documentElement;
+    var savedFont = localStorage.getItem("reading-font");
+    var savedSize = localStorage.getItem("reading-size");
+    if (savedFont) rootEl.setAttribute("data-reading-font", savedFont);
+    if (savedSize) rootEl.setAttribute("data-reading-size", savedSize);
+  } catch (e) {}
+</script>

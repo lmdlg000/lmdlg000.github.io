@@ -1,0 +1,15 @@
+# 第二条时间线数据：演示同一 Shortcode 读取不同 YAML 数据文件
+title: "新手 30 分钟上手 Hugo（示例学习路线）"
+items:
+  - date: "0 - 5 分钟"
+    title: "跑起来本地预览"
+    tag: "进行中"
+    description: "在项目根目录执行 `hugo server -D`，浏览器打开终端提示的地址（默认 http://localhost:1313）。"
+  - date: "5 - 15 分钟"
+    title: "新建第一篇自己的文章"
+    tag: "待规划"
+    description: "执行 `hugo new content posts/hello.md` 生成草稿，把 `draft` 改成 `false` 并替换正文。"
+  - date: "15 - 30 分钟"
+    title: "换标题、配色和首页模式"
+    tag: "已完成"
+    description: "修改 `hugo.toml` 中的 `title`、`[params.personal.cssVars]` 与 `[params.profileMode] enabled`。"

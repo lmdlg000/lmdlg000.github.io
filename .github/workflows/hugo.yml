@@ -1,0 +1,84 @@
+# ==============================================================================
+# GitHub Pages 部署配置示例（官方 GitHub Actions 方案）
+# 说明：本文件只是放在项目里的示例配置；只有你以后把它推送到 GitHub 仓库、
+#       并在仓库 Settings -> Pages -> Source 选择 "GitHub Actions" 后，它才会在 GitHub 上运行。
+#       本地执行 hugo / hugo server 时 Hugo 完全不会读取这个文件。
+# ==============================================================================
+name: Deploy Hugo site to Pages
+
+# 触发时机：推送到 main 分支时自动构建部署；同时允许在 GitHub 网页 Actions 页手动点击运行
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# GITHUB_TOKEN 权限：使用官方 Pages 部署所需的页面写入与 OIDC 身份令牌权限（无需个人 Access Token 密钥）
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 防止多次连续推送触发并发部署互相覆盖；取消部署队列按顺序排队，取消正在排队的旧任务
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # 第一步：在云端全新环境中安装 Hugo 并生成静态文件
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # 拉取完整提交历史（方便基于提交记录取时间；当前配置用 :fileModTime 非必需，但保留更通用）
+          fetch-depth: 0
+          # 注意：当前 themes/PaperMod 是直接存放源码文件（不是 git submodule），默认即可拉取。
+          # 如果你以后改用 git submodule 安装主题，请取消下一行注释：
+          # submodules: recursive
+
+      - name: Setup GitHub Pages (get base_url)
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Install Hugo CLI
+        uses: peaceiris/actions-hugo@v3
+        with:
+          # 与本地测试一致的 Hugo 版本（PaperMod 要求 >= 0.158.0）
+          hugo-version: '0.173.2'
+          # PaperMod 是纯 CSS 主题，不需要 SCSS/Dart Sass，因此无需 extended 版本
+          extended: false
+
+      - name: Build with Hugo
+        env:
+          # 构建环境设为 production，让 PaperMod 输出正式 meta/robots 与响应式封面图
+          HUGO_ENVIRONMENT: production
+          HUGO_ENV: production
+        run: |
+          hugo \
+            --gc \
+            --minify \
+            --baseURL "${{ steps.pages.outputs.base_url }}/" \
+            --destination ./public
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  # 第二步：把构建产物发布到 GitHub Pages（使用官方 OIDC 部署机制）
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

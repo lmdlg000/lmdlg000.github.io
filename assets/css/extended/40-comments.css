@@ -1,0 +1,153 @@
+/* ==========================================================================
+   utterances 评论区（GitHub Issues 驱动）
+   配合 layouts/_partials/comments.html 使用；颜色全部取 warm-paper 变量，
+   浅色 / 深色自动跟随站点主题，无需单独写深色覆盖。
+   ========================================================================== */
+
+.comments-section {
+  margin-top: 2.4rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+}
+
+.comments-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  margin: 0 0 0.9rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--primary);
+}
+
+.comments-hint {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--secondary);
+}
+
+.comments-hint a,
+.comments-setup-notice a {
+  color: var(--link-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- iframe 容器：保持与文章卡片一致的暖纸卡片外观 ---------- */
+.utterances-container {
+  position: relative;
+  min-height: 190px;
+  padding: 0.75rem;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--custom-card-shadow, 0 6px 18px -14px rgba(90, 68, 40, 0.2));
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.utterances-container.is-loading,
+.utterances-container.is-ready {
+  background: transparent;
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.utterances-container.is-ready {
+  min-height: 0;
+  padding: 0;
+  border-color: transparent;
+}
+
+/* iframe 就绪后隐藏本地占位文字，只保留 utterances 自己的界面 */
+.utterances-container.is-ready > .comments-status {
+  display: none;
+}
+
+.comments-status {
+  margin: 0;
+  padding: 2.6rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--secondary);
+}
+
+.utterances-container.is-loading > .comments-status {
+  padding: 2.6rem 1rem;
+}
+
+.utterances-container.is-error {
+  border-color: rgba(217, 124, 60, 0.55);
+}
+
+.utterances-container.is-error > .comments-status {
+  color: var(--orange-strong);
+}
+
+/* utterances 注入的 iframe（部分情况下会带内联 width，这里强制铺满卡片宽度） */
+.utterances-container iframe.utterances-frame {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  border: 0;
+  border-radius: var(--radius);
+  color-scheme: light;
+}
+
+/* ---------- 未配置真实仓库时的本地配置提示（不加载任何第三方脚本） ---------- */
+.comments-setup-notice {
+  padding: 1rem 1.25rem;
+  background: var(--paper);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--content);
+}
+
+:root[data-theme="dark"] .comments-setup-notice {
+  background: var(--entry);
+}
+
+.comments-setup-notice p {
+  margin: 0.45rem 0;
+}
+
+.comments-setup-title {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.comments-setup-notice ol {
+  margin: 0.5rem 0 0.6rem;
+  padding-inline-start: 1.4em;
+}
+
+.comments-setup-notice li {
+  margin: 0.3rem 0;
+}
+
+.comments-setup-notice code {
+  padding: 0.1em 0.4em;
+  font-size: 0.86em;
+  background: var(--code-bg);
+  color: var(--code-inline-fg);
+  border-radius: 5px;
+}
+
+.comments-setup-tip {
+  font-size: 0.85rem;
+  color: var(--secondary);
+}
+
+@media (max-width: 768px) {
+  .comments-section {
+    margin-top: 1.9rem;
+    padding-top: 1.2rem;
+  }
+  .comments-setup-notice {
+    padding: 0.85rem 1rem;
+  }
+}

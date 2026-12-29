@@ -1,0 +1,183 @@
+{{- /*
+  项目级 comments.html（覆盖 PaperMod 空钩子）
+  调用位置：single.html 文末 </article> 之前，仅当 .Param "comments" 为真时调用。
+
+  接入的是 utterances：基于 GitHub Issues 的无后端评论系统。
+  工作原理：页面加载 https://utteranc.es/client.js，脚本在容器内插入一个 iframe，
+  用户用 GitHub 账号授权后，评论以 Issue 的形式存进配置的仓库。
+  工作前提（缺一不可）：
+    1) [params] comments = true
+    2) [params.utterances] enable = true，repo 填真实公开仓库 "owner/repo"
+    3) 在该仓库上安装 utterances App：https://github.com/apps/utterances
+    4) 站点通过 http(s) 访问（utteranc.es 不接受 file:// 页面）
+
+  设计要点：
+    - 保持“示例占位仓库”时只显示本地配置提示，不加载任何第三方脚本，避免演示站报错。
+    - lazy = true 时用 IntersectionObserver 滚动到评论区附近才加载 client.js，首屏零额外请求。
+    - syncTheme = true 时通过 MutationObserver 监听 html[data-theme]，实时 postMessage 切换 iframe 主题。
+*/ -}}
+
+{{- $u := site.Params.utterances | default dict -}}
+{{- if and $u.enable (.Param "comments") -}}
+  {{- $sections := $u.sections | default (slice "posts") -}}
+  {{- if in $sections .Section -}}
+    {{- $repo := strings.TrimSpace ($u.repo | default "") -}}
+    {{- $placeholders := slice "" "owner/repo" "example/hugo-demo" "your-name/your-repo" -}}
+    {{- $validRepo := gt (len (findRE `^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$` $repo)) 0 -}}
+    {{- $configured := and $validRepo (not (in $placeholders $repo)) -}}
+    {{- $issueTerm := $u.issueTerm | default "pathname" -}}
+    {{- $label := $u.label | default "" -}}
+    {{- $theme := $u.theme | default "preferred-color-scheme" -}}
+    {{- /* 注意：不能用 `default true`，Hugo 的 default 会把显式写下的 false 当成空值而回退为 true */ -}}
+    {{- $syncTheme := true -}}
+    {{- if isset $u "syncTheme" }}{{ $syncTheme = index $u "syncTheme" }}{{ end -}}
+    {{- $lazy := true -}}
+    {{- if isset $u "lazy" }}{{ $lazy = index $u "lazy" }}{{ end -}}
+    {{- $crossorigin := $u.crossorigin | default "anonymous" -}}
+
+<section id="comments" class="comments-section" aria-labelledby="comments-title">
+  <h3 id="comments-title" class="comments-heading">
+    <span>💬 留言讨论</span>
+    <span class="comments-hint">由 <a href="https://utteranc.es" target="_blank" rel="noopener noreferrer">utterances</a> 驱动 · 使用 GitHub 账号登录，评论以 Issue 形式保存在仓库中</span>
+  </h3>
+
+  {{- if $configured }}
+  <div
+    id="utterances-host"
+    class="utterances-container"
+    data-repo="{{ $repo }}"
+    data-issue-term="{{ $issueTerm }}"
+    data-label="{{ $label }}"
+    data-theme="{{ $theme }}"
+    data-sync-theme="{{ $syncTheme }}"
+    data-lazy="{{ $lazy }}"
+    data-crossorigin="{{ $crossorigin }}"
+  >
+    <p class="comments-status" role="status" aria-live="polite">即将加载评论区…（首次使用需登录 GitHub 授权 utterances）</p>
+  </div>
+  <noscript>
+    <p class="comments-status">评论功能需要启用 JavaScript；你可以直接前往 <a href="https://github.com/{{ $repo }}/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 参与讨论。</p>
+  </noscript>
+  <script>
+  (function () {
+    "use strict";
+    var host = document.getElementById("utterances-host");
+    if (!host || host.getAttribute("data-booted") === "1") return;
+    host.setAttribute("data-booted", "1");
+
+    var status = host.querySelector(".comments-status");
+    var loaded = false;
+    var iframe = null;
+
+    function pageIsDark() {
+      var mode = document.documentElement.getAttribute("data-theme") || "auto";
+      if (mode === "dark") return true;
+      if (mode === "light") return false;
+      return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    }
+
+    function targetTheme() {
+      var sync = host.getAttribute("data-sync-theme") !== "false";
+      if (sync) return pageIsDark() ? "github-dark" : "github-light";
+      return host.getAttribute("data-theme") || "preferred-color-scheme";
+    }
+
+    function applyTheme() {
+      if (!iframe || !iframe.contentWindow) return;
+      try {
+        iframe.contentWindow.postMessage({ type: "set-theme", theme: targetTheme() }, "https://utteranc.es");
+      } catch (e) { /* 跨域消息失败时保持原主题，不影响评论功能 */ }
+    }
+
+    function fail(message) {
+      host.classList.remove("is-loading");
+      host.classList.add("is-error");
+      if (status) status.textContent = message;
+    }
+
+    function watchIframe(attempt) {
+      attempt = attempt || 0;
+      var frame = host.querySelector("iframe.utterances-frame");
+      if (frame) {
+        iframe = frame;
+        iframe.addEventListener("load", applyTheme);
+        host.classList.remove("is-loading");
+        host.classList.add("is-ready");
+        applyTheme();
+        return;
+      }
+      if (attempt >= 100) {
+        fail("评论区加载超时：请确认仓库是公开仓库且已安装 utterances App，页面需通过 http(s) 访问。");
+        return;
+      }
+      window.setTimeout(function () { watchIframe(attempt + 1); }, 100);
+    }
+
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      host.classList.add("is-loading");
+      if (status) status.textContent = "评论加载中…";
+
+      var script = document.createElement("script");
+      script.src = "https://utteranc.es/client.js";
+      script.async = true;
+      script.crossOrigin = host.getAttribute("data-crossorigin") || "anonymous";
+      script.setAttribute("repo", host.getAttribute("data-repo"));
+      script.setAttribute("issue-term", host.getAttribute("data-issue-term"));
+      var label = host.getAttribute("data-label");
+      if (label) script.setAttribute("label", label);
+      script.setAttribute("theme", targetTheme());
+      script.onload = function () { watchIframe(0); };
+      script.onerror = function () {
+        fail("评论脚本加载失败：可能是网络无法访问 utteranc.es，请稍后刷新重试。");
+      };
+      host.appendChild(script);
+    }
+
+    /* 深浅色联动：PaperMod 切换主题时只改 html[data-theme]，这里监听属性变化同步 iframe */
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        window.requestAnimationFrame(applyTheme);
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    }
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      if (mq.addEventListener) mq.addEventListener("change", applyTheme);
+    }
+
+    /* 懒加载：靠近视口前不请求第三方脚本；不支持 IntersectionObserver 时立即加载 */
+    var lazy = host.getAttribute("data-lazy") !== "false";
+    if (!lazy || !("IntersectionObserver" in window)) {
+      load();
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          io.disconnect();
+          load();
+        }
+      });
+    }, { rootMargin: "400px 0px" });
+    io.observe(host);
+  })();
+  </script>
+  {{- else }}
+  <div class="comments-setup-notice" role="note">
+    <p class="comments-setup-title">🚧 评论区尚未接入真实仓库（utterances 演示占位）</p>
+    <p>
+      当前 <code>hugo.toml</code> 里的 <code>params.utterances.repo</code> 是示例值
+      <code>{{ $repo | default "（空）" }}</code>，为避免页面报错，这里只显示配置提示，不加载第三方脚本。启用只需三步：
+    </p>
+    <ol>
+      <li>在 GitHub 创建一个<strong>公开仓库</strong>（已有公开仓库也可以复用）；</li>
+      <li>打开 <a href="https://github.com/apps/utterances" target="_blank" rel="noopener noreferrer">github.com/apps/utterances</a> 点击 Install，并授权该仓库（utterances 只会在该仓库里创建 Issue 来保存评论）；</li>
+      <li>把 <code>[params.utterances]</code> 的 <code>repo</code> 改成 <code>"你的用户名/仓库名"</code>，重新构建并部署到任意 http(s) 地址即可。</li>
+    </ol>
+    <p class="comments-setup-tip">单篇文章想关闭评论，在它的 Front Matter 写 <code>comments: false</code> 即可。</p>
+  </div>
+  {{- end }}
+</section>
+  {{- end -}}
+{{- end -}}

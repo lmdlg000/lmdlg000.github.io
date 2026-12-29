@@ -206,6 +206,7 @@ titleCaseStyle = "none"                   # none 最省事：不会把标题里�
   ShowPageNums = true                     # 分页按钮显示「2/4」页码
   ShowAllPagesInArchive = true            # 归档页聚合全站文章（不受栏目限制）
   disableSpecial1stPost = true            # 首页第一篇文章不做特殊大卡片样式，所有卡片统一风格
+  comments = true                         # 全局评论开关（PaperMod 实际按页面参数 .Param "comments" 判断，文章默认开启由 content/posts/_index.md 的 cascade 提供）
 
   # ---- 封面图全局设置（单篇可用 cover.hiddenInList / cover.hiddenInSingle 覆盖）----
   [params.cover]
@@ -317,6 +318,20 @@ titleCaseStyle = "none"                   # none 最省事：不会把标题里�
       "--profile-card-margin-bottom" = "36px"  # 名片卡距页脚的外边距
       "--profile-card-max-width" = "680px"     # 名片卡最大宽度（在屏幕正中居中显示）
       # 提示：窄屏手机（<=680px）会自动把内边距收紧为 26px/20px，按钮纵向全宽排列。
+
+  # ---- 评论系统：utterances（基于 GitHub Issues，轻量无后端）----
+  # 使用前提：① 一个公开的 GitHub 仓库；② 在该仓库上安装 utterances App（https://github.com/apps/utterances）。
+  # 把 repo 改成 "你的用户名/仓库名" 后即可生效；保持下方示例占位值时页面只显示配置提示，不会加载第三方脚本。
+  # 单篇文章可在 Front Matter 写 comments: false 单独关闭评论区。
+  [params.utterances]
+    enable = true                         # 评论功能总开关（还需 [params] 的 comments = true 同时开启）
+    repo = "lmdlg000/lmdlg000.github.io"            # ← 改成你自己的公开仓库，形如 "owner/repo"（占位值不会真正加载脚本）
+    issueTerm = "pathname"                # 文章与 issue 的映射依据：pathname | url | title | og:title | 具体 issue 编号
+    label = ""                            # 可选：只关联带该标签的 issue（建议先在仓库里建好同名标签，如 "comments"）
+    theme = "preferred-color-scheme"      # 初始主题（syncTheme = false 时生效）：github-light / github-dark / preferred-color-scheme 等
+    syncTheme = true                      # 跟随站点深浅色切换，实时向 utterances iframe 发送 set-theme
+    lazy = true                           # 滚动到评论区附近再加载脚本，首屏不请求 utteranc.es
+    sections = ["posts"]                  # 只在哪些栏目（Section）的文章页显示评论
 
   # ---- 自定义数学宏（传给 transform.ToMath，让 LaTeX 公式写起来更短）----
   [params.mathMacros]

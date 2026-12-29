@@ -2,32 +2,25 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>随手记 on lmdlg000.site(); // Construction Site</title>
-    <link>http://localhost:1313/categories/%E9%9A%8F%E6%89%8B%E8%AE%B0/</link>
+    <link>https://lmdlg000.github.io/categories/%E9%9A%8F%E6%89%8B%E8%AE%B0/</link>
     <description>Recent content in 随手记 on lmdlg000.site(); // Construction Site</description>
     <generator>Hugo</generator>
     <language>zh-Hans-CN</language>
     <copyright>Copyright © 2024-now lmdlg000</copyright>
     <lastBuildDate>Mon, 28 Dec 2026 22:02:13 +0800</lastBuildDate>
-    <atom:link href="http://localhost:1313/categories/%E9%9A%8F%E6%89%8B%E8%AE%B0/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>【草稿】构建开关 -D 测试专用文章</title>
-      <link>http://localhost:1313/posts/draft-preview/</link>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/draft-preview/</guid>
-      <description>draft = true 的测试草稿：普通 hugo 构建不包含它，加 -D 或 hugo server -D 才能看到。</description>
-    </item>
+    <atom:link href="https://lmdlg000.github.io/categories/%E9%9A%8F%E6%89%8B%E8%AE%B0/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>站点更新流水账（演示 searchHidden 搜索排除实验）</title>
-      <link>http://localhost:1313/posts/internal-changelog/</link>
+      <link>https://lmdlg000.github.io/posts/internal-changelog/</link>
       <pubDate>Sun, 27 Dec 2026 18:00:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/internal-changelog/</guid>
+      <guid>https://lmdlg000.github.io/posts/internal-changelog/</guid>
       <description>本篇开启了 searchHidden: true：页面本身在文章列表里看得到，但不会被写进站内全文搜索的 index.json。</description>
     </item>
     <item>
       <title>TOML 前置参数写法演示（同站混用 YAML 与 TOML）</title>
-      <link>http://localhost:1313/posts/toml-front-matter-demo/</link>
+      <link>https://lmdlg000.github.io/posts/toml-front-matter-demo/</link>
       <pubDate>Sat, 26 Dec 2026 16:30:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/toml-front-matter-demo/</guid>
+      <guid>https://lmdlg000.github.io/posts/toml-front-matter-demo/</guid>
       <description>演示用 TOML 三加号 &#43;&#43;&#43; 写 Front Matter 的文章，以及 hideMeta = true 隐藏顶部元信息的效果。</description>
     </item>
   </channel>

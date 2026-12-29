@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="zh" dir="auto" data-theme="auto">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>TOML 前置参数写法演示（同站混用 YAML 与 TOML） | lmdlg000.site(); // Construction Site</title>
 <meta name="description" content="演示用 TOML 三加号 &#43;&#43;&#43; 写 Front Matter 的文章，以及 hideMeta = true 隐藏顶部元信息的效果。">
 <meta name="author" content="lmdlg000">
-<link rel="canonical" href="http://localhost:1313/posts/toml-front-matter-demo/">
+<link rel="canonical" href="https://lmdlg000.github.io/posts/toml-front-matter-demo/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.7cf635768e837310c742279d723c57cce76f56fcd0d0769fdb6f68901d52a385.css" integrity="sha256-fPY1do6DcxDHQiedcjxXzOdvVvzQ0Haf229okB1So4U=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/images/favicon.svg">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/images/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/images/favicon.svg">
-<link rel="apple-touch-icon" href="http://localhost:1313/images/apple-touch-icon.png">
+<link rel="icon" href="https://lmdlg000.github.io/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lmdlg000.github.io/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lmdlg000.github.io/images/favicon.svg">
+<link rel="apple-touch-icon" href="https://lmdlg000.github.io/images/apple-touch-icon.png">
 <meta name="theme-color" content="#f7f2e8">
-<link rel="alternate" hreflang="zh" href="http://localhost:1313/posts/toml-front-matter-demo/">
+<link rel="alternate" hreflang="zh" href="https://lmdlg000.github.io/posts/toml-front-matter-demo/">
 <noscript>
     <style>
         #theme-toggle,
@@ -70,13 +70,82 @@
     if (savedSize) rootEl.setAttribute("data-reading-size", savedSize);
   } catch (e) {}
 </script>
+<meta property="og:url" content="https://lmdlg000.github.io/posts/toml-front-matter-demo/">
+  <meta property="og:site_name" content="lmdlg000.site(); // Construction Site">
+  <meta property="og:title" content="TOML 前置参数写法演示（同站混用 YAML 与 TOML）">
+  <meta property="og:description" content="演示用 TOML 三加号 &#43;&#43;&#43; 写 Front Matter 的文章，以及 hideMeta = true 隐藏顶部元信息的效果。">
+  <meta property="og:locale" content="zh_Hans_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-12-26T16:30:00+08:00">
+    <meta property="article:modified_time" content="2026-12-28T21:59:45+08:00">
+    <meta property="article:tag" content="TOML">
+    <meta property="article:tag" content="Front Matter">
 
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="TOML 前置参数写法演示（同站混用 YAML 与 TOML）">
+  <meta name="twitter:description" content="演示用 TOML 三加号 &#43;&#43;&#43; 写 Front Matter 的文章，以及 hideMeta = true 隐藏顶部元信息的效果。">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "文章列表",
+      "item": "https://lmdlg000.github.io/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "TOML 前置参数写法演示（同站混用 YAML 与 TOML）",
+      "item": "https://lmdlg000.github.io/posts/toml-front-matter-demo/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "TOML 前置参数写法演示（同站混用 YAML 与 TOML）",
+  "name": "TOML 前置参数写法演示（同站混用 YAML 与 TOML）",
+  "description": "演示用 TOML 三加号 +++ 写 Front Matter 的文章，以及 hideMeta = true 隐藏顶部元信息的效果。",
+  "keywords": [
+    "TOML", "Front Matter"
+  ],
+  "articleBody": "本篇用的是 TOML 格式前置参数（以 +++ 包围），而其他大多数文章用的是 YAML（以 --- 包围）。Hugo 完全允许它们在同一个 content/ 目录里并存，甚至同一栏目下并存。\n两个观察点 看文章标题下方：因为本页设置了 hideMeta = true，标题下面没有日期、作者、阅读时长那一行 meta 信息。往下滚动到正文末尾，我们在 extend_post_content.html 里注入的分类/系列与汉字数信息条仍然照常显示（说明 hideMeta 只管主题自带的顶部 .post-meta 区块）。 看列表卡片摘要：本页既没有写 summary，也没有写 ` ，所以列表卡片会使用 Hugo 按 summaryLength = 50和hasCJKLanguage = true` 生成的自动摘要。\nYAML 与 TOML 怎么选？ 喜欢写英文双引号少、数组直观、注释随便加 → 用 YAML ---（本站默认模板用的就是 YAML）。 想要严格语法（杜绝 YAML 把 yes/no/on/off 或日期误判成布尔值/日期对象的老问题） → 用 TOML +++。 比如 YAML 里写 title: NO 有时会被解析器当成布尔值 false 的坑，在 TOML 里 title = \"NO\" 就明明白白是字符串。这也是很多人偏爱 TOML 写 Front Matter 的原因。\n",
+  "wordCount" : "387",
+  "inLanguage": "zh",
+  "datePublished": "2026-12-26T16:30:00+08:00",
+  "dateModified": "2026-12-28T21:59:45.9112145+08:00",
+  "author":{
+    "@type": "Person",
+    "name": "lmdlg000"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lmdlg000.github.io/posts/toml-front-matter-demo/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "lmdlg000.site(); // Construction Site",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lmdlg000.github.io/images/favicon.svg"
+    }
+  }
+}
+</script>
 </head>
 <body id="top">
     <header class="header">
     <nav class="header-nav">
         <div class="logo">
-            <a href="http://localhost:1313/" accesskey="h" title="lmdlg000.site(); (Alt + H)">
+            <a href="https://lmdlg000.github.io/" accesskey="h" title="lmdlg000.site(); (Alt + H)">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="24" height="24" fill="none"><rect x="3" y="3" width="26" height="26" rx="8" fill="#d97c3c"/><path d="M10 11h12M10 16h8M10 21h10" stroke="#fff8ee" stroke-width="2.6" stroke-linecap="round"/></svg>lmdlg000.site();</a>
             <div class="logo-switches">
                 <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
@@ -103,37 +172,37 @@
         </div>
         <ul id="menu" class="menu">
             <li>
-                <a href="http://localhost:1313/" title="首页">
+                <a href="https://lmdlg000.github.io/" title="首页">
                     <span>首页</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/posts/" title="文章">
+                <a href="https://lmdlg000.github.io/posts/" title="文章">
                     <span>文章</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/series/" title="系列">
+                <a href="https://lmdlg000.github.io/series/" title="系列">
                     <span>系列</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/tags/" title="标签">
+                <a href="https://lmdlg000.github.io/tags/" title="标签">
                     <span>标签</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/archives/" title="归档">
+                <a href="https://lmdlg000.github.io/archives/" title="归档">
                     <span>归档</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/search/" title="搜索">
+                <a href="https://lmdlg000.github.io/search/" title="搜索">
                     <span>搜索</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/about/" title="关于">
+                <a href="https://lmdlg000.github.io/about/" title="关于">
                     <span>关于</span>
                 </a>
             </li>
@@ -203,12 +272,12 @@
       </div>
       <div class="related-card-meta">2026-12-21 · 10336 词/字</div>
     </a>
-    <a class="related-card" href="/posts/draft-preview/">
+    <a class="related-card" href="/posts/internal-changelog/">
       <div>
-        <div class="related-card-title">【草稿】构建开关 -D 测试专用文章</div>
-        <div class="related-card-summary">draft = true 的测试草稿：普通 hugo 构建不包含它，加 -D 或 hugo …</div>
+        <div class="related-card-title">站点更新流水账（演示 searchHidden 搜索排除实验）</div>
+        <div class="related-card-summary">本篇开启了 searchHidden: true：页面本身在文章列表里看得到，但不会被写进站内全 …</div>
       </div>
-      <div class="related-card-meta">2026-12-28 · 278 词/字</div>
+      <div class="related-card-meta">2026-12-27 · 345 词/字</div>
     </a>
   </div>
 </section>
@@ -216,8 +285,8 @@
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/toml/">TOML</a></li>
-      <li><a href="http://localhost:1313/tags/front-matter/">Front Matter</a></li>
+      <li><a href="https://lmdlg000.github.io/tags/toml/">TOML</a></li>
+      <li><a href="https://lmdlg000.github.io/tags/front-matter/">Front Matter</a></li>
     </ul>
   </footer>
 </article>

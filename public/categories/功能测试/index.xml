@@ -2,32 +2,32 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>功能测试 on lmdlg000.site(); // Construction Site</title>
-    <link>http://localhost:1313/categories/%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95/</link>
+    <link>https://lmdlg000.github.io/categories/%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95/</link>
     <description>Recent content in 功能测试 on lmdlg000.site(); // Construction Site</description>
     <generator>Hugo</generator>
     <language>zh-Hans-CN</language>
     <copyright>Copyright © 2024-now lmdlg000</copyright>
     <lastBuildDate>Mon, 28 Dec 2026 22:02:13 +0800</lastBuildDate>
-    <atom:link href="http://localhost:1313/categories/%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://lmdlg000.github.io/categories/%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>数学公式与流程图渲染专项测试（KaTeX &#43; 本地 Mermaid）</title>
-      <link>http://localhost:1313/posts/math-and-mermaid/</link>
+      <link>https://lmdlg000.github.io/posts/math-and-mermaid/</link>
       <pubDate>Fri, 25 Dec 2026 14:00:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/math-and-mermaid/</guid>
+      <guid>https://lmdlg000.github.io/posts/math-and-mermaid/</guid>
       <description>专项验证 Hugo v0.173 构建期 transform.ToMath 公式编译（行内/块级/矩阵/多行对齐/化学方程式/自定义宏/美元符号不误判）与本地 Mermaid 流程图、时序图、状态图渲染。</description>
     </item>
     <item>
       <title>Markdown 语法与图片处理实测（页面包 Page Bundle 版）</title>
-      <link>http://localhost:1313/posts/markdown-kitchen-sink/</link>
+      <link>https://lmdlg000.github.io/posts/markdown-kitchen-sink/</link>
       <pubDate>Wed, 23 Dec 2026 09:30:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/markdown-kitchen-sink/</guid>
+      <guid>https://lmdlg000.github.io/posts/markdown-kitchen-sink/</guid>
       <description>演示 Hugo 叶面包（Page Bundle）如何组织文章与本地图片、自动生成响应式封面 srcset、图片宽高防抖动属性，以及 Hugo 图片处理管线（缩放 &#43; 转码 WebP）。</description>
     </item>
     <item>
       <title>功能特性可用性测试：逐项验收 Hugo 与 PaperMod</title>
-      <link>http://localhost:1313/posts/feature-tests/</link>
+      <link>https://lmdlg000.github.io/posts/feature-tests/</link>
       <pubDate>Sun, 20 Dec 2026 09:00:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/feature-tests/</guid>
+      <guid>https://lmdlg000.github.io/posts/feature-tests/</guid>
       <description>系统测试 Goldmark 排版、代码高亮、脚注、TOC、内部链接、公式、图表、Shortcode、分类标签与构建开关是否可用，并给出明确结论与已知边界。</description>
     </item>
   </channel>

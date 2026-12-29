@@ -2,18 +2,18 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>部署 on lmdlg000.site(); // Construction Site</title>
-    <link>http://localhost:1313/tags/%E9%83%A8%E7%BD%B2/</link>
+    <link>https://lmdlg000.github.io/tags/%E9%83%A8%E7%BD%B2/</link>
     <description>Recent content in 部署 on lmdlg000.site(); // Construction Site</description>
     <generator>Hugo</generator>
     <language>zh-Hans-CN</language>
     <copyright>Copyright © 2024-now lmdlg000</copyright>
     <lastBuildDate>Tue, 29 Dec 2026 20:04:36 +0800</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/%E9%83%A8%E7%BD%B2/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://lmdlg000.github.io/tags/%E9%83%A8%E7%BD%B2/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>GitHub Pages 部署配置示例（本地示例，未执行部署）</title>
-      <link>http://localhost:1313/posts/github-pages-deploy/</link>
+      <link>https://lmdlg000.github.io/posts/github-pages-deploy/</link>
       <pubDate>Tue, 29 Dec 2026 20:00:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/github-pages-deploy/</guid>
+      <guid>https://lmdlg000.github.io/posts/github-pages-deploy/</guid>
       <description>讲解本项目中 .github/workflows/hugo.yml 与 .nojekyll 的配置写法、GitHub 仓库 Pages 设置步骤、子路径站点 URL 注意事项及常见报错排查（仅本地配置示例，未执行真实部署）。</description>
     </item>
   </channel>

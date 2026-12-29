@@ -2,18 +2,18 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Shortcode on lmdlg000.site(); // Construction Site</title>
-    <link>http://localhost:1313/tags/shortcode/</link>
+    <link>https://lmdlg000.github.io/tags/shortcode/</link>
     <description>Recent content in Shortcode on lmdlg000.site(); // Construction Site</description>
     <generator>Hugo</generator>
     <language>zh-Hans-CN</language>
     <copyright>Copyright © 2024-now lmdlg000</copyright>
     <lastBuildDate>Mon, 28 Dec 2026 22:00:28 +0800</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/shortcode/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://lmdlg000.github.io/tags/shortcode/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>自定义 Shortcode 交互与嵌套测试合集</title>
-      <link>http://localhost:1313/posts/shortcode-playground/</link>
+      <link>https://lmdlg000.github.io/posts/shortcode-playground/</link>
       <pubDate>Thu, 24 Dec 2026 15:00:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/shortcode-playground/</guid>
+      <guid>https://lmdlg000.github.io/posts/shortcode-playground/</guid>
       <description>集中测试 callout、badge、collapse、timeline、kbd 五种自定义/增强短代码的各种参数形式、颜色变体与多层嵌套表现。</description>
     </item>
   </channel>

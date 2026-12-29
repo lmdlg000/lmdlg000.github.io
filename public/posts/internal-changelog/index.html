@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="zh" dir="auto" data-theme="auto">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>站点更新流水账（演示 searchHidden 搜索排除实验） | lmdlg000.site(); // Construction Site</title>
 <meta name="description" content="本篇开启了 searchHidden: true：页面本身在文章列表里看得到，但不会被写进站内全文搜索的 index.json。">
 <meta name="author" content="lmdlg000">
-<link rel="canonical" href="http://localhost:1313/posts/internal-changelog/">
+<link rel="canonical" href="https://lmdlg000.github.io/posts/internal-changelog/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.7cf635768e837310c742279d723c57cce76f56fcd0d0769fdb6f68901d52a385.css" integrity="sha256-fPY1do6DcxDHQiedcjxXzOdvVvzQ0Haf229okB1So4U=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/images/favicon.svg">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/images/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/images/favicon.svg">
-<link rel="apple-touch-icon" href="http://localhost:1313/images/apple-touch-icon.png">
+<link rel="icon" href="https://lmdlg000.github.io/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lmdlg000.github.io/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lmdlg000.github.io/images/favicon.svg">
+<link rel="apple-touch-icon" href="https://lmdlg000.github.io/images/apple-touch-icon.png">
 <meta name="theme-color" content="#f7f2e8">
-<link rel="alternate" hreflang="zh" href="http://localhost:1313/posts/internal-changelog/">
+<link rel="alternate" hreflang="zh" href="https://lmdlg000.github.io/posts/internal-changelog/">
 <noscript>
     <style>
         #theme-toggle,
@@ -70,13 +70,82 @@
     if (savedSize) rootEl.setAttribute("data-reading-size", savedSize);
   } catch (e) {}
 </script>
+<meta property="og:url" content="https://lmdlg000.github.io/posts/internal-changelog/">
+  <meta property="og:site_name" content="lmdlg000.site(); // Construction Site">
+  <meta property="og:title" content="站点更新流水账（演示 searchHidden 搜索排除实验）">
+  <meta property="og:description" content="本篇开启了 searchHidden: true：页面本身在文章列表里看得到，但不会被写进站内全文搜索的 index.json。">
+  <meta property="og:locale" content="zh_Hans_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-12-27T18:00:00+08:00">
+    <meta property="article:modified_time" content="2026-12-28T22:02:13+08:00">
+    <meta property="article:tag" content="日志">
+    <meta property="article:tag" content="搜索测试">
 
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="站点更新流水账（演示 searchHidden 搜索排除实验）">
+  <meta name="twitter:description" content="本篇开启了 searchHidden: true：页面本身在文章列表里看得到，但不会被写进站内全文搜索的 index.json。">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "文章列表",
+      "item": "https://lmdlg000.github.io/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "站点更新流水账（演示 searchHidden 搜索排除实验）",
+      "item": "https://lmdlg000.github.io/posts/internal-changelog/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "站点更新流水账（演示 searchHidden 搜索排除实验）",
+  "name": "站点更新流水账（演示 searchHidden 搜索排除实验）",
+  "description": "本篇开启了 searchHidden: true：页面本身在文章列表里看得到，但不会被写进站内全文搜索的 index.json。",
+  "keywords": [
+    "日志", "搜索测试"
+  ],
+  "articleBody": "这是一个用来演示 searchHidden 的小页面，顺便记录本 Demo 的搭建流水账（日期与内容均为演示记录）。\n本篇正文里藏了一句独一无二的对照暗号：KCX99-ONLY-META。\n10 秒自测搜索排除功能 打开顶部菜单的「搜索」。 输入 KCX99 或完整暗号 KCX99-ONLY-META：因为本篇设置了 searchHidden: true，搜索结果应该是 0 条（提示未找到相关内容）。 再换一个输入 HUGO-TEST-OK：应该能搜到 功能特性可用性测试 等多篇文章（因为它们的 searchHidden 没有开启，且正文含有这个词）。 原理 PaperMod 自带的 layouts/index.json 第 19 行有明确判断：\n{{- if and (not .Params.searchHidden) (ne .Layout `archives`) (ne .Layout `search`) }} searchHidden: true 只是让本页不被写入 /index.json 搜索索引文件；页面本身依然正常生成 HTML、依然出现在 /posts/ 列表、依然拥有标签与分类链接。它不是访问权限控制（懂技术的人直接访问 URL 或翻看列表照样能读到），千万别把它当成密码保护功能用！\n",
+  "wordCount" : "345",
+  "inLanguage": "zh",
+  "datePublished": "2026-12-27T18:00:00+08:00",
+  "dateModified": "2026-12-28T22:02:13.1979865+08:00",
+  "author":{
+    "@type": "Person",
+    "name": "lmdlg000"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lmdlg000.github.io/posts/internal-changelog/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "lmdlg000.site(); // Construction Site",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lmdlg000.github.io/images/favicon.svg"
+    }
+  }
+}
+</script>
 </head>
 <body id="top">
     <header class="header">
     <nav class="header-nav">
         <div class="logo">
-            <a href="http://localhost:1313/" accesskey="h" title="lmdlg000.site(); (Alt + H)">
+            <a href="https://lmdlg000.github.io/" accesskey="h" title="lmdlg000.site(); (Alt + H)">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="24" height="24" fill="none"><rect x="3" y="3" width="26" height="26" rx="8" fill="#d97c3c"/><path d="M10 11h12M10 16h8M10 21h10" stroke="#fff8ee" stroke-width="2.6" stroke-linecap="round"/></svg>lmdlg000.site();</a>
             <div class="logo-switches">
                 <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
@@ -103,37 +172,37 @@
         </div>
         <ul id="menu" class="menu">
             <li>
-                <a href="http://localhost:1313/" title="首页">
+                <a href="https://lmdlg000.github.io/" title="首页">
                     <span>首页</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/posts/" title="文章">
+                <a href="https://lmdlg000.github.io/posts/" title="文章">
                     <span>文章</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/series/" title="系列">
+                <a href="https://lmdlg000.github.io/series/" title="系列">
                     <span>系列</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/tags/" title="标签">
+                <a href="https://lmdlg000.github.io/tags/" title="标签">
                     <span>标签</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/archives/" title="归档">
+                <a href="https://lmdlg000.github.io/archives/" title="归档">
                     <span>归档</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/search/" title="搜索">
+                <a href="https://lmdlg000.github.io/search/" title="搜索">
                     <span>搜索</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/about/" title="关于">
+                <a href="https://lmdlg000.github.io/about/" title="关于">
                     <span>关于</span>
                 </a>
             </li>
@@ -194,13 +263,6 @@
 <section class="related-section" aria-label="相关文章推荐">
   <h3>🔗 相关阅读（基于标签 / 分类 / 系列相似度计算）</h3>
   <div class="related-grid">
-    <a class="related-card" href="/posts/draft-preview/">
-      <div>
-        <div class="related-card-title">【草稿】构建开关 -D 测试专用文章</div>
-        <div class="related-card-summary">draft = true 的测试草稿：普通 hugo 构建不包含它，加 -D 或 hugo …</div>
-      </div>
-      <div class="related-card-meta">2026-12-28 · 278 词/字</div>
-    </a>
     <a class="related-card" href="/posts/toml-front-matter-demo/">
       <div>
         <div class="related-card-title">TOML 前置参数写法演示（同站混用 YAML 与 TOML）</div>
@@ -214,8 +276,8 @@
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/%E6%97%A5%E5%BF%97/">日志</a></li>
-      <li><a href="http://localhost:1313/tags/%E6%90%9C%E7%B4%A2%E6%B5%8B%E8%AF%95/">搜索测试</a></li>
+      <li><a href="https://lmdlg000.github.io/tags/%E6%97%A5%E5%BF%97/">日志</a></li>
+      <li><a href="https://lmdlg000.github.io/tags/%E6%90%9C%E7%B4%A2%E6%B5%8B%E8%AF%95/">搜索测试</a></li>
     </ul>
   </footer>
 </article>

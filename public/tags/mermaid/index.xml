@@ -2,18 +2,18 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Mermaid on lmdlg000.site(); // Construction Site</title>
-    <link>http://localhost:1313/tags/mermaid/</link>
+    <link>https://lmdlg000.github.io/tags/mermaid/</link>
     <description>Recent content in Mermaid on lmdlg000.site(); // Construction Site</description>
     <generator>Hugo</generator>
     <language>zh-Hans-CN</language>
     <copyright>Copyright © 2024-now lmdlg000</copyright>
     <lastBuildDate>Mon, 28 Dec 2026 21:59:23 +0800</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/mermaid/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://lmdlg000.github.io/tags/mermaid/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>数学公式与流程图渲染专项测试（KaTeX &#43; 本地 Mermaid）</title>
-      <link>http://localhost:1313/posts/math-and-mermaid/</link>
+      <link>https://lmdlg000.github.io/posts/math-and-mermaid/</link>
       <pubDate>Fri, 25 Dec 2026 14:00:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/math-and-mermaid/</guid>
+      <guid>https://lmdlg000.github.io/posts/math-and-mermaid/</guid>
       <description>专项验证 Hugo v0.173 构建期 transform.ToMath 公式编译（行内/块级/矩阵/多行对齐/化学方程式/自定义宏/美元符号不误判）与本地 Mermaid 流程图、时序图、状态图渲染。</description>
     </item>
   </channel>

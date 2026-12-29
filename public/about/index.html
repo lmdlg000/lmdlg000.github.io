@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="zh" dir="auto" data-theme="auto">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>关于这个实验站 | lmdlg000.site(); // Construction Site</title>
 <meta name="description" content="本站的定位、内容声明、目录导览与如何把它改造成你自己的网站。">
 <meta name="author" content="lmdlg000">
-<link rel="canonical" href="http://localhost:1313/about/">
+<link rel="canonical" href="https://lmdlg000.github.io/about/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.7cf635768e837310c742279d723c57cce76f56fcd0d0769fdb6f68901d52a385.css" integrity="sha256-fPY1do6DcxDHQiedcjxXzOdvVvzQ0Haf229okB1So4U=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/images/favicon.svg">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/images/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/images/favicon.svg">
-<link rel="apple-touch-icon" href="http://localhost:1313/images/apple-touch-icon.png">
+<link rel="icon" href="https://lmdlg000.github.io/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lmdlg000.github.io/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lmdlg000.github.io/images/favicon.svg">
+<link rel="apple-touch-icon" href="https://lmdlg000.github.io/images/apple-touch-icon.png">
 <meta name="theme-color" content="#f7f2e8">
-<link rel="alternate" hreflang="zh" href="http://localhost:1313/about/">
+<link rel="alternate" hreflang="zh" href="https://lmdlg000.github.io/about/">
 <noscript>
     <style>
         #theme-toggle,
@@ -70,13 +70,73 @@
     if (savedSize) rootEl.setAttribute("data-reading-size", savedSize);
   } catch (e) {}
 </script>
+<meta property="og:url" content="https://lmdlg000.github.io/about/">
+  <meta property="og:site_name" content="lmdlg000.site(); // Construction Site">
+  <meta property="og:title" content="关于这个实验站">
+  <meta property="og:description" content="本站的定位、内容声明、目录导览与如何把它改造成你自己的网站。">
+  <meta property="og:locale" content="zh_Hans_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2026-12-28T09:00:00+08:00">
+    <meta property="article:modified_time" content="2026-12-28T21:59:46+08:00">
 
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="关于这个实验站">
+  <meta name="twitter:description" content="本站的定位、内容声明、目录导览与如何把它改造成你自己的网站。">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "关于这个实验站",
+      "item": "https://lmdlg000.github.io/about/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "关于这个实验站",
+  "name": "关于这个实验站",
+  "description": "本站的定位、内容声明、目录导览与如何把它改造成你自己的网站。",
+  "keywords": [
+    
+  ],
+  "articleBody": "这是一个基于 Hugo v0.173.2 + PaperMod 搭建的可编辑静态网站 Demo（主题为应用主题，色板为内置 warm-paper 暖纸橙）。它唯一服务的对象就是当前这一个项目目录，你可以放心地在它基础上随意修改。\n占位数据与内容声明 本站所有文章、作者署名（如「林小纸」）、邮箱（demo@example.com）、外部链接（如示例 GitHub 地址）、时间线与路线图，均为演示占位内容，不代表任何真实机构、公司或个人。baseURL 当前为占位域名 https://example.org/，正式发布前请替换为你自己的域名。本项目未接入任何统计追踪代码、外部字体、外部图床或第三方评论服务。\n推荐阅读顺序 先验功能：功能特性可用性测试 —— 快速确认 Markdown、高亮、公式、图表、短代码、搜索都能正常工作。 再查配置：配置方法详解 —— 搞懂 hugo.toml 与 Front Matter 每一项为什么这样写，特别是 Hugo v0.173 新旧配置差异。 动手魔改：高度个性化设置指南 —— 照抄三套 CSS 变量配方、写自己的 Shortcode、理解 extend 钩子与模板覆盖。 最常改的五个地方 你想改什么 打开哪个文件 网站名字、顶部菜单、页脚文字 根目录 hugo.toml（title、[[menu.main]]、[params.footer]） 首页欢迎卡或名片首页 hugo.toml 中 [params.homeInfoParams] 与 [params.profileMode] 主色、卡片圆角、正文最大宽度 hugo.toml 中 [params.personal.cssVars] 或 assets/css/extended/10-warm-paper-theme.css 添加一篇新文章 运行 hugo new content posts/my-post.md（默认是草稿，记得改 draft: false） 自定义提示框/徽章样式 assets/css/extended/20-components.css 与 layouts/_shortcodes/ 本地预览与构建 在项目根目录（有 hugo.toml 的这一层）打开终端运行：\n# 开发预览（包含草稿，保存自动刷新浏览器） hugo server -D # 正式构建到 public/ 目录（压缩 HTML/CSS/JS，不含草稿与未来文章） hugo --gc --minify 然后用浏览器访问终端里显示的地址（默认 http://localhost:1313）。注意：不要直接双击 public/index.html（file:// 协议下 /assets/... 绝对路径会失效，PaperMod 的搜索脚本也不能在 file:// 下正常 fetch JSON 索引）。\n页面跳转或布局有问题时 找不到 /archives/ 或 /search/？检查对应 Markdown 文件里的 layout 字段是否还在（archives.md 对应 layout: \"archives\"，search.md 对应 layout: \"search\"）。 想看 404 长什么样？随便访问一个不存在的地址如 http://localhost:1313/not-exist-test/（hugo server 会显示我们自定义的 layouts/404.html）。 ",
+  "wordCount" : "988",
+  "inLanguage": "zh",
+  "datePublished": "2026-12-28T09:00:00+08:00",
+  "dateModified": "2026-12-28T21:59:46.7140488+08:00",
+  "author":{
+    "@type": "Person",
+    "name": "lmdlg000"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lmdlg000.github.io/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "lmdlg000.site(); // Construction Site",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lmdlg000.github.io/images/favicon.svg"
+    }
+  }
+}
+</script>
 </head>
 <body id="top">
     <header class="header">
     <nav class="header-nav">
         <div class="logo">
-            <a href="http://localhost:1313/" accesskey="h" title="lmdlg000.site(); (Alt + H)">
+            <a href="https://lmdlg000.github.io/" accesskey="h" title="lmdlg000.site(); (Alt + H)">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="24" height="24" fill="none"><rect x="3" y="3" width="26" height="26" rx="8" fill="#d97c3c"/><path d="M10 11h12M10 16h8M10 21h10" stroke="#fff8ee" stroke-width="2.6" stroke-linecap="round"/></svg>lmdlg000.site();</a>
             <div class="logo-switches">
                 <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
@@ -103,37 +163,37 @@
         </div>
         <ul id="menu" class="menu">
             <li>
-                <a href="http://localhost:1313/" title="首页">
+                <a href="https://lmdlg000.github.io/" title="首页">
                     <span>首页</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/posts/" title="文章">
+                <a href="https://lmdlg000.github.io/posts/" title="文章">
                     <span>文章</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/series/" title="系列">
+                <a href="https://lmdlg000.github.io/series/" title="系列">
                     <span>系列</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/tags/" title="标签">
+                <a href="https://lmdlg000.github.io/tags/" title="标签">
                     <span>标签</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/archives/" title="归档">
+                <a href="https://lmdlg000.github.io/archives/" title="归档">
                     <span>归档</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/search/" title="搜索">
+                <a href="https://lmdlg000.github.io/search/" title="搜索">
                     <span>搜索</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/about/" title="关于">
+                <a href="https://lmdlg000.github.io/about/" title="关于">
                     <span class="active">关于</span>
                 </a>
             </li>

@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="zh" dir="auto" data-theme="auto">
 
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <title>功能特性可用性测试：逐项验收 Hugo 与 PaperMod | lmdlg000.site(); // Construction Site</title>
 <meta name="description" content="系统测试 Goldmark 排版、代码高亮、脚注、TOC、内部链接、公式、图表、Shortcode、分类标签与构建开关是否可用，并给出明确结论与已知边界。">
 <meta name="author" content="lmdlg000">
-<link rel="canonical" href="http://localhost:1313/posts/feature-tests/">
+<link rel="canonical" href="https://lmdlg000.github.io/posts/feature-tests/">
 <link crossorigin="anonymous" href="/assets/css/stylesheet.7cf635768e837310c742279d723c57cce76f56fcd0d0769fdb6f68901d52a385.css" integrity="sha256-fPY1do6DcxDHQiedcjxXzOdvVvzQ0Haf229okB1So4U=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/images/favicon.svg">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/images/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/images/favicon.svg">
-<link rel="apple-touch-icon" href="http://localhost:1313/images/apple-touch-icon.png">
+<link rel="icon" href="https://lmdlg000.github.io/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lmdlg000.github.io/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lmdlg000.github.io/images/favicon.svg">
+<link rel="apple-touch-icon" href="https://lmdlg000.github.io/images/apple-touch-icon.png">
 <meta name="theme-color" content="#f7f2e8">
-<link rel="alternate" hreflang="zh" href="http://localhost:1313/posts/feature-tests/">
+<link rel="alternate" hreflang="zh" href="https://lmdlg000.github.io/posts/feature-tests/">
 <noscript>
     <style>
         #theme-toggle,
@@ -71,13 +71,85 @@
     if (savedSize) rootEl.setAttribute("data-reading-size", savedSize);
   } catch (e) {}
 </script>
+<meta property="og:url" content="https://lmdlg000.github.io/posts/feature-tests/">
+  <meta property="og:site_name" content="lmdlg000.site(); // Construction Site">
+  <meta property="og:title" content="功能特性可用性测试：逐项验收 Hugo 与 PaperMod">
+  <meta property="og:description" content="系统测试 Goldmark 排版、代码高亮、脚注、TOC、内部链接、公式、图表、Shortcode、分类标签与构建开关是否可用，并给出明确结论与已知边界。">
+  <meta property="og:locale" content="zh_Hans_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-12-20T09:00:00+08:00">
+    <meta property="article:modified_time" content="2026-12-28T22:02:13+08:00">
+    <meta property="article:tag" content="功能测试">
+    <meta property="article:tag" content="Markdown">
+    <meta property="article:tag" content="验收清单"><meta property="og:image" content="https://lmdlg000.github.io/cover-feature.png">
+      <meta property="og:see_also" content="https://lmdlg000.github.io/posts/personalization-deep-dive/">
+      <meta property="og:see_also" content="https://lmdlg000.github.io/posts/configuration-guide/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lmdlg000.github.io/cover-feature.png">
+  <meta name="twitter:title" content="功能特性可用性测试：逐项验收 Hugo 与 PaperMod">
+  <meta name="twitter:description" content="系统测试 Goldmark 排版、代码高亮、脚注、TOC、内部链接、公式、图表、Shortcode、分类标签与构建开关是否可用，并给出明确结论与已知边界。">
 
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "文章列表",
+      "item": "https://lmdlg000.github.io/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "功能特性可用性测试：逐项验收 Hugo 与 PaperMod",
+      "item": "https://lmdlg000.github.io/posts/feature-tests/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "功能特性可用性测试：逐项验收 Hugo 与 PaperMod",
+  "name": "功能特性可用性测试：逐项验收 Hugo 与 PaperMod",
+  "description": "系统测试 Goldmark 排版、代码高亮、脚注、TOC、内部链接、公式、图表、Shortcode、分类标签与构建开关是否可用，并给出明确结论与已知边界。",
+  "keywords": [
+    "功能测试", "Markdown", "验收清单"
+  ],
+  "articleBody": "本文所有测试用例都在当前站点配置下真实编译并渲染。你可以一边读正文，一边检查右侧/上方的目录、文末的系列导航盒与相关文章推荐。全站搜索暗号测试词：HUGO-TEST-OK（去「搜索」页输入它，能搜到本页即说明正文索引正常）。\n1. 验收结论速览 测试模块 配置/机制 预期结果 本文结论 基础排版（粗斜体/列表/表格/引用） Goldmark 默认 + GFM 扩展 正常渲染 ✅ 可用 任务列表与删除线 tasklist / strikethrough 复选框禁用、划线正常 ✅ 可用（复选框不可点击是预期） 脚注与定义列表 footnote / definitionlist 跳转脚注、文末回链 ↩ ✅ 可用 标题锚点与自定义 ID autoHeadingID + attribute.block 生成锚点，TOC 收录 h2–h4 ✅ 可用 代码高亮 / 复制 / 行号 Chroma noClasses=false + ShowCodeCopyButtons 高亮正常，悬停显示复制，触屏常显 ✅ 可用（已魔改触屏显示） 原生 HTML 输出 markup.goldmark.renderer.unsafe 当前 true 放行；false 转义 ✅ 可用（注意投稿安全） 数学公式 passthrough + transform.ToMath 构建期编译为 HTML/MathML，零公式 JS ✅ 可用（离线） Mermaid 图表 代码块渲染钩子 + 本地脚本 有 .mermaid 才加载本地脚本绘制 SVG ✅ 可用（构建后为纯静态页） 自定义 Shortcode layouts/_shortcodes/ 提示框、徽章、折叠、时间线、按键正常 ✅ 可用 分类 / 标签 / 系列 tags / categories / series 生成聚合页，文末出现系列导航盒 ✅ 可用 相关文章 site.RegularPages.Related . 文末按标签/分类/系列权重推荐 ✅ 可用 草稿 / 未来文章 draft / publishDate 默认构建排除，-D / -F 才包含 ✅ 可用（见第 10 节） 别名跳转页 aliases 生成 /feature-check.html 跳转页 ✅ 可用（已在本页头部开启） 站内全文搜索 [outputs] home 加 json 生成 /index.json，纯前端检索 ✅ 可用（需经 HTTP 访问，非 file://） 分页 [pagination] pagerSize = 5 文章数超过 5 时底部出现「上一页/下一页」 ✅ 可用（看 /posts/ 底部） 2. 文本样式、智能标点与行内元素 这是一段混排测试：包含加粗、斜体、加粗斜体、删除线、行内代码 echo $HOME、以及组合 **加粗里的 代码**。通过 markup.goldmark.renderer.unsafe = true 我们还放行了少量安全的行内 HTML：水分子 H2O、x 的平方 x2、以及 Enter 按键。\n用我们的 kbd 短代码写组合键更整齐：Ctrl+K、Alt+T（PaperMod 自带的主题切换快捷键），按 Alt+/ 可快速聚焦搜索框。\n2.1 智能标点（typographer） 我们开启了 markup.goldmark.extensions.typographer.enable = true，因此英文直引号会被自动转换为弯引号（“hello” → “hello”，‘world’ → ‘world’），两个连字符 -- 会渲染成短破折号 –，三个 --- 会渲染成长破折号 —。\n注意：如果你写代码说明或命令行参数时希望连字符保持原样，请把它放在行内反引号 `--force` 或代码块中，反引号内不受智能标点影响。\n2.2 链接测试（站内、锚点、裸链接、relref） 页内锚点跳转：点击 跳到第 7 节自定义锚点（该锚点使用了 {#my-custom-anchor} 自定义标题 ID）。 relref 短代码站内链接：前往 配置方法详解 或 个性化魔改指南。注意这两个链接在生成 HTML 时会被解析成真实的 /posts/.../ 路径，页面移动位置也不易失效。 普通相对根路径 Markdown 链接：Markdown 与图片实测（最直接、不经过短代码占位符）。 裸链接自动识别（linkify）：https://gohugo.io/ —— 没有写 \u003c\u003e 或 []() 也会被自动转成超链接。注意它是跳转外站的 \u003ca\u003e 链接，离线状态下网页本身照常显示，点击跳转时才需要联网。 3. 列表、任务清单、表格与定义列表 3.1 嵌套列表与任务清单 第一项有序列表 嵌套无序列表 A 嵌套无序列表 B 第二项有序列表 任务清单（Goldmark 输出的是 disabled 属性的原生复选框）：\n完成 Hugo 站点初始化与 PaperMod 安装 完成 warm-paper 浅/深色色板适配 由你替换为自己的真实站点名称与域名 由你审阅并替换示例文章内容 验收提醒：网页上的复选框本来就是不可点击勾选的（渲染为 \u003cinput type=\"checkbox\" disabled\u003e），这是 Hugo 静态生成的预期行为，不是 bug。如需交互勾选请自行添加 JavaScript。\n3.2 表格与对齐方式 对齐方式 左对齐（:---） 居中（:---:） 右对齐（---:） 配置键 pagerSize noClasses summaryLength 当前值 5（页） false 50（词） 特性 支持 行内代码 支持 加粗 数字 1,280 3.3 定义列表（Definition List） Hugo v0.173 的 Goldmark 默认开启了 definitionlist，语法是「术语换行后 : 解释」：\n术语 Front Matter 写在 Markdown 文件最顶部的元数据区块，用来声明标题、日期、标签或页面级参数。 术语 Page Bundle 以一个目录组织的页面，目录内包含 index.md（主文档）以及若干图片等资源文件。 4. 引用块与脚注 单层引用：好的文档不仅告诉你「能用」，还告诉你「边界在哪里」。\n嵌套引用：测试多层引用时检查内边距、左侧色条与背景色是否协调（本项目把引用块改成了暖橙细条 + 淡橙底色）。\n脚注测试：Hugo 的 Goldmark 支持标准脚注语法1，也可以写包含多行内容的较长脚注2。鼠标滚到底部可以看到自动生成的脚注区和 ↩ 返回链接。\n5. 代码高亮、行号、高亮行与复制按钮 全局配置中设置了 noClasses = false，由 PaperMod 的 chroma-styles.css 统一控制 token 配色，因此浅色和深色模式下代码块都清晰易读。\n5.1 Python 代码（默认无行号） from pathlib import Path def count_notes(folder: str) -\u003e int: \"\"\"统计目录下非草稿文章数量（示例代码）\"\"\" return sum(1 for p in Path(folder).rglob(\"*.md\") if \"draft: false\" in p.read_text(encoding=\"utf-8\")) print(count_notes(\"content\")) 5.2 单行开启行号 + 指定行高亮 代码块信息串里写 {linenos=true,hl_lines=[2,3]}（这是 Chroma 的围栏参数）：\n1 2 3 4 5 6 7 8 package main import \"fmt\" func main() { msg := \"HUGO-TEST-OK\" fmt.Println(msg) } 5.3 TOML 配置片段与无语言围栏自动识别 [markup.highlight] noClasses = false lineNos = false tabWidth = 4 下面这个围栏故意没写语言名，用来测试 guessSyntax = true 是否能猜中 JSON：\n{ \"name\": \"暖纸研所\", \"features\": [\"toc\", \"search\", \"katex\"], \"version\": 0.173 } 6. 短代码渲染测试（自定义 + 主题内置） 6.1 自定义提示框 callout Info · 默认提示类型 这是一个 info 提示框。内部完全支持 Markdown：加粗、代码、列表，还能嵌套徽章 离线可用 。\nTip · 小贴士 小技巧：按 Alt+T 切换深色模式后，本页背景、卡片、引用框和提示框都会自动切换为暖咖色系。\nWarning · 使用位置参数写标题 这个提示框的 type 和 title 使用的是位置参数（type 在第 1 位，title 在第 2 位），对应模板里的 .Get 0 与 .Get 1。\nDanger · 高风险提醒 本 Demo 没有接入任何后端或评论系统；如果你以后开启 unsafe = true 并允许他人投稿，务必自行过滤恶意 HTML。\nNote · 备注 折叠块（collapse）的更多组合测试请看 Shortcode 测试合集。\n6.2 折叠面板与徽章、按键、时间线 点击展开：里面嵌套了徽章和代码块（测试 RenderString） 这段内容在折叠面板内部，包含一枚徽章：嵌套成功\n列表项 1 列表项 2 hugo server -D --navigateToChanged 时间线短代码从 data/timelines/roadmap.yaml 读取数据：\n暖纸研所 Hugo Demo 演进路线（示例数据） 2026 Q4 · 阶段 1已完成 初始化与主题接入 使用 hugo new site 生成目录，源码方式接入 PaperMod，不依赖 Go Modules。\n2026 Q4 · 阶段 2进行中 warm-paper 色板与 CSS 变量注入 通过 assets/css/extended/ 扩展样式，并支持在 hugo.toml 的 params.personal.cssVars 动态调参。\n2026 Q4 · 阶段 3进行中 功能测试矩阵与内容建设 补齐 Markdown 语法、KaTeX 构建期公式、本地 Mermaid 图表与自定义 Shortcode 测试用例。\n待定待规划 接入真实业务内容并部署 替换占位文案，配置正式 baseURL，按目标平台要求上传 public/ 静态文件。\n6.3 PaperMod 主题自带 figure 短代码 下面这张图使用的是主题自带的 figure 短代码（不是我们自己写的），图片引用 static/images/ 下的本地 SVG 徽标：\n示例徽标（本地 SVG） 使用主题内置 figure 短代码渲染，caption 支持 Markdown\n源码小提示：PaperMod 的 figure 模板直接把 src 原样写进 \u003cimg src\u003e，不会像原生 Markdown 图片那样自动查页面包资源，所以 src 建议写 /images/... 这样的明确 URL。\n7. 标题锚点与自定义块属性 上面这一节标题在 Markdown 源码里写的是：\n## 7. 标题锚点与自定义块属性 {#my-custom-anchor .custom-heading-test} 因为 hugo.toml 中设置了 [markup.goldmark.parser.attribute] block = true，这个标题在 HTML 中拥有了固定 id my-custom-anchor 和额外类名 custom-heading-test。它的 id 不会随你修改标题文字而变化，做跨文章永久锚点引用非常稳。你可以打开浏览器开发者工具查看本 \u003ch2\u003e 标签上的 id 属性确认。\n默认自动生成的标题 id 则遵循 GitHub 风格（autoIDType = \"github\"），中文标题会保留中文字符，例如第 8 节的 id 为 8-公式与图表抽检。\n8. 公式与图表抽检 行内公式示例：质能方程 E=mc2E = mc^2E=mc2，以及勾股定理 a2+b2=c2a^2 + b^2 = c^2a2+b2=c2。注意我们没有开启 $...$ 定界符，所以日常价格 $5 美元 和变量 $HOME 绝对不会被误判为公式。\n块级公式示例（由 Hugo 内置 KaTeX 在构建时编译，检查本页 \u003chead\u003e 中能看到按需引入的本地 katex.min.css）：\n∫−∞+∞e−x2 dx=π\r\\int_{-\\infty}^{+\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}\r∫−∞+∞​e−x2dx=π​ 下面是一个最小的 Mermaid 抽检流程图（源码写在普通的 ```mermaid 围栏里，不需要手写任何短代码）：\nflowchart LR\rA[\"Markdown 源码\"] --\u003e B{\"包含公式或图表?\"}\rB -- 是 --\u003e C[\"Hugo 构建期钩子处理\"]\rB -- 否 --\u003e D[\"直接渲染 HTML\"]\rC --\u003e E[\"输出静态页面到 public/\"]\rD --\u003e E 公式与图表的完整测试矩阵（矩阵、多行公式、化学式、时序图、状态图等）请阅读 数学公式与流程图专项测试。\n9. 原生 HTML 与不安全标记测试 由于本站 markup.goldmark.renderer.unsafe = true，下面这个原生 HTML 胶囊会直接生效（离线无脚本）：\n原生 HTML 徽章：unsafe = true 生效中\n如果把 unsafe 改为 false，上面这行原生 HTML 会被 Goldmark 替换成 \u003c!-- raw HTML omitted --\u003e 并在构建日志里提示 warning-goldmark-raw-html。但由 {{\u003c ... \u003e}}（post-render 定界符）调用的短代码生成的 HTML 不受影响，依然可以正常显示！\n10. 草稿、未来发布、别名与权重测试 这些功能不在页面正文里，而在构建阶段起作用，验收方法如下：\n测试对象 文件与配置 默认 hugo / hugo server 加参数后的表现 草稿文章 content/posts/draft-preview.md（draft: true） 不生成页面、不进列表、不进搜索索引 加 -D（--buildDrafts）后正常生成 未来文章 content/posts/future-release-test.md（publishDate 为 2027-06-01） 不生成页面 加 -F（--buildFuture）后正常生成 过期字段 Front Matter 的 expiryDate 到期后自动不再发布 加 -E（--buildExpired）可强制包含 别名跳转 本篇 aliases: [\"/feature-check.html\"] 生成 /feature-check.html（内容为带 canonical 的跳转页） 始终生效，可在 public/feature-check.html 查看源码 关于 weight 的常见误解：Hugo 普通文章列表默认排序是日期倒序（date），Front Matter 里的 weight 只有在模板显式使用 .ByWeight 时才决定文章顺序；但导航菜单的 weight 会立即决定菜单项从左到右的顺序（见 [[menu.main]]）。\n11. 已知边界与总结 中文阅读时长与字数口径：PaperMod 默认的 .ReadingTime / .WordCount 面向英文分词设计；开启 hasCJKLanguage = true 后 Hugo 对 CJK 字数的统计会改善，我们在文末信息条里额外提供了「正则提取汉字数 ÷ 400 字/分钟」的对照估算，两者数值不同是正常口径差异（详见个性化指南）。 列表摘要与公式的关系：PaperMod 卡片摘要使用 .Summary | plainify（剥掉 HTML 标签）。如果你在自动截断点前写了复杂公式，剥掉标签后可能残留重复的 MathML 文本。建议写摘要或把 \u003c!--more--\u003e 放在第一段纯文字之后（本篇即如此处理）。 离线访问方式：public/ 下的页面引用资源使用 / 开头的绝对路径（如 /assets/...），所以请不要双击 public/index.html 以 file:// 协议打开，而是在项目根目录运行 hugo server 或任意本地静态服务器访问 http://localhost:1313。 静态检查边界：本次交付已做构建、HTTP 资源与链接完整性、无外部 CDN 检查，但未代替你在真实浏览器里逐个点击验收。搜索交互、深浅色切换、Mermaid 图形排版效果建议你打开页面亲自点一点。 这是一个单行脚注，来自 Goldmark 的 footnote 扩展。 ↩︎\n这是一个多行脚注示例。\n第二行缩进四格即可归入同一条脚注，里面还能放 代码 和 链接。 ↩︎\n",
+  "wordCount" : "4588",
+  "inLanguage": "zh",
+  "image":"https://lmdlg000.github.io/cover-feature.png","datePublished": "2026-12-20T09:00:00+08:00",
+  "dateModified": "2026-12-28T22:02:13.2010093+08:00",
+  "author":{
+    "@type": "Person",
+    "name": "lmdlg000"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lmdlg000.github.io/posts/feature-tests/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "lmdlg000.site(); // Construction Site",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lmdlg000.github.io/images/favicon.svg"
+    }
+  }
+}
+</script>
 </head>
 <body id="top">
     <header class="header">
     <nav class="header-nav">
         <div class="logo">
-            <a href="http://localhost:1313/" accesskey="h" title="lmdlg000.site(); (Alt + H)">
+            <a href="https://lmdlg000.github.io/" accesskey="h" title="lmdlg000.site(); (Alt + H)">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="24" height="24" fill="none"><rect x="3" y="3" width="26" height="26" rx="8" fill="#d97c3c"/><path d="M10 11h12M10 16h8M10 21h10" stroke="#fff8ee" stroke-width="2.6" stroke-linecap="round"/></svg>lmdlg000.site();</a>
             <div class="logo-switches">
                 <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
@@ -104,37 +176,37 @@
         </div>
         <ul id="menu" class="menu">
             <li>
-                <a href="http://localhost:1313/" title="首页">
+                <a href="https://lmdlg000.github.io/" title="首页">
                     <span>首页</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/posts/" title="文章">
+                <a href="https://lmdlg000.github.io/posts/" title="文章">
                     <span>文章</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/series/" title="系列">
+                <a href="https://lmdlg000.github.io/series/" title="系列">
                     <span>系列</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/tags/" title="标签">
+                <a href="https://lmdlg000.github.io/tags/" title="标签">
                     <span>标签</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/archives/" title="归档">
+                <a href="https://lmdlg000.github.io/archives/" title="归档">
                     <span>归档</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/search/" title="搜索">
+                <a href="https://lmdlg000.github.io/search/" title="搜索">
                     <span>搜索</span>
                 </a>
             </li>
             <li>
-                <a href="http://localhost:1313/about/" title="关于">
+                <a href="https://lmdlg000.github.io/about/" title="关于">
                     <span>关于</span>
                 </a>
             </li>
@@ -171,7 +243,12 @@
   </header>
 <figure class="entry-cover">
         <a href="/cover-feature.png" target="_blank" rel="noopener noreferrer">
-            <img loading="eager" fetchpriority="high" decoding="async" src="/cover-feature.png" width="1200" height="630" alt="功能特性测试几何封面（本地生成的示例插图）">
+            <img loading="eager" fetchpriority="high" decoding="async"
+                srcset='/cover-feature_hu_45d6a61fbb551545.png 360w, /cover-feature_hu_46c4c67c33af817b.png 480w, /cover-feature_hu_6a00fdca3ab5176.png 720w, /cover-feature_hu_bb4f357c531ddc03.png 1080w, /cover-feature.png 1200w'
+                src="/cover-feature.png"
+                sizes="(min-width: 768px) 780px, 100vw"
+                width="1200" height="630"
+                alt="功能特性测试几何封面（本地生成的示例插图）">
         </a>
         <figcaption>封面来自项目 assets/ 根目录，正式构建时自动生成多尺寸 srcset（本项目已将 src/srcset 改为相对路径以便本地预览）</figcaption>
 </figure>
@@ -729,7 +806,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
         <div class="related-card-title">高度个性化设置指南：主题换肤、钩子、模板覆盖与 Shortcode 开发</div>
         <div class="related-card-summary">深入演示不修改 themes/ 源码前提下，如何用 CSS 变量、参数驱动内联样式、extend …</div>
       </div>
-      <div class="related-card-meta">2026-12-22 · 8278 词/字</div>
+      <div class="related-card-meta">2026-12-22 · 8604 词/字</div>
     </a>
   </div>
 </section>
@@ -737,9 +814,9 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 
   <footer class="post-footer">
     <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95/">功能测试</a></li>
-      <li><a href="http://localhost:1313/tags/markdown/">Markdown</a></li>
-      <li><a href="http://localhost:1313/tags/%E9%AA%8C%E6%94%B6%E6%B8%85%E5%8D%95/">验收清单</a></li>
+      <li><a href="https://lmdlg000.github.io/tags/%E5%8A%9F%E8%83%BD%E6%B5%8B%E8%AF%95/">功能测试</a></li>
+      <li><a href="https://lmdlg000.github.io/tags/markdown/">Markdown</a></li>
+      <li><a href="https://lmdlg000.github.io/tags/%E9%AA%8C%E6%94%B6%E6%B8%85%E5%8D%95/">验收清单</a></li>
     </ul>
   </footer>
 </article>

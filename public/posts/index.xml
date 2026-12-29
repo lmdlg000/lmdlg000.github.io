@@ -2,87 +2,80 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>文章列表 on lmdlg000.site(); // Construction Site</title>
-    <link>http://localhost:1313/posts/</link>
+    <link>https://lmdlg000.github.io/posts/</link>
     <description>Recent content in 文章列表 on lmdlg000.site(); // Construction Site</description>
     <generator>Hugo</generator>
     <language>zh-Hans-CN</language>
     <copyright>Copyright © 2024-now lmdlg000</copyright>
-    <atom:link href="http://localhost:1313/posts/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://lmdlg000.github.io/posts/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>GitHub Pages 部署配置示例（本地示例，未执行部署）</title>
-      <link>http://localhost:1313/posts/github-pages-deploy/</link>
+      <link>https://lmdlg000.github.io/posts/github-pages-deploy/</link>
       <pubDate>Tue, 29 Dec 2026 20:00:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/github-pages-deploy/</guid>
+      <guid>https://lmdlg000.github.io/posts/github-pages-deploy/</guid>
       <description>讲解本项目中 .github/workflows/hugo.yml 与 .nojekyll 的配置写法、GitHub 仓库 Pages 设置步骤、子路径站点 URL 注意事项及常见报错排查（仅本地配置示例，未执行真实部署）。</description>
     </item>
     <item>
-      <title>【草稿】构建开关 -D 测试专用文章</title>
-      <link>http://localhost:1313/posts/draft-preview/</link>
-      <pubDate>Mon, 28 Dec 2026 12:00:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/draft-preview/</guid>
-      <description>draft = true 的测试草稿：普通 hugo 构建不包含它，加 -D 或 hugo server -D 才能看到。</description>
-    </item>
-    <item>
       <title>站点更新流水账（演示 searchHidden 搜索排除实验）</title>
-      <link>http://localhost:1313/posts/internal-changelog/</link>
+      <link>https://lmdlg000.github.io/posts/internal-changelog/</link>
       <pubDate>Sun, 27 Dec 2026 18:00:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/internal-changelog/</guid>
+      <guid>https://lmdlg000.github.io/posts/internal-changelog/</guid>
       <description>本篇开启了 searchHidden: true：页面本身在文章列表里看得到，但不会被写进站内全文搜索的 index.json。</description>
     </item>
     <item>
       <title>TOML 前置参数写法演示（同站混用 YAML 与 TOML）</title>
-      <link>http://localhost:1313/posts/toml-front-matter-demo/</link>
+      <link>https://lmdlg000.github.io/posts/toml-front-matter-demo/</link>
       <pubDate>Sat, 26 Dec 2026 16:30:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/toml-front-matter-demo/</guid>
+      <guid>https://lmdlg000.github.io/posts/toml-front-matter-demo/</guid>
       <description>演示用 TOML 三加号 &#43;&#43;&#43; 写 Front Matter 的文章，以及 hideMeta = true 隐藏顶部元信息的效果。</description>
     </item>
     <item>
       <title>Front Matter 速查卡：摘要、目录与封面的组合实验</title>
-      <link>http://localhost:1313/posts/front-matter-cheatsheet/</link>
+      <link>https://lmdlg000.github.io/posts/front-matter-cheatsheet/</link>
       <pubDate>Sat, 26 Dec 2026 09:00:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/front-matter-cheatsheet/</guid>
+      <guid>https://lmdlg000.github.io/posts/front-matter-cheatsheet/</guid>
       <description>本篇专门演示 summary 覆盖自动摘要、cover.hiddenInList 让封面只在详情页出现、ShowToc 关闭目录三件事。</description>
     </item>
     <item>
       <title>数学公式与流程图渲染专项测试（KaTeX &#43; 本地 Mermaid）</title>
-      <link>http://localhost:1313/posts/math-and-mermaid/</link>
+      <link>https://lmdlg000.github.io/posts/math-and-mermaid/</link>
       <pubDate>Fri, 25 Dec 2026 14:00:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/math-and-mermaid/</guid>
+      <guid>https://lmdlg000.github.io/posts/math-and-mermaid/</guid>
       <description>专项验证 Hugo v0.173 构建期 transform.ToMath 公式编译（行内/块级/矩阵/多行对齐/化学方程式/自定义宏/美元符号不误判）与本地 Mermaid 流程图、时序图、状态图渲染。</description>
     </item>
     <item>
       <title>自定义 Shortcode 交互与嵌套测试合集</title>
-      <link>http://localhost:1313/posts/shortcode-playground/</link>
+      <link>https://lmdlg000.github.io/posts/shortcode-playground/</link>
       <pubDate>Thu, 24 Dec 2026 15:00:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/shortcode-playground/</guid>
+      <guid>https://lmdlg000.github.io/posts/shortcode-playground/</guid>
       <description>集中测试 callout、badge、collapse、timeline、kbd 五种自定义/增强短代码的各种参数形式、颜色变体与多层嵌套表现。</description>
     </item>
     <item>
       <title>Markdown 语法与图片处理实测（页面包 Page Bundle 版）</title>
-      <link>http://localhost:1313/posts/markdown-kitchen-sink/</link>
+      <link>https://lmdlg000.github.io/posts/markdown-kitchen-sink/</link>
       <pubDate>Wed, 23 Dec 2026 09:30:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/markdown-kitchen-sink/</guid>
+      <guid>https://lmdlg000.github.io/posts/markdown-kitchen-sink/</guid>
       <description>演示 Hugo 叶面包（Page Bundle）如何组织文章与本地图片、自动生成响应式封面 srcset、图片宽高防抖动属性，以及 Hugo 图片处理管线（缩放 &#43; 转码 WebP）。</description>
     </item>
     <item>
       <title>高度个性化设置指南：主题换肤、钩子、模板覆盖与 Shortcode 开发</title>
-      <link>http://localhost:1313/posts/personalization-deep-dive/</link>
+      <link>https://lmdlg000.github.io/posts/personalization-deep-dive/</link>
       <pubDate>Tue, 22 Dec 2026 11:00:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/personalization-deep-dive/</guid>
+      <guid>https://lmdlg000.github.io/posts/personalization-deep-dive/</guid>
       <description>深入演示不修改 themes/ 源码前提下，如何用 CSS 变量、参数驱动内联样式、extend 钩子、模板覆盖、自定义 Shortcode 与渲染钩子把 PaperMod 改成自己的专属站点。</description>
     </item>
     <item>
       <title>配置方法详解：hugo.toml、Front Matter 与命令行（v0.173 版）</title>
-      <link>http://localhost:1313/posts/configuration-guide/</link>
+      <link>https://lmdlg000.github.io/posts/configuration-guide/</link>
       <pubDate>Mon, 21 Dec 2026 10:00:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/configuration-guide/</guid>
+      <guid>https://lmdlg000.github.io/posts/configuration-guide/</guid>
       <description>逐项解释本站 hugo.toml、PaperMod 参数、菜单、Taxonomy、搜索、Markdown/数学配置与文章 Front Matter 的写法，并专门整理 Hugo v0.173 与旧版教程的差异。</description>
     </item>
     <item>
       <title>功能特性可用性测试：逐项验收 Hugo 与 PaperMod</title>
-      <link>http://localhost:1313/posts/feature-tests/</link>
+      <link>https://lmdlg000.github.io/posts/feature-tests/</link>
       <pubDate>Sun, 20 Dec 2026 09:00:00 +0800</pubDate>
-      <guid>http://localhost:1313/posts/feature-tests/</guid>
+      <guid>https://lmdlg000.github.io/posts/feature-tests/</guid>
       <description>系统测试 Goldmark 排版、代码高亮、脚注、TOC、内部链接、公式、图表、Shortcode、分类标签与构建开关是否可用，并给出明确结论与已知边界。</description>
     </item>
   </channel>
